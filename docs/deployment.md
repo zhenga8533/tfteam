@@ -30,14 +30,18 @@ and `src/lib/`) republishes the last stats build instead of rebuilding: its file
 | `R2_PUBLIC_BUCKET`     | Variable | The public bucket for the Explorer's files and frozen sets |
 | `EXPLORER_PUBLIC_URL`  | Variable | That bucket's public URL                                   |
 
-Set secrets with `gh secret set NAME` (it prompts for the value, so it never lands in your shell history).
+The secrets belong to the `production` environment (Settings → Environments), which only `main` may deploy to, so a
+workflow run from any other branch can't reach production storage. Set them with `gh secret set NAME --env production`
+(it prompts for the value, so it never lands in your shell history). The variables are repository variables:
+`CRAWL_ENABLED` decides whether the crawl job runs at all, which is settled before the job's environment is.
 
 ## Setting up crawling
 
 1. Register the project on the [Riot Developer Portal](https://developer.riotgames.com/) and create an API key. A
    development key works for testing but expires after 24 hours; use a personal or production key for the live site.
 2. In Cloudflare, create an R2 bucket for stats, and an R2 API token with **Object Read & Write** on it.
-3. Add the `RIOT_API_KEY` and `R2_*` secrets above, then the `CRAWL_ENABLED` variable set to `true`.
+3. Create the `production` environment, limited to the `main` branch, and add the `RIOT_API_KEY` and `R2_*` secrets
+   above to it. Then add the `CRAWL_ENABLED` repository variable set to `true`.
 4. Start the **Crawl** workflow by hand, or wait for the next scheduled run.
 
 ## Serving the Explorer from R2

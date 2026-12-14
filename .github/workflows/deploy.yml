@@ -23,6 +23,9 @@ concurrency:
 jobs:
   build:
     if: github.event_name != 'workflow_run' || github.event.workflow_run.conclusion == 'success'
+    # The R2 secrets live in the production environment, which only main may use, so a manual run from another
+    # branch can't write to production storage.
+    environment: production
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v5

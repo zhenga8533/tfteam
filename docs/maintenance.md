@@ -6,7 +6,7 @@ what recurs and what's known.
 ## Recurring tasks
 
 - **Renewing a development key.** Development keys expire 24 hours after they're generated. Crawls then fail with
-  "Riot rejected the API key" and the site's stats stop updating until it's replaced: `gh secret set RIOT_API_KEY`. A
+  "Riot rejected the API key" and the site's stats stop updating until it's replaced: `gh secret set RIOT_API_KEY --env production`. A
   production key removes this; until then, setting the `CRAWL_ENABLED` variable to `false` pauses crawling.
 - **Keeping scheduled workflows alive.** GitHub disables scheduled workflows in public repositories after 60 days
   without activity. If stats stop updating, re-enable **Crawl** from the Actions tab.
