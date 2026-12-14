@@ -117,6 +117,28 @@ describe("StatsStore", () => {
     ]);
   });
 
+  it("keeps a chunk filed under an old patch while it holds games of a kept patch", async () => {
+    root = await mkdtemp(join(tmpdir(), "tft-stats-"));
+    const store = new StatsStore(new FileBlobStore(root));
+    const day = (date: number) => Date.UTC(2026, 9, date, 18);
+    const at = (date: number) => matchToRows(match({ game_datetime: day(date) }), "diamond");
+    // Filed under 18.4 on the 12th, before the 18.4b update dated the 10th was announced.
+    await store.appendBoards(18, "18.4", "20261012T120000Z-americas", at(12));
+    await store.appendBoards(18, "18.4", "20261008T120000Z-americas", at(8));
+    await store.appendBoards(18, "18.4b", "20261013T120000Z-americas", at(13));
+    await store.appendBoards(18, "18.5", "20261022T120000Z-americas", at(22));
+    await store.pruneBoards(2, [
+      { label: "18.4", set: 18, since: day(7) },
+      { label: "18.4b", set: 18, since: day(10) },
+      { label: "18.5", set: 18, since: day(21) },
+    ]);
+    expect((await store.listBoardChunks()).map((chunk) => chunk.name).sort()).toEqual([
+      "20261012T120000Z-americas",
+      "20261013T120000Z-americas",
+      "20261022T120000Z-americas",
+    ]);
+  });
+
   it("orders TFT patch labels, b patches included", () => {
     expect(["18.10", "18.3b", "17.9", "18.3", "18.4"].sort(comparePatches)).toEqual([
       "17.9",

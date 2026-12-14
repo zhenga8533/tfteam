@@ -57,6 +57,12 @@ describe("patch trends", () => {
     });
   });
 
+  it("only compares with a patch shown at the same rank floor", () => {
+    const emerald = { ...p183, rankFloor: "emerald" as const };
+    expect(patchTrend(p183b, [emerald])).toBeNull();
+    expect(patchTrend(p183b, [p183, emerald])?.patch).toBe("18.3");
+  });
+
   it("has no trend without an earlier ready patch", () => {
     expect(patchTrend(p183b, [stats("18.4", {}), stats("18.2", {}, "collecting")])).toBeNull();
   });

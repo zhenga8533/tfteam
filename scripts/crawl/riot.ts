@@ -63,10 +63,11 @@ export class RateLimiter {
     this.blockedUntil = Math.max(this.blockedUntil, untilMs);
   }
 
-  /** Waits until every window has capacity, then records a request. */
+  /** Waits until every window has capacity, then records a request. Past `deadline`, nothing more is sent. */
   async acquire(deadline = Infinity) {
     for (;;) {
       const now = this.clock.now();
+      if (now >= deadline) throw new BudgetExceededError();
       let wait = Math.max(0, this.blockedUntil - now);
       for (const window of this.windows) {
         while (window.hits.length && window.hits[0]! <= now - window.ms) window.hits.shift();
@@ -139,7 +140,7 @@ export class RiotClient {
       } catch (error) {
         // Connection resets and timeouts are transient; treat them like a 5xx.
         if (attempt === MAX_ATTEMPTS - 1) throw error;
-        await this.clock.sleep(2 ** attempt * 1000);
+        await this.backOff(attempt);
         continue;
       }
 
@@ -157,13 +158,20 @@ export class RiotClient {
       if (response.status === 401 || response.status === 403) throw new ApiKeyRejectedError(response.status);
       if (response.status === 404) return null;
       if (response.status >= 500) {
-        await this.clock.sleep(2 ** attempt * 1000);
+        await this.backOff(attempt);
         continue;
       }
       if (!response.ok) throw new Error(`GET ${host}${path} failed: ${response.status}`);
       return (await response.json()) as T;
     }
     throw new Error(`GET ${host}${path} failed after ${MAX_ATTEMPTS} attempts`);
+  }
+
+  /** Waits before retrying a failed request, unless that would run past the time budget. */
+  private async backOff(attempt: number) {
+    const ms = 2 ** attempt * 1000;
+    if (this.clock.now() + ms > this.deadline) throw new BudgetExceededError();
+    await this.clock.sleep(ms);
   }
 
   apexLeague(platform: string, tier: "challenger" | "grandmaster" | "master") {

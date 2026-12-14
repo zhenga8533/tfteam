@@ -12,6 +12,10 @@ import { type BoardRow, RANK_BUCKETS, type RankBucket } from "./store/types.ts";
 
 const HOUR = 3600;
 const DAY = 24 * HOUR;
+/** How long fetched match ids are remembered, so later runs skip them. */
+const SEEN_DAYS = 10;
+/** Failed lookups in a row after which a region counts as down for this run. */
+const MAX_FAILURES_IN_A_ROW = 10;
 
 const { values: args } = parseArgs({
   options: {
@@ -34,6 +38,8 @@ interface RegionSummary {
   players: number;
   fetched: number;
   kept: number;
+  /** Lookups that failed and were skipped, to be tried again next run. */
+  failed: number;
   byBucket: Partial<Record<RankBucket, number>>;
 }
 
@@ -78,32 +84,65 @@ async function main() {
         state.players = await seedPlayers(client, platform, minBucket, state.players);
         state.seededAt = new Date(startedAt).toISOString();
       } catch (error) {
-        if (!(error instanceof BudgetExceededError)) throw error;
+        // A rejected key fails every region anyway; any other failure (one server's ladder being down) keeps that
+        // platform's existing pool, and seeding is tried again next run.
+        if (error instanceof ApiKeyRejectedError) throw error;
+        if (!(error instanceof BudgetExceededError)) console.warn(`[${platform.id}] seeding failed:`, error);
       }
     }),
   );
 
   const crawlRegion = async (region: RegionalHost): Promise<RegionSummary> => {
-    const summary: RegionSummary = { players: 0, fetched: 0, kept: 0, byBucket: {} };
+    const summary: RegionSummary = { players: 0, fetched: 0, kept: 0, failed: 0, byBucket: {} };
     const regionPlatforms = platforms.filter((platform) => platform.region === region);
     const regionBoards = new Map<string, BoardRow[]>();
     boards.set(region, regionBoards);
+    // A failed lookup skips its player for this run rather than stopping the region; only many failures in a row,
+    // which means the region is down, or a rejected key, stop it.
+    let failuresInARow = 0;
+    const attempt = async <T>(lookup: () => Promise<T>): Promise<{ value: T } | null> => {
+      try {
+        const value = await lookup();
+        failuresInARow = 0;
+        return { value };
+      } catch (error) {
+        if (error instanceof BudgetExceededError || error instanceof ApiKeyRejectedError) throw error;
+        if (++failuresInARow >= MAX_FAILURES_IN_A_ROW) throw error;
+        summary.failed += 1;
+        return null;
+      }
+    };
     try {
       for (const player of crawlOrder(regionPlatforms.map((platform) => states.get(platform.id)!.players))) {
         if (summary.fetched >= maxMatches) break;
-        const ids = await client.matchIds(
-          region,
-          player.puuid,
+        // Never reach back past the seen ids' memory, or matches fetched before would be fetched and stored again.
+        const since = Math.max(
           player.lastCrawledAt ?? nowSeconds - Number(args["lookback-hours"]) * HOUR,
+          nowSeconds - SEEN_DAYS * DAY + HOUR,
         );
-        for (const id of ids ?? []) {
+        const ids = await attempt(() => client.matchIds(region, player.puuid, since));
+        if (!ids) continue;
+        // The player moves on only once every match is in hand, so a failed one is tried again next run.
+        let complete = true;
+        for (const id of ids.value ?? []) {
           const platformSeen = seen.get(id.split("_")[0]!.toLowerCase());
           if (!platformSeen || platformSeen.has(id)) continue;
-          const match = await client.match(region, id);
+          const fetched = await attempt(() => client.match(region, id));
+          if (!fetched) {
+            complete = false;
+            continue;
+          }
+          const match = fetched.value;
           summary.fetched += 1;
+          const ranked = match && isRankedStandard(match) ? match : null;
+          const patch = ranked && patchAt(timeline, ranked.info.tft_set_number, ranked.info.game_datetime);
+          // A ranked match from a set the patch timeline doesn't cover yet is left unseen, to be stored once it does.
+          if (ranked && !patch) {
+            complete = false;
+            continue;
+          }
           platformSeen.set(id, match ? Math.floor(match.info.game_datetime / 1000) : nowSeconds);
-          const patch = match && patchAt(timeline, match.info.tft_set_number, match.info.game_datetime);
-          if (!match || !patch || !isRankedStandard(match)) continue;
+          if (!match || !patch) continue;
           const key = `${match.info.tft_set_number}/${patch}`;
           const rows = regionBoards.get(key) ?? [];
           rows.push(...matchToRows(match, player.bucket));
@@ -111,7 +150,7 @@ async function main() {
           summary.kept += 1;
           summary.byBucket[player.bucket] = (summary.byBucket[player.bucket] ?? 0) + 1;
         }
-        player.lastCrawledAt = nowSeconds;
+        if (complete) player.lastCrawledAt = nowSeconds;
         summary.players += 1;
       }
     } catch (error) {
@@ -134,7 +173,7 @@ async function main() {
     }
     for (const platform of platforms) {
       await store.savePlatformState(platform.id, states.get(platform.id)!);
-      await store.saveSeen(platform.id, seen.get(platform.id)!, nowSeconds - 10 * DAY);
+      await store.saveSeen(platform.id, seen.get(platform.id)!, nowSeconds - SEEN_DAYS * DAY);
     }
     await store.savePatchTimeline(timeline);
     await store.pruneBoards(2, timeline);
@@ -143,8 +182,9 @@ async function main() {
   results.forEach((result, index) => {
     const region = regions[index];
     if (result.status === "fulfilled") {
-      const { players, fetched, kept, byBucket } = result.value;
-      console.log(`[${region}] ${players} players, ${fetched} matches fetched, ${kept} kept`, byBucket);
+      const { players, fetched, kept, failed, byBucket } = result.value;
+      const failures = failed ? `, ${failed} lookups failed (retried next run)` : "";
+      console.log(`[${region}] ${players} players, ${fetched} matches fetched, ${kept} kept${failures}`, byBucket);
     } else {
       console.error(`[${region}] failed:`, result.reason);
     }

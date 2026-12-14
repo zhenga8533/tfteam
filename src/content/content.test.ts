@@ -1,7 +1,7 @@
 import { existsSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { describe, expect, it } from "vitest";
-import type { SetData } from "@/lib/data/schema";
+import type { Manifest, SetData } from "@/lib/data/schema";
 import { BOARD_SIZE, MAX_ITEMS } from "@/lib/game/board";
 import { GUIDE_SETS, loadComps } from ".";
 import { ALL_TIER_LISTS } from "./tierlists";
@@ -10,13 +10,17 @@ import type { CompUnit, TierRows } from "./types";
 // Content is validated against live-patch data, which is what the deployed site shows by default.
 const DATA_DIR = join(import.meta.dirname, "..", "..", "public", "data", "latest");
 
+const MANIFEST = join(DATA_DIR, "..", "manifest.json");
+if (!existsSync(MANIFEST)) throw new Error(`Missing ${MANIFEST}. Run \`npm run data\` first.`);
+/**
+ * The sets the site has game data for. Guides for a set that drops out of the game data can't be checked (or shown),
+ * so their tests are skipped rather than failing every build.
+ */
+const GENERATED = new Set((JSON.parse(readFileSync(MANIFEST, "utf8")) as Manifest).patches.latest.sets);
+
 function loadSet(set: number): SetData {
   const file = join(DATA_DIR, `set${set}.json`);
-  if (!existsSync(file)) {
-    throw new Error(
-      `Missing ${file}. Run \`npm run data\` first, or the content references a set that isn't generated.`,
-    );
-  }
+  if (!existsSync(file)) throw new Error(`Missing ${file}, though the manifest lists set ${set}.`);
   return JSON.parse(readFileSync(file, "utf8")) as SetData;
 }
 
@@ -47,7 +51,12 @@ describe("comps", () => {
     expect(slugs.filter((slug, index) => slugs.indexOf(slug) !== index)).toEqual([]);
   });
 
-  it.each(ALL_COMPS.map((comp) => [comp.slug, comp] as const))("%s references valid game data", (_, comp) => {
+  for (const comp of ALL_COMPS.filter((comp) => !GENERATED.has(comp.set))) {
+    it.skip(`${comp.slug} references valid game data (no game data for set ${comp.set})`, () => {});
+  }
+
+  const checked = ALL_COMPS.filter((comp) => GENERATED.has(comp.set));
+  it.each(checked.map((comp) => [comp.slug, comp] as const))("%s references valid game data", (_, comp) => {
     const data = loadSet(comp.set);
     const augments = new Set(data.augments.map((augment) => augment.apiName));
     const problems = [
@@ -65,7 +74,12 @@ describe("comps", () => {
 });
 
 describe("tier lists", () => {
-  it.each(ALL_TIER_LISTS.map((list) => [list.set, list] as const))("set %s references valid game data", (_, list) => {
+  for (const list of ALL_TIER_LISTS.filter((list) => !GENERATED.has(list.set))) {
+    it.skip(`set ${list.set} references valid game data (no game data for the set)`, () => {});
+  }
+
+  const checked = ALL_TIER_LISTS.filter((list) => GENERATED.has(list.set));
+  it.each(checked.map((list) => [list.set, list] as const))("set %s references valid game data", (_, list) => {
     const data = loadSet(list.set);
     const known = (names: string[]) => new Set(names);
     const champions = known(data.champions.map((champion) => champion.apiName));

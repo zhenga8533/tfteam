@@ -1,3 +1,4 @@
+import { fetchJson } from "../lib/fetch-json.ts";
 import { CDRAGON_BASE } from "./cdragon.ts";
 
 /**
@@ -44,12 +45,6 @@ export interface DataDragon {
 export interface ClientItem {
   nameId: string;
   squareIconPath: string;
-}
-
-async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`GET ${url} failed: ${response.status} ${response.statusText}`);
-  return (await response.json()) as T;
 }
 
 // A "+" augment names its own image (e.g. "DA_AllThatShimmers+.png") but Data Dragon only has the base augment's,

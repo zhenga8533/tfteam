@@ -83,6 +83,12 @@ describe("inferTraits", () => {
   it("recovers a unique trait, whose champion is on every board that has it", () => {
     expect([...inferred.get("Maestro")!.members]).toEqual([["Illaoi", 1]]);
   });
+
+  it("ignores a trait reported active with no units", () => {
+    const broken: InferenceBoard = { units: ["Darius"], heldItems: [], traits: [["Rock", 1, 0]] };
+    const withBroken = inferTraits([...makeBoards(4000), broken], (item) => EMBLEMS[item]);
+    expect(withBroken.find((trait) => trait.trait === "Rock")!.breakpoints[0]!.minUnits).toBe(2);
+  });
 });
 
 describe("inferTraits on traits that don't count simply", () => {

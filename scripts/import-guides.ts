@@ -86,9 +86,10 @@ async function importComps(set: number, lookup: SetLookup): Promise<number> {
   const converted = guides
     .filter((guide) => guide.isPublic !== false)
     .flatMap((guide) => convertComp(guide, lookup) ?? []);
+  // Nothing usable (the source is down or has no guides yet) leaves the last import in place rather than clearing it.
+  if (converted.length === 0) return 0;
   const dir = join(CONTENT_DIR, "comps", `set${set}`);
   const taken = await clearImported(dir);
-  if (converted.length === 0) return 0;
   await mkdir(dir, { recursive: true });
 
   // Best tiers first, so they keep the plain names.

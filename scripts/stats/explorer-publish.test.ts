@@ -8,6 +8,10 @@ describe("staleKeys", () => {
     expect(staleKeys(keys)).toEqual(["8/a"]);
   });
 
+  it("keeps the folder of the build later deploys reuse, however old", () => {
+    expect(staleKeys(["12/a", "11/a", "7/a", "6/a"], 2, "7")).toEqual(["6/a"]);
+  });
+
   it("never treats frozen sets' archive as a build", () => {
     expect(staleKeys(["archive/set17/explorer/totals.json", "12/a", "11/a"], 1)).toEqual(["11/a"]);
   });

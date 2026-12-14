@@ -43,6 +43,18 @@ describe("chooseSample", () => {
     expect(sample?.patch.patch).toBe("16.19");
   });
 
+  it("prefers the previous patch at Diamond+ to a lower floor on a patch that just released", () => {
+    const sample = chooseSample(
+      [
+        patch("18.4", { diamond: withMatches(1500), emerald: withMatches(2100) }),
+        patch("18.3", { diamond: withMatches(6000) }),
+      ],
+      2000,
+    );
+    expect(sample).toMatchObject({ floor: "diamond", previousPatch: true });
+    expect(sample?.patch.patch).toBe("18.3");
+  });
+
   it("drops to lower rank floors early in a set, when the top of the ladder is still empty", () => {
     const sample = chooseSample(
       [patch("16.1", { diamond: withMatches(100), emerald: withMatches(600), gold: withMatches(1500) })],

@@ -20,7 +20,7 @@ import {
 } from "../src/lib/data/schema.ts";
 import { BOARD_ITEM_KINDS, EXPLORER_FILES } from "../src/lib/explorer/files.ts";
 import { encodeExplorer } from "../src/lib/explorer/format.ts";
-import { BoardResolver, type ResolvedBoard } from "./stats/boards.ts";
+import { BoardResolver, type ResolvedBoard, uniqueBoards } from "./stats/boards.ts";
 import { ExplorerCollector } from "./stats/explorer.ts";
 import { ChampionAccumulator } from "./stats/champion-stats.ts";
 import { CompDetector } from "./stats/comps.ts";
@@ -302,6 +302,19 @@ async function regionStatsFor(read: ReadBoards, data: SetData, stats: SetStats, 
   return regions;
 }
 
+/**
+ * Each earlier patch's summary at `floor`: its default summary when that was at `floor`, otherwise the one saved for
+ * that floor, if any. Early patches of a set are often shown at a lower floor than later ones, and comparing across
+ * floors would read the floor change as a balance change.
+ */
+async function summariesAtFloor(store: StatsStore, set: number, floor: RankFloor, summaries: SetStats[]) {
+  const atFloor = new Map((await store.summaries(set, floor)).map((summary) => [summary.patch, summary]));
+  return summaries.flatMap((summary) => {
+    const match = summary.rankFloor === floor ? summary : atFloor.get(summary.patch);
+    return match ? [match] : [];
+  });
+}
+
 /** Saves each floor's summary, with its trend since the previous patch, so later patches can compare. */
 async function saveFloorSummaries(store: StatsStore, set: number, floorStats: SetStats[]) {
   for (const entry of floorStats) {
@@ -394,8 +407,9 @@ async function buildSet(
     nearPatchChange(timeline, set, row[1] * 1000, PATCH_CHANGE_MARGIN_HOURS * 3_600_000);
   // Counted once per chunk, though chunks are read in several passes.
   const skipped = new Map<string, number>();
+  const unique = uniqueBoards();
   const read: ReadBoards = async (chunk) => {
-    const rows = await store.readBoards(chunk);
+    const rows = unique(chunk, await store.readBoards(chunk));
     const kept = rows.filter((row) => !nearChange(row));
     skipped.set(chunk.key, rows.length - kept.length);
     return kept.map((row) => forms.row(row));
@@ -415,7 +429,8 @@ async function buildSet(
   const sample = holders.get(stats.patch) ?? [];
   const readSample = readPatch(stats.patch);
   const summaries = (await store.summaries(set)).filter((summary) => summary.patch !== stats.patch);
-  const trend = patchTrend(stats, summaries);
+  const sameFloor = await summariesAtFloor(store, set, stats.rankFloor, summaries);
+  const trend = patchTrend(stats, sameFloor);
   if (trend) stats.trend = trend;
 
   // Tier lists can switch to another rank floor, or narrow to one region at the default floor.
@@ -446,7 +461,7 @@ async function buildSet(
   );
   const floors = await writeFloorFiles(store, readSample, data, floorStats, sample);
   if (ready) {
-    const history = patchHistory([...summaries, stats]);
+    const history = patchHistory([...sameFloor, stats]);
     await writeFile(join(OUT_DIR, `set${set}`, "history.json"), JSON.stringify(patchHistorySchema.parse(history)));
   }
 
@@ -456,6 +471,8 @@ async function buildSet(
   );
   const left = [...skipped.values()].reduce((total, count) => total + count, 0);
   if (left) console.log(`  left out ${left} boards played within ${PATCH_CHANGE_MARGIN_HOURS} hours of a patch change`);
+  const repeated = unique.dropped();
+  if (repeated) console.warn(`  left out ${repeated} boards stored more than once`);
   for (const [kind, names] of Object.entries(unknown)) {
     if (names.size) console.warn(`  unmapped ${kind}: ${top(names)}`);
   }

@@ -67,12 +67,16 @@ export async function saveBuild(store: BlobStore, outDir: string): Promise<numbe
 
 export const markBuild = (store: BlobStore, marker: BuildMarker) => store.put(MARKER_KEY, JSON.stringify(marker));
 
+/** The last build marked reusable, if any. */
+export async function reusableBuild(store: BlobStore): Promise<BuildMarker | null> {
+  const saved = await store.get(MARKER_KEY);
+  return saved ? (JSON.parse(new TextDecoder().decode(saved)) as BuildMarker) : null;
+}
+
 /** Writes the last build's stats files to `outDir` when it was built from the same inputs; null otherwise. */
 export async function restoreBuild(store: BlobStore, outDir: string, key: string): Promise<BuildMarker | null> {
-  const saved = await store.get(MARKER_KEY);
-  if (!saved) return null;
-  const marker = JSON.parse(new TextDecoder().decode(saved)) as BuildMarker;
-  if (marker.key !== key) return null;
+  const marker = await reusableBuild(store);
+  if (marker?.key !== key) return null;
   await rm(outDir, { recursive: true, force: true });
   await forEachConcurrently(await store.list(FILES_PREFIX), CONCURRENT_REQUESTS, async (key) => {
     const data = await store.get(key);

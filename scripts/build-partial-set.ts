@@ -1,8 +1,9 @@
 /**
  * Fills in the live set while CommunityDragon doesn't export it yet (see `scripts/data/partial-set.ts`). Runs after
  * `npm run data` and before the stats: when match data has boards for a set newer than the game data's newest, it
- * builds that set from Data Dragon and the boards, writes it for live and PBE, and lists it in the manifest. Once
- * CommunityDragon catches up, the game data has the set and this does nothing.
+ * builds that set from Data Dragon and the boards, writes it wherever the game data lacks it (live, PBE or both), and
+ * lists it in the manifest. When CommunityDragon has exported the set for PBE only, live gets the PBE data instead.
+ * Once CommunityDragon catches up, the game data has the set and this does nothing.
  */
 import { appendFile, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
@@ -44,6 +45,26 @@ async function main() {
     return;
   }
 
+  const missing = (["latest", "pbe"] as const).filter((patch) => !manifest.patches[patch].sets.includes(newest));
+  const labels = switcherLabels(await store.patchTimeline(), newest, newest, Date.now());
+  const list = async (data: SetData) => {
+    const json = JSON.stringify(setDataSchema.parse(data));
+    for (const patch of missing) {
+      await writeFile(join(DATA_DIR, patch, `set${newest}.json`), json);
+      manifest.patches[patch].sets = [newest, ...manifest.patches[patch].sets];
+    }
+    if (labels) for (const patch of ["latest", "pbe"] as const) manifest.patches[patch].label = labels[patch];
+    await writeFile(manifestPath, JSON.stringify(manifestSchema.parse(manifest), null, 2));
+  };
+
+  // CommunityDragon often exports a new set for PBE before live: its full data beats anything inferred.
+  if (!missing.includes("pbe")) {
+    await list(setDataSchema.parse(await readJson<SetData>(join(DATA_DIR, "pbe", `set${newest}.json`))));
+    console.log(`Set ${newest} is in the PBE game data; using it for live instead of a partial set.`);
+    await summary(`\n### Set ${newest}\n\nUsing the PBE game data for live; no partial set needed.\n`);
+    return;
+  }
+
   const rows: BoardRow[] = [];
   const newestFirst = chunks.filter((chunk) => chunk.set === newest).sort((a, b) => b.name.localeCompare(a.name));
   for (const chunk of newestFirst) {
@@ -79,16 +100,7 @@ async function main() {
   const previous = await readJson<SetData>(join(DATA_DIR, "latest", `set${exported}.json`));
   const seenUnits = new Set(boards.flatMap((board) => board.units));
   const { data, report } = buildPartialSet({ number: newest, dataDragon, clientItems, previous, inferred, seenUnits });
-  const json = JSON.stringify(setDataSchema.parse(data));
-  for (const patch of ["latest", "pbe"] as const) await writeFile(join(DATA_DIR, patch, `set${newest}.json`), json);
-
-  for (const patch of ["latest", "pbe"] as const) {
-    const info = manifest.patches[patch];
-    if ((info.sets[0] ?? 0) < newest) info.sets = [newest, ...info.sets];
-  }
-  const labels = switcherLabels(await store.patchTimeline(), newest, newest, Date.now());
-  if (labels) for (const patch of ["latest", "pbe"] as const) manifest.patches[patch].label = labels[patch];
-  await writeFile(manifestPath, JSON.stringify(manifestSchema.parse(manifest), null, 2));
+  await list(data);
 
   // What was inferred, for checking by hand: each trait's champions, breakpoints, and how well they fit.
   const championName = new Map(data.champions.map((champion) => [champion.apiName, champion.name]));
@@ -109,16 +121,16 @@ async function main() {
         (doubtful.length ? ` | doubtful: ${doubtful.join(", ")}` : ""),
     );
   }
-  const list = (label: string, names: string[]) => names.length && lines.push(`  ${label}: ${names.join(", ")}`);
-  list("champions seen without a trait", report.championsWithoutTraits);
-  list("champions no board showed, left out", report.championsUnseen);
-  list("traits never active", report.traitsWithoutBreakpoints);
-  list("traits whose counts aren't their champions, left without champions", report.unclearTraits);
-  list("match data units not in Data Dragon", report.unmatchedUnits);
-  list("match data traits not in Data Dragon", report.unmatchedTraits);
+  const note = (label: string, names: string[]) => names.length && lines.push(`  ${label}: ${names.join(", ")}`);
+  note("champions seen without a trait", report.championsWithoutTraits);
+  note("champions no board showed, left out", report.championsUnseen);
+  note("traits never active", report.traitsWithoutBreakpoints);
+  note("traits whose counts aren't their champions, left without champions", report.unclearTraits);
+  note("match data units not in Data Dragon", report.unmatchedUnits);
+  note("match data traits not in Data Dragon", report.unmatchedTraits);
   lines.push(`  items: ${report.reusedItems} reused from set ${exported}, ${report.newItems} new`);
-  list(`augment tiers guessed (${report.augmentTiersGuessed.length})`, report.augmentTiersGuessed);
-  list(`augments without a known tier (${report.augmentsWithoutTier.length})`, report.augmentsWithoutTier);
+  note(`augment tiers guessed (${report.augmentTiersGuessed.length})`, report.augmentTiersGuessed);
+  note(`augments without a known tier (${report.augmentsWithoutTier.length})`, report.augmentsWithoutTier);
   console.log(lines.join("\n"));
   await summary(`\n### Partial set ${newest}\n\n\`\`\`\n${lines.join("\n")}\n\`\`\`\n`);
 }

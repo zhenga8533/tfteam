@@ -2,7 +2,7 @@ import { gunzipSync, gzipSync } from "node:zlib";
 import { type BlobStore, FileBlobStore } from "./blob.ts";
 import { R2BlobStore, r2ConfigFromEnv } from "./r2.ts";
 import type { AutoComp, RankFloor, SetStats } from "../../src/lib/data/schema.ts";
-import { comparePatches, patchReplacements, type TftPatch } from "../lib/tft-patches.ts";
+import { comparePatches, patchAt, patchReplacements, type TftPatch } from "../lib/tft-patches.ts";
 
 export { comparePatches };
 import type { BoardRow, PatchCounters, PlatformState } from "./types.ts";
@@ -109,16 +109,28 @@ export class StatsStore {
 
   /**
    * Keeps boards for the newest `keep` patches of each set; summaries are never pruned. Boards filed under a patch
-   * `timeline` shows was replaced on its release day count as the replacing patch's, which they really are.
+   * `timeline` shows was replaced on its release day count as the replacing patch's, which they really are. A chunk
+   * filed under an older patch is kept while any of its games falls in a kept patch by `timeline` (the crawler files
+   * games under the timeline it had then, before a later mid-patch update was announced), since the stats count each
+   * game by its own time.
    */
   async pruneBoards(keep: number, timeline: TftPatch[] = []) {
     const replacements = patchReplacements(timeline);
     const patchOf = (chunk: BoardChunk) => replacements.get(chunk.patch) ?? chunk.patch;
     const bySet = Map.groupBy(await this.listBoardChunks(), (chunk) => chunk.set);
-    for (const chunks of bySet.values()) {
+    for (const [set, chunks] of bySet) {
       const patches = [...new Set(chunks.map(patchOf))].sort((a, b) => comparePatches(b, a));
       const stale = new Set(patches.slice(keep));
-      for (const chunk of chunks) if (stale.has(patchOf(chunk))) await this.blobs.delete(chunk.key);
+      const oldestKept = patches[Math.min(keep, patches.length) - 1];
+      const holdsKeptGames = async (chunk: BoardChunk) =>
+        !!oldestKept &&
+        timeline.some((patch) => patch.set === set) &&
+        (await this.readBoards(chunk)).some(
+          (row) => comparePatches(patchAt(timeline, set, row[1] * 1000) ?? chunk.patch, oldestKept) >= 0,
+        );
+      for (const chunk of chunks) {
+        if (stale.has(patchOf(chunk)) && !(await holdsKeptGames(chunk))) await this.blobs.delete(chunk.key);
+      }
     }
   }
 

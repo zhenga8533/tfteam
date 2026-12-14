@@ -145,10 +145,13 @@ function midPatchEntries(section: string, article: PatchArticle): { since: numbe
     .sort((a, b) => a.since - b.since);
 }
 
-/** The patch letter an update names ("18.3 C patch", "18.4 B-Patch"), if any. */
+/**
+ * The patch letter an update names ("18.3 C patch", "18.4 B-Patch"), if any. A letter after an apostrophe is a
+ * possessive ("today's patch"), not a patch letter.
+ */
 function namedLetter(text: string, article: PatchArticle): string | undefined {
   const named = text.match(
-    new RegExp(`\\b${article.set}\\.${article.minor}\\s*([b-z])\\b|\\b([b-z])[ -]patch\\b`, "i"),
+    new RegExp(`\\b${article.set}\\.${article.minor}\\s*([b-z])\\b|(?<![\\w'’])([b-z])[ -]patch\\b`, "i"),
   );
   return (named?.[1] ?? named?.[2])?.toLowerCase();
 }
