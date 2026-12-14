@@ -30,6 +30,8 @@ jobs:
     environment: production
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    outputs:
+      failure: ${{ steps.crawl.outputs.failure }}
     steps:
       - uses: actions/checkout@v5
       - uses: actions/setup-node@v5
@@ -38,7 +40,8 @@ jobs:
           cache: npm
       - run: npm ci
       # Crawler state and boards live in Cloudflare R2.
-      - run: npm run crawl -- --budget-minutes "$BUDGET" ${PLATFORMS:+--platforms "$PLATFORMS"}
+      - id: crawl
+        run: npm run crawl -- --budget-minutes "$BUDGET" ${PLATFORMS:+--platforms "$PLATFORMS"}
         env:
           RIOT_API_KEY: ${{ secrets.RIOT_API_KEY }}
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
@@ -47,3 +50,80 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
           BUDGET: ${{ inputs.budget-minutes || '45' }}
           PLATFORMS: ${{ inputs.platforms }}
+
+  # Opens an issue, assigned to the repository owner, when crawls fail, and closes it once one succeeds. A failing crawl
+  # doesn't stop deploys, so without this the site's stats can go stale for weeks unnoticed.
+  alert:
+    needs: crawl
+    if: always() && (needs.crawl.result == 'success' || needs.crawl.result == 'failure')
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    permissions:
+      actions: read
+      issues: write
+    steps:
+      - uses: actions/github-script@v8
+        env:
+          RESULT: ${{ needs.crawl.result }}
+          FAILURE: ${{ needs.crawl.outputs.failure }}
+        with:
+          script: |
+            const title = "Crawls are failing";
+            const repo = context.repo;
+            const run = `${context.serverUrl}/${repo.owner}/${repo.repo}/actions/runs/${context.runId}`;
+            const { data: issues } = await github.rest.issues.listForRepo({
+              ...repo,
+              state: "open",
+              creator: "github-actions[bot]",
+              per_page: 100,
+            });
+            const open = issues.find((issue) => issue.title === title && !issue.pull_request);
+
+            if (process.env.RESULT === "success") {
+              if (open) {
+                await github.rest.issues.createComment({ ...repo, issue_number: open.number, body: `Crawls are working again as of [this run](${run}).` });
+                await github.rest.issues.update({ ...repo, issue_number: open.number, state: "closed", state_reason: "completed" });
+              }
+              return;
+            }
+            // Already reported: commenting on every failure, 8 times a day, would only add noise.
+            if (open) return;
+
+            const keyRejected = process.env.FAILURE === "api-key";
+            if (!keyRejected) {
+              // Other failures, like a Riot or R2 outage, usually clear by the next run, so wait for a second in a row.
+              const { data } = await github.rest.actions.listWorkflowRuns({
+                ...repo,
+                workflow_id: "crawl.yml",
+                status: "completed",
+                per_page: 20,
+              });
+              const previous = data.workflow_runs.find(
+                (r) => r.id !== context.runId && (r.conclusion === "success" || r.conclusion === "failure"),
+              );
+              if (previous?.conclusion !== "failure") return;
+            }
+
+            const cause = keyRejected
+              ? [
+                  `Riot rejected \`RIOT_API_KEY\` in [this crawl](${run}). Development keys expire 24 hours after they're generated.`,
+                  "",
+                  "Generate a new key on the Riot Developer Portal and set it with:",
+                  "",
+                  "```",
+                  "gh secret set RIOT_API_KEY --env production",
+                  "```",
+                  "",
+                  "A production key doesn't expire.",
+                ]
+              : [`The last two crawls failed; see [the latest run](${run}) for the error.`];
+            await github.rest.issues.create({
+              ...repo,
+              title,
+              assignees: [repo.owner],
+              body: [
+                ...cause,
+                "",
+                "Until a crawl succeeds, no new games are collected and the site's stats stop updating. This issue closes itself after the next successful crawl.",
+              ].join("\n"),
+            });
