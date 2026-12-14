@@ -52,6 +52,8 @@ const OVERCOUNT_PENALTY = 10;
 /** Only keeps the least-squares start solvable when two champions always appear together. */
 const RIDGE = 1e-3;
 const MAX_WEIGHT = 2;
+/** The share of a trait's active boards a unit must be on to be taken as a member when the counts name none. */
+const ALWAYS_PRESENT = 0.95;
 
 /** A growable list of small non-negative integers. */
 class IntList {
@@ -314,9 +316,28 @@ export function inferTraits(
     }
     let exact = 0;
     for (let p = 0; p < active; p++) if (residual[data.boards.values[p]!] === 0) exact += 1;
-    const breakpoints = [...data.tiers]
-      .map(([tier, { min, boards }]) => ({ tier, minUnits: min, boards }))
-      .sort((a, b) => a.tier - b.tier);
+
+    // A unit whose trait changes as it evolves (Set 19's Seraphine: Indie, then Rising Star, then Superstar) keeps its
+    // id, so boards where it holds another form look like it isn't a member. When nothing else explains the trait,
+    // the units on nearly every board where it's active are its members.
+    if (!members.size) {
+      const onActive = new Map<number, number>();
+      for (const row of present) for (const unit of row) onActive.set(unit, (onActive.get(unit) ?? 0) + 1);
+      const always = candidates.filter((unit) => onActive.get(unit)! >= ALWAYS_PRESENT * active);
+      for (const unit of always) members.set(units.names[unit]!, 1);
+      if (always.length) {
+        exact = present.filter(
+          (row, p) => row.filter((unit) => always.includes(unit)).length === data.counts.values[p],
+        ).length;
+      }
+    }
+
+    // Some tiers are upgraded variants reported at a lower count (Set 19's True Damage can show tier 4 at 3 units), and
+    // a trait granted outright can show 0. Breakpoints are the tiers whose counts rise.
+    const breakpoints: InferredBreakpoint[] = [];
+    for (const [tier, { min, boards }] of [...data.tiers].sort((a, b) => a[0] - b[0])) {
+      if (min >= 1 && min > (breakpoints.at(-1)?.minUnits ?? 0)) breakpoints.push({ tier, minUnits: min, boards });
+    }
     return { trait: traits.names[trait]!, boards: active, members, explained: exact / active, doubtful, breakpoints };
   }
 }

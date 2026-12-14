@@ -84,3 +84,34 @@ describe("inferTraits", () => {
     expect([...inferred.get("Maestro")!.members]).toEqual([["Illaoi", 1]]);
   });
 });
+
+describe("inferTraits on traits that don't count simply", () => {
+  // "Duel" (Kai, Lee, Mo, Nami, Ori; 3/5) sometimes reports an upgraded tier 3 at its first breakpoint, and Sera holds
+  // one of two traits, Indie or Star, depending on how far she has evolved, under the same unit id.
+  const next = random(11);
+  const duel = ["Kai", "Lee", "Mo", "Nami", "Ori"];
+  const boards: InferenceBoard[] = Array.from({ length: 3000 }, () => {
+    const units = [...duel, "Sera", "Taric", "Udyr"].filter(() => next() < 0.5);
+    const traits: InferenceBoard["traits"] = [];
+    const count = units.filter((unit) => duel.includes(unit)).length;
+    if (count >= 3) traits.push(["Duel", count >= 5 ? 2 : next() < 0.1 ? 3 : 1, count]);
+    if (units.includes("Sera")) traits.push([next() < 0.3 ? "Indie" : "Star", 1, 1]);
+    return { units, heldItems: [], traits };
+  });
+  const inferred = new Map(inferTraits(boards, () => undefined).map((trait) => [trait.trait, trait]));
+
+  it("keeps only breakpoints whose counts rise, leaving out upgraded tiers seen at a lower count", () => {
+    expect(inferred.get("Duel")!.breakpoints.map((breakpoint) => [breakpoint.tier, breakpoint.minUnits])).toEqual([
+      [1, 3],
+      [2, 5],
+    ]);
+    expect([...inferred.get("Duel")!.members.keys()].sort()).toEqual(duel);
+  });
+
+  it("credits an evolving unit with each trait it holds, though it's also seen holding the others", () => {
+    for (const trait of ["Indie", "Star"]) {
+      expect([...inferred.get(trait)!.members]).toEqual([["Sera", 1]]);
+      expect(inferred.get(trait)!.explained).toBe(1);
+    }
+  });
+});

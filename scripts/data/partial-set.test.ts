@@ -28,6 +28,7 @@ const dataDragon: DataDragon = {
     entry("DA_TrueDamage19", "True Damage", "tft-trait"),
     entry("DA_Rock19", "Rock", "tft-trait"),
     entry("DA_Never19", "Never Active", "tft-trait"),
+    entry("DA_Odd19", "Odd", "tft-trait"),
   ],
   items: [
     entry("DA_InfinityEdge", "Infinity Edge", "tft-item"),
@@ -93,11 +94,16 @@ const previous: SetData = {
   ],
 };
 
-const inferred = (trait: string, members: Record<string, number>, minUnits: number[]): InferredTrait => ({
+const inferred = (
+  trait: string,
+  members: Record<string, number>,
+  minUnits: number[],
+  explained = 1,
+): InferredTrait => ({
   trait,
   boards: 100,
   members: new Map(Object.entries(members)),
-  explained: 1,
+  explained,
   doubtful: [],
   breakpoints: minUnits.map((count, tier) => ({ tier: tier + 1, minUnits: count, boards: 50 })),
 });
@@ -118,6 +124,8 @@ const input: PartialSetInput = {
     inferred("DA_TrueDamage19", { DA_Akali_TrueDamage19: 1, DA_Garen19: 2 }, [2, 3, 4]),
     inferred("DA_Rock19", { DA_Garen19: 1, DA_Ghost: 1 }, [1]),
     inferred("DA_Gone19", { DA_Ahri19: 1 }, [2]),
+    // Its count isn't its champions: few boards fit.
+    inferred("DA_Odd19", { DA_Ahri19: 2, DA_Sona19: 2 }, [3, 5, 7], 0.2),
   ],
   seenUnits: ["DA_Ahri19", "da_garen19", "DA_AkaliKDA19", "DA_Akali_TrueDamage19", "DA_Sona19", "DA_Ghost"],
 };
@@ -172,6 +180,13 @@ describe("buildPartialSet", () => {
     expect(trait("DA_Never19")).toBeUndefined();
     expect(report.traitsWithoutBreakpoints).toEqual(["DA_Never19"]);
     expect(report.unmatchedTraits).toEqual(["DA_Gone19"]);
+  });
+
+  it("keeps a trait its champions don't explain, with its breakpoints but no champions", () => {
+    expect(trait("DA_Odd19")).toMatchObject({ source: "champion" });
+    expect(trait("DA_Odd19")!.breakpoints.map((breakpoint) => breakpoint.minUnits)).toEqual([3, 5, 7]);
+    expect(data.champions.filter((entry) => entry.traits.includes("DA_Odd19"))).toEqual([]);
+    expect(report.unclearTraits).toEqual(["DA_Odd19"]);
   });
 
   it("reuses the previous set's items by name and aliases Data Dragon's ids to them", () => {

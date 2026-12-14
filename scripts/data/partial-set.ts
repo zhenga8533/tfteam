@@ -28,6 +28,8 @@ export interface PartialSetReport {
   /** Data Dragon champions no board showed (not in the shop, or too rare); left out. Traits never active, likewise. */
   championsUnseen: string[];
   traitsWithoutBreakpoints: string[];
+  /** Traits whose counts their champions don't explain; kept, with no champions. */
+  unclearTraits: string[];
   reusedItems: number;
   newItems: number;
   /** Augments whose tier came from the previous set or a numeral in the name rather than the client's icon. */
@@ -54,6 +56,9 @@ function styleTable(previous: SetData) {
   };
 }
 
+/** The share of its boards a trait's champions must explain exactly for them to be trusted. */
+const MIN_EXPLAINED = 0.8;
+
 const ROMAN_TIER: Record<string, AugmentTier> = { I: 1, II: 2, III: 3 };
 
 export function buildPartialSet(input: PartialSetInput): { data: SetData; report: PartialSetReport } {
@@ -66,6 +71,7 @@ export function buildPartialSet(input: PartialSetInput): { data: SetData; report
     championsWithoutTraits: [],
     championsUnseen: [],
     traitsWithoutBreakpoints: [],
+    unclearTraits: [],
     reusedItems: 0,
     newItems: 0,
     augmentTiersGuessed: [],
@@ -90,6 +96,12 @@ export function buildPartialSet(input: PartialSetInput): { data: SetData; report
       continue;
     }
     breakpointsOf.set(traitId, trait.breakpoints);
+    // A trait whose count isn't its champions (Set 19's K/DA grows with a mechanic of its own) fits few boards; its
+    // breakpoints are still the game's, but champions guessed from it would be wrong, so it gets none.
+    if (trait.explained < MIN_EXPLAINED) {
+      report.unclearTraits.push(traitId);
+      continue;
+    }
     for (const [unit, weight] of trait.members) {
       const championId = championIds.get(unit.toLowerCase());
       if (!championId) {
@@ -123,7 +135,7 @@ export function buildPartialSet(input: PartialSetInput): { data: SetData; report
           style: style(found.length, index),
           variables: {},
         })),
-        source: memberTraits.has(trait.id) ? "champion" : "other",
+        source: memberTraits.has(trait.id) || report.unclearTraits.includes(trait.id) ? "champion" : "other",
       },
     ];
   });

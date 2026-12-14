@@ -113,6 +113,7 @@ async function main() {
   list("champions seen without a trait", report.championsWithoutTraits);
   list("champions no board showed, left out", report.championsUnseen);
   list("traits never active", report.traitsWithoutBreakpoints);
+  list("traits whose counts aren't their champions, left without champions", report.unclearTraits);
   list("match data units not in Data Dragon", report.unmatchedUnits);
   list("match data traits not in Data Dragon", report.unmatchedTraits);
   lines.push(`  items: ${report.reusedItems} reused from set ${exported}, ${report.newItems} new`);
