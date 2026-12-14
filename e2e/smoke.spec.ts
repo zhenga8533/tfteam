@@ -10,6 +10,19 @@ function watchErrors(page: Page) {
   return errors;
 }
 
+/**
+ * Opens the site on a given set, as if chosen in the set switcher. Tests of comp guides use a finished set that has
+ * them, since a new set can be the default before any guides are written for it.
+ */
+async function chooseSet(page: Page, set: number) {
+  await page.addInitScript((value) => {
+    localStorage.setItem("tfteam-settings", JSON.stringify({ state: { set: value }, version: 1 }));
+  }, set);
+}
+
+/** A finished set with comp guides, including "set18-blossom-ahri". */
+const GUIDE_SET = 18;
+
 const PAGES = [
   ["home", "", "Plan your next"],
   ["comp tier list", "tierlist/comps", "Comp Tier List"],
@@ -89,6 +102,7 @@ test("the team builder saves the board as an image", async ({ page }, testInfo) 
 
 test("a comp guide copies a team code for the in-game planner", async ({ page }) => {
   await page.context().grantPermissions(["clipboard-read", "clipboard-write"]);
+  await chooseSet(page, GUIDE_SET);
   await page.goto("comps/set18-blossom-ahri");
   await page.getByRole("button", { name: "Copy team code" }).click();
   await expect(page.getByText(/^Team code copied/)).toBeVisible();
@@ -160,6 +174,7 @@ test("the team builder and tier list maker work from the keyboard", async ({ pag
 });
 
 test("comp filters narrow the comps by champion", async ({ page }) => {
+  await chooseSet(page, GUIDE_SET);
   await page.goto("tierlist/comps?view=guides");
   const cards = page.locator("main article");
   await expect(cards.first()).toBeVisible();
