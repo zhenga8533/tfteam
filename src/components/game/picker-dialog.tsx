@@ -25,7 +25,14 @@ export function PickerDialog({ open, onOpenChange, title, description, options, 
   const visible = options.filter((option) => matches(option.label, query));
 
   return (
-    <Dialog open={open} onOpenChange={onOpenChange}>
+    <Dialog
+      open={open}
+      onOpenChange={(next) => {
+        // Every open starts from a blank search, however the last one closed.
+        if (!next) setQuery("");
+        onOpenChange(next);
+      }}
+    >
       <DialogContent className="max-h-[85dvh] overflow-y-auto sm:max-w-2xl">
         <DialogHeader>
           <DialogTitle>{title}</DialogTitle>

@@ -1,6 +1,6 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { useSettings } from "@/stores/settings";
-import { setDataQuery, statsQuery } from "./queries";
+import { manifestQuery, setDataQuery, statsQuery } from "./queries";
 import type { Manifest, Patch } from "./schema";
 
 /**
@@ -37,4 +37,12 @@ export async function prefetchActiveSet(queryClient: QueryClient, manifest: Mani
     queryClient.prefetchQuery(setDataQuery(active.patch, active.set)),
     queryClient.prefetchQuery(statsQuery(active.patch, active.set)),
   ]);
+}
+
+/** The active set's game data, for a route's loader, e.g. to title a page after the champion it shows. */
+export async function loadActiveSetData(queryClient: QueryClient) {
+  const manifest = await queryClient.ensureQueryData(manifestQuery);
+  const { patch, set } = useSettings.getState();
+  const active = resolveActiveSet(manifest, patch, set);
+  return queryClient.ensureQueryData(setDataQuery(active.patch, active.set));
 }

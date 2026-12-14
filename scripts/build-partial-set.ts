@@ -77,13 +77,17 @@ async function main() {
     return;
   }
 
-  // Emblems by item id, so their holders aren't mistaken for the trait's champions.
+  // Emblems by item id, so their holders aren't mistaken for the trait's champions. Each names its trait as the boards
+  // spell it, since match data and Data Dragon can differ in case.
   const traitByName = new Map(dataDragon.traits.map((trait) => [normalizeName(trait.name), trait.id]));
+  const boardTrait = new Map(
+    rows.flatMap(([, , , , , , traits]) => traits.map(([name]) => [name.toLowerCase(), name])),
+  );
   const emblems = new Map(
     dataDragon.items.flatMap((item) => {
       const trait = item.name.match(/^(.+) Emblem$/)?.[1];
       const id = trait && traitByName.get(normalizeName(trait));
-      return id ? [[item.id.toLowerCase(), id] as const] : [];
+      return id ? [[item.id.toLowerCase(), boardTrait.get(id.toLowerCase()) ?? id] as const] : [];
     }),
   );
   const boards = rows.map(([, , , , , units, traits]): InferenceBoard => ({

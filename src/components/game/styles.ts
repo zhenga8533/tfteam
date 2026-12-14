@@ -37,12 +37,13 @@ export const TRAIT_TEXT: Record<TraitStyle, string> = {
   unique: "text-trait-unique",
 };
 
+// The light shades are for the dark theme; the light theme needs darker ones to stay readable on white.
 export const TEXT_STYLE_CLASS: Record<TextStyle, string> = {
-  magic: "text-sky-300",
-  physical: "text-orange-300",
+  magic: "text-sky-700 dark:text-sky-300",
+  physical: "text-orange-700 dark:text-orange-300",
   true: "text-foreground font-semibold",
   keyword: "text-primary font-medium",
-  bonus: "text-emerald-300",
+  bonus: "text-emerald-700 dark:text-emerald-300",
   muted: "text-muted-foreground italic",
 };
 

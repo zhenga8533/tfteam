@@ -9,6 +9,8 @@ TFTeam is a static site: everything it shows is built ahead of time into JSON fi
 
 1. `scripts/build-data.ts` downloads CommunityDragon's export for the live and PBE patches.
 2. It splits it into one small file per set under `public/data/{latest,pbe}/`, plus `public/data/manifest.json`.
+3. While CommunityDragon doesn't export the newest live set yet, `scripts/build-partial-set.ts` pieces it together
+   from Riot's Data Dragon and traits inferred from stored boards.
 
 See [Game data](game-data.md).
 
@@ -31,8 +33,10 @@ Web Worker over files it downloads on demand.
 
 ```
 scripts/
-  build-data.ts  crawl.ts  build-stats.ts  publish-explorer.ts   entry points
-  data/     game data from CommunityDragon: transform, shop odds, set items
+  build-data.ts  build-partial-set.ts  crawl.ts  build-stats.ts  publish-explorer.ts  import-guides.ts
+            entry points
+  data/     game data from CommunityDragon (transform, shop odds, set items) and Data Dragon (partial sets)
+  guides/   converting imported comp guides and augment tier lists into src/content
   crawl/    match crawler: Riot API client, player seeding, crawl order and report
   store/    R2 (or a local folder) storage for boards, state and snapshots, and their types
   stats/    the stats build: tier lists, detail pages, comps, trends, Explorer files, freezing, build reuse
@@ -41,7 +45,7 @@ src/
   routes/       pages, one file per URL (TanStack Router)
   features/     builder/, comps/, stats/, explorer/, tier-maker/: each with its components and logic
   components/   ui/ (shadcn), game/ (icons, cards, filters), layout/ (header, footer, empty and not-found states)
-  content/      hand-written comp guides and tier list overrides (see its README)
+  content/      comp guides and tier lists, hand-written or imported (see its README)
   lib/          data loading and schemas, game logic (boards, traits, stat lines), the Explorer engine
   stores/       persisted settings (selected set and patch, theme)
 e2e/            Playwright smoke tests against the built site

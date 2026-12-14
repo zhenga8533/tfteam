@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { MissingEntry } from "@/components/game/missing-entry";
 import { ChampionCard } from "@/components/game/cards";
 import { ChampionLink, TraitLink } from "@/components/game/links";
@@ -21,9 +20,16 @@ import { StatsMeta } from "@/features/stats/components/stats-meta";
 import { useChampionStats, useGameData, useStats } from "@/lib/data/hooks";
 import type { Champion, ChampionStats } from "@/lib/data/schema";
 import { traitBreakpoint, traitKey, traitStyle } from "@/lib/game/traits";
+import { loadActiveSetData } from "@/lib/data/active-set";
+import { BackLink } from "@/components/layout/back-link";
 
 export const Route = createFileRoute("/champions_/$apiName")({
-  head: () => ({ meta: [{ title: "Champion Stats · TFTeam" }] }),
+  loader: async ({ context: { queryClient }, params }) => ({
+    name: (await loadActiveSetData(queryClient)).champions.find((entry) => entry.apiName === params.apiName)?.name,
+  }),
+  head: ({ loaderData }) => ({
+    meta: [{ title: `${loaderData?.name ?? "Champion Stats"} · TFTeam` }],
+  }),
   component: ChampionPage,
 });
 
@@ -146,12 +152,7 @@ function ChampionPage() {
 
   return (
     <div className="space-y-6">
-      <Link
-        to="/champions"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" /> Champions
-      </Link>
+      <BackLink to="/champions">Champions</BackLink>
       <ChampionHeader champion={champion} />
       {setStats && <StatsMeta stats={setStats} />}
 

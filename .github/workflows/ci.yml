@@ -5,6 +5,14 @@ on:
   push:
     branches: [dev]
 
+permissions:
+  contents: read
+
+# A new push makes the run for the one before it moot.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
 jobs:
   check:
     runs-on: ubuntu-latest

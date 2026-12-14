@@ -90,9 +90,9 @@ export interface Counters {
   units: Record<string, Counter>;
   /** Keyed by `character_id|star`. */
   unitStars: Record<string, Counter>;
-  /** Keyed by item name; counted per equipped instance. */
+  /** Keyed by item name; counted once per board, however many copies it builds. */
   items: Record<string, Counter>;
-  /** Keyed by `character_id|item`; counted per equipped instance. */
+  /** Keyed by `character_id|item`; counted once per board. */
   unitItems: Record<string, Counter>;
   /** Keyed by `trait|tier_current` for active traits; counted once per board. */
   traits: Record<string, Counter>;

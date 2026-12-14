@@ -109,11 +109,20 @@ export function GameHoverCardHost() {
     setPlaced({ target, x, y });
     // Once the page moves, the card no longer points at its icon.
     const close = () => useHoverCard.setState({ target: null });
+    // Escape dismisses the card without moving focus (WCAG 1.4.13). It's caught first, so a dialog the card sits in
+    // stays open until the next press.
+    const closeOnEscape = (event: KeyboardEvent) => {
+      if (event.key !== "Escape") return;
+      event.stopPropagation();
+      close();
+    };
     addEventListener("scroll", close, { capture: true, passive: true });
     addEventListener("resize", close);
+    addEventListener("keydown", closeOnEscape, { capture: true });
     return () => {
       removeEventListener("scroll", close, { capture: true });
       removeEventListener("resize", close);
+      removeEventListener("keydown", closeOnEscape, { capture: true });
     };
   }, [target]);
 

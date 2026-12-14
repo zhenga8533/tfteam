@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Compass } from "lucide-react";
+import { Compass } from "lucide-react";
 import { MissingEntry } from "@/components/game/missing-entry";
 import { ItemCard, ItemRecipe } from "@/components/game/cards";
 import { ItemIcon } from "@/components/game/icons";
@@ -19,9 +19,16 @@ import { StatsMeta } from "@/features/stats/components/stats-meta";
 import { useGameData, useItemStats, useStats } from "@/lib/data/hooks";
 import { BOARD_ITEM_KINDS } from "@/lib/explorer/files";
 import type { Item, ItemStats } from "@/lib/data/schema";
+import { loadActiveSetData } from "@/lib/data/active-set";
+import { BackLink } from "@/components/layout/back-link";
 
 export const Route = createFileRoute("/items_/$apiName")({
-  head: () => ({ meta: [{ title: "Item Stats · TFTeam" }] }),
+  loader: async ({ context: { queryClient }, params }) => ({
+    name: (await loadActiveSetData(queryClient)).items.find((entry) => entry.apiName === params.apiName)?.name,
+  }),
+  head: ({ loaderData }) => ({
+    meta: [{ title: `${loaderData?.name ?? "Item Stats"} · TFTeam` }],
+  }),
   component: ItemPage,
 });
 
@@ -126,13 +133,9 @@ function ItemPage() {
 
   return (
     <div className="space-y-6">
-      <Link
-        to="/items"
-        search={{ kind: item.kind }}
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" /> Items
-      </Link>
+      <BackLink to="/items" search={{ kind: item.kind }}>
+        Items
+      </BackLink>
       <ItemHeader item={item} />
       {setStats && <StatsMeta stats={setStats} />}
 

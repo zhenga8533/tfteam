@@ -135,7 +135,8 @@ function buildChampion(
   const stat = (key: string) => raw.stats[key] ?? 0;
   return {
     apiName: raw.apiName,
-    name: raw.name ?? raw.apiName,
+    // Some sets' names carry stray spaces (Set 16 has "Bard ").
+    name: (raw.name ?? raw.apiName).trim(),
     cost: raw.cost,
     traits: raw.traits.flatMap((name) => traitApiByName.get(name) ?? []),
     icon: planner

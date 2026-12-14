@@ -5,7 +5,7 @@ import type { Manifest, SetData } from "@/lib/data/schema";
 import { BOARD_SIZE, MAX_ITEMS } from "@/lib/game/board";
 import { GUIDE_SETS, loadComps } from ".";
 import { ALL_TIER_LISTS } from "./tierlists";
-import type { CompUnit, TierRows } from "./types";
+import type { CompUnit, TierList, TierRows } from "./types";
 
 // Content is validated against live-patch data, which is what the deployed site shows by default.
 const DATA_DIR = join(import.meta.dirname, "..", "..", "public", "data", "latest");
@@ -43,12 +43,26 @@ function unitProblems(units: CompUnit[], data: SetData): string[] {
   });
 }
 
-const ALL_COMPS = (await Promise.all(GUIDE_SETS.map(loadComps))).flat();
+// Each guide with the set of the folder it's in.
+const COMPS_BY_FOLDER = (
+  await Promise.all(GUIDE_SETS.map(async (folder) => (await loadComps(folder)).map((comp) => ({ folder, comp }))))
+).flat();
+const ALL_COMPS = COMPS_BY_FOLDER.map(({ comp }) => comp);
+const TIER_LIST_FILES = Object.entries(
+  import.meta.glob<TierList>("./tierlists/*.ts", { eager: true, import: "default" }),
+).map(([path, list]) => ({ file: path.split("/").at(-1)!, list }));
+const DATE = /^\d{4}-\d{2}-\d{2}$/;
 
 describe("comps", () => {
   it("have unique slugs", () => {
     const slugs = ALL_COMPS.map((comp) => comp.slug);
     expect(slugs.filter((slug, index) => slugs.indexOf(slug) !== index)).toEqual([]);
+  });
+
+  it("sit in their set's folder", () => {
+    // A guide loads with its folder's chunk, so one filed under another set would never be found.
+    const misplaced = COMPS_BY_FOLDER.filter(({ folder, comp }) => comp.set !== folder);
+    expect(misplaced.map(({ folder, comp }) => `${comp.slug} in comps/set${folder}`)).toEqual([]);
   });
 
   for (const comp of ALL_COMPS.filter((comp) => !GENERATED.has(comp.set))) {
@@ -66,7 +80,7 @@ describe("comps", () => {
         .filter((augment) => !augments.has(augment))
         .map((augment) => `unknown augment ${augment}`),
     ];
-    if (!/^\d{4}-\d{2}-\d{2}$/.test(comp.updatedAt)) problems.push(`updatedAt must be YYYY-MM-DD`);
+    if (!DATE.test(comp.updatedAt)) problems.push(`updatedAt must be YYYY-MM-DD`);
     // Pages find a guide's set, and so its chunk, from the slug.
     if (!comp.slug.startsWith(`set${comp.set}-`)) problems.push(`slug must start with set${comp.set}-`);
     expect(problems).toEqual([]);
@@ -74,6 +88,26 @@ describe("comps", () => {
 });
 
 describe("tier lists", () => {
+  it.each(TIER_LIST_FILES.map(({ file, list }) => [file, list] as const))("%s is well formed", (file, list) => {
+    const problems: string[] = [];
+    if (file !== `set${list.set}.ts`) problems.push(`set ${list.set} belongs in set${list.set}.ts`);
+    if (!DATE.test(list.updatedAt)) problems.push("updatedAt must be YYYY-MM-DD");
+    // An entry in two tiers of one list shows wherever the site happens to look first.
+    const sections: [string, TierRows | undefined][] = [
+      ["champions", list.champions],
+      ["items", list.items],
+      ["traits", list.traits],
+      ["augments", list.augments],
+      ...Object.entries(list.fallback ?? {}).map(([kind, rows]): [string, TierRows] => [`fallback ${kind}`, rows]),
+    ];
+    for (const [name, rows] of sections) {
+      const entries = Object.values(rows ?? {}).flat();
+      const repeated = entries.filter((entry, index) => entries.indexOf(entry) !== index);
+      if (repeated.length) problems.push(`${name} lists ${[...new Set(repeated)].join(", ")} more than once`);
+    }
+    expect(problems).toEqual([]);
+  });
+
   for (const list of ALL_TIER_LISTS.filter((list) => !GENERATED.has(list.set))) {
     it.skip(`set ${list.set} references valid game data (no game data for the set)`, () => {});
   }
