@@ -13,6 +13,8 @@ what recurs and what's known.
   production key removes this; until then, setting the `CRAWL_ENABLED` variable to `false` pauses crawling.
 - **Keeping scheduled workflows alive.** GitHub disables scheduled workflows in public repositories after 60 days
   without activity. If stats stop updating, re-enable **Crawl** from the Actions tab.
+- **Merging dependency updates.** Dependabot opens weekly PRs: one for all minor and patch npm updates, one per major
+  npm update, and one for GitHub Actions. CI runs on each; a major update may need code changes before it passes.
 - **Updating tier list overrides and comp guides** when a patch changes the meta (see
   [Writing comps and tier lists](../src/content/README.md)). Tests fail if a patch removes or renames something a
   guide uses.
