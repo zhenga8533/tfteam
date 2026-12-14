@@ -22,18 +22,23 @@ function CardHeading({ icon, title, subtitle }: { icon: React.ReactNode; title: 
   );
 }
 
-const CHAMPION_STATS: { stat: Stat; label: string; value: (champion: Champion) => string }[] = [
-  { stat: "health", label: "Health", value: (c) => formatNumber(c.stats.hp) },
-  { stat: "mana", label: "Mana", value: (c) => `${c.stats.initialMana}/${c.stats.mana}` },
-  { stat: "damage", label: "Attack Damage", value: (c) => formatNumber(c.stats.damage) },
-  { stat: "attackSpeed", label: "Attack Speed", value: (c) => c.stats.attackSpeed.toFixed(2) },
-  { stat: "armor", label: "Armor", value: (c) => formatNumber(c.stats.armor) },
-  { stat: "magicResist", label: "Magic Resist", value: (c) => formatNumber(c.stats.magicResist) },
-  { stat: "critChance", label: "Crit Chance", value: (c) => `${Math.round(c.stats.critChance * 100)}%` },
-  { stat: "range", label: "Range", value: (c) => formatNumber(c.stats.range) },
+type ChampionStatValues = NonNullable<Champion["stats"]>;
+
+const CHAMPION_STATS: { stat: Stat; label: string; value: (stats: ChampionStatValues) => string }[] = [
+  { stat: "health", label: "Health", value: (c) => formatNumber(c.hp) },
+  { stat: "mana", label: "Mana", value: (c) => `${c.initialMana}/${c.mana}` },
+  { stat: "damage", label: "Attack Damage", value: (c) => formatNumber(c.damage) },
+  { stat: "attackSpeed", label: "Attack Speed", value: (c) => c.attackSpeed.toFixed(2) },
+  { stat: "armor", label: "Armor", value: (c) => formatNumber(c.armor) },
+  { stat: "magicResist", label: "Magic Resist", value: (c) => formatNumber(c.magicResist) },
+  { stat: "critChance", label: "Crit Chance", value: (c) => `${Math.round(c.critChance * 100)}%` },
+  { stat: "range", label: "Range", value: (c) => formatNumber(c.range) },
 ];
 
+/** Nothing for a champion without published stats (a partial set's). */
 export function ChampionStats({ champion, className }: { champion: Champion; className?: string }) {
+  const { stats } = champion;
+  if (!stats) return null;
   return (
     <dl className={cn("grid grid-cols-4 gap-x-3 gap-y-1.5 text-xs", className)}>
       {CHAMPION_STATS.map(({ stat, label, value }) => (
@@ -42,7 +47,7 @@ export function ChampionStats({ champion, className }: { champion: Champion; cla
             <StatIcon stat={stat} />
             <span className="sr-only">{label}</span>
           </dt>
-          <dd className="tabular-nums">{value(champion)}</dd>
+          <dd className="tabular-nums">{value(stats)}</dd>
         </div>
       ))}
     </dl>
@@ -145,7 +150,9 @@ export function AugmentCard({ augment }: { augment: Augment }) {
       <CardHeading
         icon={<AugmentIcon augment={augment} decorative className="size-10" />}
         title={augment.name}
-        subtitle={<span className={AUGMENT_TIER_TEXT[augment.tier]}>{AUGMENT_TIER_LABEL[augment.tier]}</span>}
+        subtitle={
+          augment.tier && <span className={AUGMENT_TIER_TEXT[augment.tier]}>{AUGMENT_TIER_LABEL[augment.tier]}</span>
+        }
       />
       <GameText desc={augment.desc} resolve={resolve} className="text-xs" />
     </div>

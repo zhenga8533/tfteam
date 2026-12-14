@@ -21,6 +21,18 @@ describe("parseDescription", () => {
     ]);
   });
 
+  it("closes the last open tag on Riot's bare </>", () => {
+    const lines = parseDescription("Stun them.\r\n\r\n<Rules>TFT <b>Macao</b> Open, 2024</> after");
+    expect(lines).toEqual([
+      [{ type: "text", text: "Stun them.", style: undefined }],
+      [],
+      [
+        { type: "text", text: "TFT Macao Open, 2024", style: "muted" },
+        { type: "text", text: " after", style: undefined },
+      ],
+    ]);
+  });
+
   it("emits stat icons and resolves variables case-insensitively with multipliers", () => {
     const resolve = createResolver({ Damage: [0, 100, 150, 225], healthbonus: 0.25 });
     const [line] = parseDescription("Hit for @damage@ %i:scaleAP% and gain @HealthBonus*100@%", resolve);

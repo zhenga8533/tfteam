@@ -27,18 +27,21 @@ export const championSchema = z.object({
     icon: z.string(),
     variables: z.record(z.string(), z.array(z.number())),
   }),
-  stats: z.object({
-    hp: z.number(),
-    mana: z.number(),
-    initialMana: z.number(),
-    damage: z.number(),
-    attackSpeed: z.number(),
-    armor: z.number(),
-    magicResist: z.number(),
-    critChance: z.number(),
-    critMultiplier: z.number(),
-    range: z.number(),
-  }),
+  /** Absent for a partial set (see `SetData.partial`), whose champion stats aren't published yet. */
+  stats: z
+    .object({
+      hp: z.number(),
+      mana: z.number(),
+      initialMana: z.number(),
+      damage: z.number(),
+      attackSpeed: z.number(),
+      armor: z.number(),
+      magicResist: z.number(),
+      critChance: z.number(),
+      critMultiplier: z.number(),
+      range: z.number(),
+    })
+    .optional(),
 });
 export type Champion = z.infer<typeof championSchema>;
 
@@ -86,7 +89,8 @@ export const augmentSchema = z.object({
   name: z.string(),
   desc: z.string(),
   icon: z.string(),
-  tier: augmentTierSchema,
+  /** Silver, gold or prismatic; absent where a partial set's data doesn't say. */
+  tier: augmentTierSchema.optional(),
   effects: numberRecord,
   associatedTraits: z.array(z.string()),
 });
@@ -95,6 +99,11 @@ export type Augment = z.infer<typeof augmentSchema>;
 export const setDataSchema = z.object({
   number: z.number().int(),
   name: z.string(),
+  /**
+   * Pieced together before CommunityDragon exports the set: Data Dragon's names and icons, traits inferred from match
+   * data, no abilities, champion stats, trait descriptions or shop odds.
+   */
+  partial: z.boolean().optional(),
   champions: z.array(championSchema),
   traits: z.array(traitSchema),
   items: z.array(itemSchema),

@@ -1,9 +1,11 @@
 import type { QueryClient } from "@tanstack/react-query";
 import { Compass } from "lucide-react";
+import { Suspense } from "react";
 import { createRootRouteWithContext, HeadContent, Link, Outlet } from "@tanstack/react-router";
 import { GameHoverCardHost } from "@/components/game/game-hover-card";
 import { Footer } from "@/components/layout/footer";
 import { Header } from "@/components/layout/header";
+import { PartialSetNotice } from "@/components/layout/partial-set-notice";
 import { NotFoundState, SearchButton } from "@/components/layout/not-found-state";
 import { Button } from "@/components/ui/button";
 import { prefetchActiveSet } from "@/lib/data/active-set";
@@ -28,6 +30,9 @@ function RootLayout() {
       {/* At least a screen tall, so the footer starts below the fold and doesn't jump as pages load their data. A
           not-found page is complete and short, so there the footer sits at the bottom of the screen instead. */}
       <main className="mx-auto min-h-dvh w-full max-w-7xl flex-1 px-4 py-8 has-[[data-not-found]]:min-h-0">
+        <Suspense>
+          <PartialSetNotice />
+        </Suspense>
         <Outlet />
       </main>
       <Footer />
