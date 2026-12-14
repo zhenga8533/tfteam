@@ -10,7 +10,7 @@
  */
 import { appendFile, readdir, readFile, rm } from "node:fs/promises";
 import { join, relative, sep } from "node:path";
-import { markBuild } from "./stats/build-cache.ts";
+import { markBuild, reusableBuild } from "./stats/build-cache.ts";
 import { explorerHeaders, staleKeys } from "./stats/explorer-publish.ts";
 import { forEachConcurrently } from "./lib/parallel.ts";
 import { R2BlobStore, r2ConfigFromEnv } from "./store/r2.ts";
@@ -69,7 +69,10 @@ async function main() {
     await bucket.put(`${GITHUB_RUN_ID}/${path}`, contents, explorerHeaders(path));
     bytes += contents.byteLength;
   });
-  const stale = staleKeys(await bucket.list(""));
+  const stats = r2ConfigFromEnv();
+  const statsStore = stats && new R2BlobStore(stats);
+  const reusable = statsStore && !STATS_BUILD_KEY ? await reusableBuild(statsStore) : null;
+  const stale = staleKeys(await bucket.list(""), undefined, reusable?.explorerRun);
   await forEachConcurrently(stale, CONCURRENT_REQUESTS, (key) => bucket.delete(key));
   for (const folder of folders) await rm(folder, { recursive: true, force: true });
 
@@ -81,9 +84,8 @@ async function main() {
   console.log(summary);
   if (GITHUB_STEP_SUMMARY) await appendFile(GITHUB_STEP_SUMMARY, `\n${summary}.\n`);
 
-  const stats = r2ConfigFromEnv();
-  if (STATS_BUILD_KEY && stats) {
-    await markBuild(new R2BlobStore(stats), { key: STATS_BUILD_KEY, explorerRun: GITHUB_RUN_ID });
+  if (STATS_BUILD_KEY && statsStore) {
+    await markBuild(statsStore, { key: STATS_BUILD_KEY, explorerRun: GITHUB_RUN_ID });
   }
 }
 

@@ -40,14 +40,15 @@ export interface Sample {
 }
 
 /**
- * Picks the data to show for a set: the newest patch at the highest rank floor with enough matches.
- * A patch that just released falls back to the previous patch of the same set; a brand-new set has
- * no previous patch, so it drops to lower rank floors instead.
+ * Picks the data to show for a set: the highest rank floor with enough matches, on the newest patch if it has them and
+ * otherwise the previous patch of the same set. So a patch that just released falls back to the previous patch at
+ * Diamond+ rather than dropping its own floor; only early in a set, when neither patch has enough Diamond+ games, do
+ * lower floors come in.
  */
 export function chooseSample(patches: PatchCounters[], minMatches = MIN_MATCHES): Sample | null {
-  const newestFirst = [...patches].sort((a, b) => comparePatches(b.patch, a.patch));
-  for (const [index, patch] of newestFirst.slice(0, 2).entries()) {
-    for (const floor of RANK_FLOORS) {
+  const newestFirst = [...patches].sort((a, b) => comparePatches(b.patch, a.patch)).slice(0, 2);
+  for (const floor of RANK_FLOORS) {
+    for (const [index, patch] of newestFirst.entries()) {
       const counters = countersAtFloor(patch, floor);
       if (counters.matches >= minMatches) return { patch, floor, counters, previousPatch: index > 0 };
     }

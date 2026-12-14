@@ -148,7 +148,8 @@ export function inferTraits(
       holderTrait.push(traits.index(trait));
     }
     for (const [name, tier, count] of entry.traits) {
-      if (tier < 1) continue;
+      // A count below one is broken data; its tier would claim a breakpoint at zero units.
+      if (tier < 1 || count < 1) continue;
       const trait = traits.index(name);
       const data = (byTrait[trait] ??= { boards: new IntList(), counts: new IntList(), tiers: new Map() });
       data.boards.push(board);

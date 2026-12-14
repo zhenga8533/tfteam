@@ -41,4 +41,10 @@ describe("R2BlobStore", () => {
     await expect(store.put("x", "y")).rejects.toThrow(/403/);
     expect(calls).toBe(1);
   });
+
+  it("treats a 404 as missing for reads but as a failure for writes", async () => {
+    const store = new R2BlobStore(config, async () => new Response("NoSuchBucket", { status: 404 }));
+    expect(await store.get("x")).toBeNull();
+    await expect(store.put("x", "y")).rejects.toThrow(/404/);
+  });
 });

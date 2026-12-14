@@ -120,6 +120,15 @@ describe("TFT patch notes", () => {
     ]);
   });
 
+  it("does not read a possessive as a patch letter", () => {
+    const notes = page({
+      props: {
+        body: `<h2>MID-PATCH UPDATE</h2><h4>OCTOBER 8TH</h4><p>Today's patch adjusts a few units.</p>${BALANCE}`,
+      },
+    });
+    expect(parseMidPatches(midPatchSection(nextData(notes)), articles[0]!).map((entry) => entry.letter)).toEqual(["b"]);
+  });
+
   it("re-reads every article of the newest set, and at least the three newest", () => {
     const article = (set: number, minor: number): PatchArticle => ({
       set,

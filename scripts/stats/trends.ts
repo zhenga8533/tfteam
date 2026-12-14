@@ -30,10 +30,18 @@ const priorLines = (lines: Lines) =>
     Object.entries(lines).map(([key, line]) => [key, [line.avg, line.play, line.games] as [number, number, number]]),
   );
 
-/** How the published stats moved since the newest earlier patch with a summary, or null without one. */
+/**
+ * How the published stats moved since the newest earlier patch with a summary at the same rank floor, or null without
+ * one: a change of floor would show up as a change of every entry.
+ */
 export function patchTrend(current: SetStats, summaries: SetStats[]): PatchTrend | null {
   const previous = summaries
-    .filter((summary) => summary.status === "ready" && comparePatches(summary.patch, current.patch) < 0)
+    .filter(
+      (summary) =>
+        summary.status === "ready" &&
+        summary.rankFloor === current.rankFloor &&
+        comparePatches(summary.patch, current.patch) < 0,
+    )
     .sort((a, b) => comparePatches(b.patch, a.patch))[0];
   if (!previous || current.status !== "ready") return null;
   return {

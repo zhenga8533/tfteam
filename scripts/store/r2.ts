@@ -52,7 +52,9 @@ export class R2BlobStore implements BlobStore {
     for (let attempt = 1; ; attempt++) {
       try {
         const response = await this.fetch(await this.signer.sign(`${this.base}${path}`, { method, body, headers }));
-        if (response.ok || response.status === 404) return response;
+        // A missing object is an answer for a read or a delete. For a write, a 404 means the bucket itself is missing
+        // (a wrong bucket name), which must fail rather than pass as a successful upload.
+        if (response.ok || (response.status === 404 && method !== "PUT" && method !== "POST")) return response;
         if (response.status < 500 || attempt === MAX_ATTEMPTS) {
           throw new Error(`R2 ${method} ${path} failed: ${response.status} ${await response.text()}`);
         }

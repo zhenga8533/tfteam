@@ -1,3 +1,5 @@
+import { fetchJson } from "../lib/fetch-json.ts";
+
 export const CDRAGON_BASE = "https://raw.communitydragon.org";
 
 export interface RawItem {
@@ -70,12 +72,6 @@ export interface RawPlannerChampion {
 }
 
 export type RawTeamPlanner = Record<string, RawPlannerChampion[]>;
-
-async function fetchJson<T>(url: string): Promise<T> {
-  const response = await fetch(url);
-  if (!response.ok) throw new Error(`GET ${url} failed: ${response.status} ${response.statusText}`);
-  return (await response.json()) as T;
-}
 
 export const fetchVersion = (patch: string) =>
   fetchJson<{ version: string }>(`${CDRAGON_BASE}/${patch}/content-metadata.json`).then(({ version }) => version);
