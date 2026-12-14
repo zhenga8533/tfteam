@@ -1,4 +1,4 @@
-import { Link } from "@tanstack/react-router";
+import { Link, useLocation } from "@tanstack/react-router";
 import { ChevronDown, Menu } from "lucide-react";
 import { Suspense, useState } from "react";
 import { Button } from "@/components/ui/button";
@@ -10,7 +10,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { Sheet, SheetContent, SheetHeader, SheetTitle, SheetTrigger } from "@/components/ui/sheet";
 import { CommandSearch } from "./command-search";
-import { isNavGroup, NAV } from "./nav";
+import { isNavGroup, NAV, type NavGroup } from "./nav";
 import { PatchSwitcher } from "./patch-switcher";
 import { ThemeToggle } from "./theme-toggle";
 
@@ -28,13 +28,23 @@ function Logo() {
 const navLinkClass =
   "inline-flex h-9 items-center gap-1 rounded-md px-3 text-sm font-medium text-muted-foreground transition-colors hover:bg-accent hover:text-foreground data-[status=active]:text-foreground";
 
+/** Whether `path` is one of `group`'s pages or a detail page under one (e.g. a champion under Champions). */
+const inGroup = (group: NavGroup, path: string) =>
+  group.links.some((link) => path === link.to || path.startsWith(`${link.to}/`));
+
 function DesktopNav() {
+  // Without the base path, so it compares with the nav's links.
+  const path = useLocation({ select: (location) => location.pathname });
   return (
     <nav className="hidden items-center gap-1 md:flex" aria-label="Main">
       {NAV.map((entry) =>
         isNavGroup(entry) ? (
           <DropdownMenu key={entry.label}>
-            <DropdownMenuTrigger className={navLinkClass}>
+            <DropdownMenuTrigger
+              className={navLinkClass}
+              // Marked like an active link, so the menu holding the current page reads as current too.
+              data-status={inGroup(entry, path) ? "active" : undefined}
+            >
               {entry.label}
               <ChevronDown className="size-3.5 opacity-60" />
             </DropdownMenuTrigger>

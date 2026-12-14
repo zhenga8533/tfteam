@@ -1,5 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { useMemo, useState } from "react";
+import { type KeyboardEvent, useMemo, useState } from "react";
 import { ItemCard } from "@/components/game/cards";
 import { type ItemFilters, itemKindsIn, parseItemFilters } from "@/components/game/filter-params";
 import { ItemKindFilter } from "@/components/game/filters";
@@ -92,9 +92,40 @@ function CraftingTable() {
       .map((item) => [recipeKey(item.composition[0]!, item.composition[1]!), item]),
   );
   const [active, setActive] = useState<string | null>(null);
+  // The table is one tab stop; arrow keys move within it (a roving tabindex), so the item list below isn't 100 tabs away.
+  const [focusAt, setFocusAt] = useState<[row: number, column: number]>([0, 1]);
   const shown = (active && itemsByApi.get(active)) ?? byRecipe.values().next().value;
 
   if (components.length === 0 || !shown) return null;
+
+  // Row and column 0 hold the components; the cell at [0, 0] is empty.
+  const itemAt = (row: number, column: number): Item | undefined => {
+    if (row === 0) return components[column - 1];
+    if (column === 0) return components[row - 1];
+    const [a, b] = [components[row - 1], components[column - 1]];
+    return a && b ? byRecipe.get(recipeKey(a.apiName, b.apiName)) : undefined;
+  };
+  const moves: Record<string, [number, number]> = {
+    ArrowUp: [-1, 0],
+    ArrowDown: [1, 0],
+    ArrowLeft: [0, -1],
+    ArrowRight: [0, 1],
+  };
+  const onKeyDown = (event: KeyboardEvent<HTMLTableElement>) => {
+    const move = moves[event.key];
+    if (!move) return;
+    event.preventDefault();
+    let [row, column] = focusAt;
+    // Step past empty cells to the next item in that direction, if any.
+    for (;;) {
+      row += move[0];
+      column += move[1];
+      if (row < 0 || column < 0 || row > components.length || column > components.length) return;
+      if (itemAt(row, column)) break;
+    }
+    setFocusAt([row, column]);
+    event.currentTarget.querySelector<HTMLElement>(`[data-cell="${row}:${column}"]`)?.focus();
+  };
 
   const hoveredComponent = active && shown.kind === "component" ? shown.apiName : null;
   const highlighted = (item: Item) =>
@@ -102,12 +133,17 @@ function CraftingTable() {
     (item.kind === "component" && shown.composition.includes(item.apiName) && active !== null);
   const dimmed = (item: Item) => hoveredComponent !== null && !item.composition.includes(hoveredComponent);
 
-  const cell = (item: Item) => (
+  const cell = (item: Item, row: number, column: number) => (
     <Link
       to="/items/$apiName"
       params={{ apiName: item.apiName }}
       onMouseEnter={() => setActive(item.apiName)}
-      onFocus={() => setActive(item.apiName)}
+      onFocus={() => {
+        setActive(item.apiName);
+        setFocusAt([row, column]);
+      }}
+      data-cell={`${row}:${column}`}
+      tabIndex={focusAt[0] === row && focusAt[1] === column ? 0 : -1}
       aria-label={item.name}
       className={cn(
         "block rounded-sm transition-opacity outline-none focus-visible:ring-2 focus-visible:ring-ring",
@@ -124,26 +160,30 @@ function CraftingTable() {
       <h2 className="mb-3 font-display text-lg font-semibold">Crafting table</h2>
       <div className="flex flex-col gap-4 rounded-xl border bg-card p-3 lg:flex-row lg:items-start">
         <div className="overflow-x-auto">
-          <table className="border-separate border-spacing-1">
+          <table
+            className="border-separate border-spacing-1"
+            aria-label="Crafting table: use the arrow keys to move between items"
+            onKeyDown={onKeyDown}
+          >
             <thead>
               <tr>
                 <th />
-                {components.map((component) => (
+                {components.map((component, i) => (
                   <th key={component.apiName} scope="col">
-                    {cell(component)}
+                    {cell(component, 0, i + 1)}
                   </th>
                 ))}
               </tr>
             </thead>
             <tbody>
-              {components.map((row) => (
+              {components.map((row, r) => (
                 <tr key={row.apiName}>
-                  <th scope="row">{cell(row)}</th>
-                  {components.map((column) => {
-                    const item = byRecipe.get(recipeKey(row.apiName, column.apiName));
+                  <th scope="row">{cell(row, r + 1, 0)}</th>
+                  {components.map((column, c) => {
+                    const item = itemAt(r + 1, c + 1);
                     return (
                       <td key={column.apiName} className="rounded-sm bg-muted/40 p-0.5">
-                        {item && cell(item)}
+                        {item && cell(item, r + 1, c + 1)}
                       </td>
                     );
                   })}
@@ -152,7 +192,7 @@ function CraftingTable() {
             </tbody>
           </table>
         </div>
-        <aside className="min-w-0 flex-1 rounded-lg border bg-background/40 p-4 lg:sticky lg:top-20" aria-live="polite">
+        <aside className="min-w-0 flex-1 rounded-lg border bg-background/40 p-4 lg:sticky lg:top-20">
           <ItemDetails item={shown} />
         </aside>
       </div>
@@ -164,10 +204,11 @@ function ItemsPage() {
   const { items } = useGameData();
   const stats = useStats();
   const search = Route.useSearch();
-  const kind = search.kind ?? "completed";
+  // A search looks in every category unless one is picked; browsing starts on completed items.
+  const kind = search.kind ?? (search.q ? undefined : "completed");
   const kinds = itemKindsIn(items);
   const filtered = useMemo(() => {
-    const shown = items.filter((item) => item.kind === kind && matches(item.name, search.q));
+    const shown = items.filter((item) => (!kind || item.kind === kind) && matches(item.name, search.q));
     return search.sort && stats?.status === "ready"
       ? orderEntries(shown, (item) => stats.items[item.apiName], search.sort)
       : shown;
@@ -185,7 +226,7 @@ function ItemsPage() {
           onChange={(q) => update({ q: q || undefined })}
           placeholder="Search items"
         />
-        <ItemKindFilter kinds={kinds} value={kind} onChange={(next) => next && update({ kind: next })} />
+        <ItemKindFilter kinds={kinds} value={kind} onChange={(next) => update({ kind: next })} allowNone={!!search.q} />
         {stats?.status === "ready" && (
           <SortFilter
             defaultLabel="By name"

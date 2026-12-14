@@ -1,5 +1,5 @@
 import { Check, ChevronDown, Search, X } from "lucide-react";
-import { type ReactNode, useState } from "react";
+import { type ReactNode, useId, useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Popover, PopoverContent, PopoverTrigger } from "@/components/ui/popover";
 import { matches } from "@/lib/search";
@@ -35,6 +35,8 @@ export function EntityPicker({
   clearable = true,
   className,
 }: EntityPickerProps) {
+  const id = useId();
+  const optionId = (index: number) => `${id}-option-${index}`;
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
@@ -110,17 +112,25 @@ export function EntityPicker({
             }}
             placeholder="Search"
             aria-label={`Search ${label.toLowerCase()}`}
+            // The highlighted option is announced as the arrow keys move it, while focus stays in the search box.
+            role="combobox"
+            aria-expanded
+            aria-controls={`${id}-list`}
+            aria-autocomplete="list"
+            aria-activedescendant={shown.length ? optionId(highlighted) : undefined}
             className="h-9 flex-1 bg-transparent text-sm outline-none placeholder:text-muted-foreground"
           />
         </div>
-        <ul role="listbox" aria-label={label} className="max-h-72 overflow-y-auto p-1">
+        <ul id={`${id}-list`} role="listbox" aria-label={label} className="max-h-72 overflow-y-auto p-1">
           {shown.length === 0 && <li className="p-4 text-center text-sm text-muted-foreground">Nothing matches.</li>}
           {shown.map((option, index) => (
             <li key={option?.key ?? "all"}>
               <button
                 type="button"
+                id={optionId(index)}
                 role="option"
-                aria-selected={(option?.key ?? undefined) === value}
+                tabIndex={-1}
+                aria-selected={index === highlighted}
                 onMouseMove={() => setActive(index)}
                 onClick={() => pick(option)}
                 className={cn(
@@ -135,7 +145,12 @@ export function EntityPicker({
                 )}
                 <span className="min-w-0 flex-1 truncate">{option?.label ?? placeholder}</span>
                 {option?.hint && <span className="text-xs text-muted-foreground">{option.hint}</span>}
-                {(option?.key ?? undefined) === value && <Check className="size-4 shrink-0" />}
+                {(option?.key ?? undefined) === value && (
+                  <>
+                    <Check className="size-4 shrink-0" aria-hidden />
+                    <span className="sr-only">(current)</span>
+                  </>
+                )}
               </button>
             </li>
           ))}

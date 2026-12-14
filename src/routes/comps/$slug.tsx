@@ -1,5 +1,5 @@
 import { createFileRoute, Link, notFound } from "@tanstack/react-router";
-import { ArrowLeft, Hammer } from "lucide-react";
+import { Hammer } from "lucide-react";
 import { AugmentCard } from "@/components/game/cards";
 import { GameHoverCard } from "@/components/game/game-hover-card";
 import { AugmentIcon } from "@/components/game/icons";
@@ -23,6 +23,7 @@ import { useOpenInBuilder } from "@/features/comps/use-open-in-builder";
 import { StatSummary } from "@/features/stats/components/stat-summary";
 import type { CompUnit } from "@/content/types";
 import { useAutoComps, useGameData } from "@/lib/data/hooks";
+import { BackLink } from "@/components/layout/back-link";
 
 export const Route = createFileRoute("/comps/$slug")({
   loader: async ({ params }) => {
@@ -90,12 +91,7 @@ function CompGuidePage() {
 
   return (
     <div className="space-y-6">
-      <Link
-        to="/tierlist/comps"
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" /> Comp Tier List
-      </Link>
+      <BackLink to="/tierlist/comps">Comp Tier List</BackLink>
 
       <header className="flex flex-wrap items-start gap-4">
         <TierBadge tier={comp.tier} className="size-14 text-3xl" />

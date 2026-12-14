@@ -44,8 +44,10 @@ The site works without match stats; stats need a crawl first (see [Deployment](d
 | `npm run data` / `npm run data:force` | Regenerate game data when the patch changes / always         |
 | `npm run crawl`                       | Crawl ranked matches (needs `RIOT_API_KEY`)                  |
 | `npm run stats`                       | Build stats from the stored matches                          |
+| `npm run partial-set`                 | Fill in a live set CommunityDragon doesn't export yet        |
+| `npm run import:guides`               | Re-import comp guides and augment tiers (see `src/content`)  |
 | `npm test`                            | Unit tests, including checks of comp and tier list content   |
-| `npm run test:e2e`                    | Smoke-test the built site in a browser (Playwright)          |
+| `npm run test:e2e`                    | Smoke-test the built site in a browser (needs Google Chrome) |
 | `npm run lint` / `npm run format`     | Lint with ESLint / format with Prettier                      |
 
 ## Project layout

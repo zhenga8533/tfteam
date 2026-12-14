@@ -1,5 +1,4 @@
-import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft } from "lucide-react";
+import { createFileRoute } from "@tanstack/react-router";
 import { MissingEntry } from "@/components/game/missing-entry";
 import { TraitCard } from "@/components/game/cards";
 import { TraitIcon } from "@/components/game/icons";
@@ -17,9 +16,16 @@ import { StatsMeta } from "@/features/stats/components/stats-meta";
 import { useGameData, useStats, useTraitStats } from "@/lib/data/hooks";
 import type { Trait, TraitStats } from "@/lib/data/schema";
 import { breakpointOf, traitKey, traitStyle } from "@/lib/game/traits";
+import { loadActiveSetData } from "@/lib/data/active-set";
+import { BackLink } from "@/components/layout/back-link";
 
 export const Route = createFileRoute("/traits_/$apiName")({
-  head: () => ({ meta: [{ title: "Trait Stats · TFTeam" }] }),
+  loader: async ({ context: { queryClient }, params }) => ({
+    name: (await loadActiveSetData(queryClient)).traits.find((entry) => entry.apiName === params.apiName)?.name,
+  }),
+  head: ({ loaderData }) => ({
+    meta: [{ title: `${loaderData?.name ?? "Trait Stats"} · TFTeam` }],
+  }),
   component: TraitPage,
 });
 
@@ -111,9 +117,7 @@ function TraitPage() {
 
   return (
     <div className="space-y-6">
-      <Link to="/traits" className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground">
-        <ArrowLeft className="size-4" /> Traits
-      </Link>
+      <BackLink to="/traits">Traits</BackLink>
       <header className="flex flex-wrap items-center gap-4">
         <TraitIcon trait={trait} style={top ? traitStyle(top.style) : undefined} className="size-16" />
         <div className="min-w-0 flex-1 space-y-1">

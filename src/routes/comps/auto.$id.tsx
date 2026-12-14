@@ -2,7 +2,7 @@ import { NotFoundState, SearchButton } from "@/components/layout/not-found-state
 import { parsePatch, parseRank } from "@/features/stats/scope";
 import type { AutoComp, RankFloor, SetStats } from "@/lib/data/schema";
 import { createFileRoute, Link } from "@tanstack/react-router";
-import { ArrowLeft, Hammer, Trophy } from "lucide-react";
+import { Hammer, Trophy } from "lucide-react";
 import { ChampionCard } from "@/components/game/cards";
 import { GameHoverCard } from "@/components/game/game-hover-card";
 import { ChampionIcon } from "@/components/game/icons";
@@ -25,6 +25,7 @@ import { findComp } from "@/lib/game/comp-signature";
 import { stageRound } from "@/lib/game/rounds";
 import { useActiveSet, useAutoComps, useCompTrendPatch, useGameData, useStats, useTierStats } from "@/lib/data/hooks";
 import { TrendBadge } from "@/features/stats/components/patch-trend";
+import { BackLink } from "@/components/layout/back-link";
 
 export const Route = createFileRoute("/comps/auto/$id")({
   head: () => ({ meta: [{ title: "Comp Stats · TFTeam" }] }),
@@ -109,7 +110,17 @@ function AutoCompPage() {
   const comps = useAutoComps(rank, patch);
   const comp = comps && findComp(comps, id);
 
-  if (!stats) return <NoStats subject="this comp" />;
+  if (!stats) {
+    return (
+      <div className="space-y-6">
+        <BackLink to="/tierlist/comps" search={{ rank, patch }}>
+          Comp Tier List
+        </BackLink>
+        <h1 className="font-display text-3xl font-bold tracking-tight">Comp Stats</h1>
+        <NoStats subject="this comp" />
+      </div>
+    );
+  }
   if (!comp) {
     return (
       <>
@@ -153,13 +164,9 @@ function AutoCompDetail({
 
   return (
     <div className="space-y-6">
-      <Link
-        to="/tierlist/comps"
-        search={{ rank, patch }}
-        className="inline-flex items-center gap-1 text-sm text-muted-foreground hover:text-foreground"
-      >
-        <ArrowLeft className="size-4" /> Comp Tier List
-      </Link>
+      <BackLink to="/tierlist/comps" search={{ rank, patch }}>
+        Comp Tier List
+      </BackLink>
 
       <header className="flex flex-wrap items-start gap-4">
         {comp.tier && <TierBadge tier={comp.tier} className="size-14 text-3xl" />}

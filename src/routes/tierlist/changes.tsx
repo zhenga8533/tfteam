@@ -18,7 +18,7 @@ import { PageHeader } from "@/components/layout/page-header";
 import { SearchInput } from "@/components/layout/search-input";
 import { Section } from "@/components/layout/section";
 import { Button } from "@/components/ui/button";
-import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
+import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs";
 import { CompFilterBar } from "@/features/comps/components/comp-filter-bar";
 import { type CompFilters, parseCompFilters, passesCompFilters } from "@/features/comps/filters";
 import {
@@ -405,6 +405,7 @@ function PatchChangesPage() {
     kind: undefined,
     champions: undefined,
     traits: undefined,
+    items: undefined,
   };
 
   return (
@@ -466,15 +467,23 @@ function PatchChangesPage() {
             )}
             {view === "comps" && <CompFilterBar value={search} onChange={update} />}
           </div>
-          {view === "champions" && <ChampionChanges stats={stats} filters={search} />}
-          {view === "items" && <ItemChanges stats={stats} filters={search} />}
-          {view === "traits" && <TraitChanges stats={stats} q={search.q} />}
-          {view === "comps" &&
-            (comps?.trendPatch ? (
+          {/* Each tab names its panel, so every view sits in one, though only the shown one renders. */}
+          <TabsContent value="champions">
+            <ChampionChanges stats={stats} filters={search} />
+          </TabsContent>
+          <TabsContent value="items">
+            <ItemChanges stats={stats} filters={search} />
+          </TabsContent>
+          <TabsContent value="traits">
+            <TraitChanges stats={stats} q={search.q} />
+          </TabsContent>
+          <TabsContent value="comps">
+            {comps?.trendPatch ? (
               <CompChanges file={comps} after={stats.patch} filters={search} rank={rank} patch={patch} />
             ) : (
               <NoChanges stats={stats} />
-            ))}
+            )}
+          </TabsContent>
         </Tabs>
       )}
     </>

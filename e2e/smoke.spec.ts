@@ -181,11 +181,12 @@ test("comp filters narrow the comps by champion", async ({ page }) => {
   const all = await cards.count();
 
   await page.getByRole("button", { name: /^Add a champion filter/ }).click();
-  await page.getByRole("textbox", { name: /Search add a champion filter/ }).fill("Ahri");
+  await page.getByRole("combobox", { name: /Search add a champion filter/ }).fill("Ahri");
   await page.getByRole("option", { name: /Ahri/ }).first().click();
   await expect(page.getByRole("list", { name: "Active filters" })).toContainText("Ahri");
-  await expect(cards.first()).toContainText("Blossom");
-  expect(await cards.count()).toBeLessThanOrEqual(all);
+  // Fewer guides, each fielding Ahri.
+  await expect.poll(() => cards.count()).toBeLessThan(all);
+  for (const card of await cards.all()) await expect(card.getByRole("img", { name: "Ahri" }).first()).toBeAttached();
 
   await page.getByRole("button", { name: "Clear filters" }).click();
   await expect(cards).toHaveCount(all);

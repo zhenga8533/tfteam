@@ -350,7 +350,7 @@ function ComparePage() {
             options={options.filter((option) => option.key !== search[slot === "a" ? "b" : "a"])}
             value={search[slot]}
             onChange={(value) => update({ [slot]: value })}
-            placeholder={`Pick a ${singular}`}
+            placeholder={`Pick ${/^[aeiou]/.test(singular) ? "an" : "a"} ${singular}`}
             label={`${slot === "a" ? "First" : "Second"} ${singular}`}
             className="w-56"
           />

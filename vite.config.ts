@@ -10,7 +10,10 @@ import { defineConfig, type Plugin } from "vite";
 async function staticRoutes(): Promise<string[]> {
   const tree = await readFile("src/routeTree.gen.ts", "utf8");
   const fullPaths = tree.slice(tree.indexOf("fullPaths:"), tree.indexOf("fileRoutesByTo:"));
-  return [...fullPaths.matchAll(/'(\/[^'$]+)'/g)].map((match) => match[1]!);
+  const routes = [...fullPaths.matchAll(/'(\/[^'$]+)'/g)].map((match) => match[1]!);
+  // The route tree's format belongs to the router plugin; if it changes, fail rather than drop every route's page.
+  if (routes.length === 0) throw new Error("Found no routes in src/routeTree.gen.ts; update staticRoutes()");
+  return routes;
 }
 
 /**

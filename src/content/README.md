@@ -11,7 +11,7 @@ A set's guides load together, as one chunk, when a page needs them; a guide's sl
 
 ## Tier lists
 
-Champion, item and trait tiers are generated from match stats (see the README's Match Stats section). The rows in
+Champion, item and trait tiers are generated from match stats (see [Match stats](../../docs/match-stats.md)). The rows in
 `tierlists/set{N}.ts` override individual tiers. A listed entry moves to that tier, and everything else keeps its
 generated tier. Overridden entries carry a pin on the tier list, so visitors can tell them from stats-based tiers:
 
@@ -45,6 +45,18 @@ the whole list as the fallback, keeping the file's other sections. Copy or downl
 
 References use the `apiName` values from the generated game data, e.g. `DA_18_Ahri` or `TFT_Item_BlueBuff`.
 The Champions, Items and Augments pages show each entry's name, and `public/data/latest/set{N}.json` contains the apiNames.
+
+## Imported guides
+
+Most guides, and each set's augment tier list, are imported from TFT Academy (used with their permission) by
+`npm run import:guides` (`scripts/import-guides.ts`, with the conversion in `scripts/guides/`). Run `npm run data`
+first; the import checks every guide against the generated game data. Boards, items, augments and tiers come from
+their data, and every piece of text is written by the importer, never copied.
+
+Re-running it replaces every guide an earlier import wrote, which is every guide whose `source` names TFT Academy,
+and each set's `augments`. Hand-written guides and tier overrides are left alone. **To keep a hand edit to an
+imported guide, remove its `source`**, or the next import deletes the edit. A run that gets no guides for a set
+leaves that set's imported guides in place.
 
 ## Validation
 

@@ -18,12 +18,14 @@ import { share } from "@/features/stats/format";
 import { AvgPlacement, StatSummary } from "@/features/stats/components/stat-summary";
 import { useGameData, useStats } from "@/lib/data/hooks";
 import type { Champion } from "@/lib/data/schema";
-import { oneOf } from "@/lib/search";
+import { oneOf, stringParam } from "@/lib/search";
 import { useUpdateSearch } from "@/lib/use-update-search";
 import { cn } from "@/lib/utils";
 
 interface ChampionSearch extends ChampionFilters {
   sort?: DatabaseSort;
+  /** The champion whose card is open, so the card has a link and Back closes it. */
+  champion?: string;
 }
 
 export const Route = createFileRoute("/champions")({
@@ -31,6 +33,7 @@ export const Route = createFileRoute("/champions")({
   validateSearch: (search: Record<string, unknown>): ChampionSearch => ({
     ...parseChampionFilters(search),
     sort: oneOf(DATABASE_SORTS, search.sort),
+    champion: stringParam(search.champion),
   }),
   component: ChampionsPage,
 });
@@ -124,9 +127,16 @@ function SplashBanner({ champion }: { champion: Champion }) {
 }
 
 function ChampionsPage() {
-  const { champions } = useGameData();
+  const { champions, championsByApi } = useGameData();
   const search = Route.useSearch();
-  const [selected, setSelected] = useState<Champion | null>(null);
+  const navigate = Route.useNavigate();
+  const selected = (search.champion && championsByApi.get(search.champion)) || null;
+  // Opening a card is a step Back can undo; closing it replaces that step rather than adding another.
+  const setSelected = (champion: Champion | null) =>
+    void navigate({
+      search: (previous) => ({ ...previous, champion: champion?.apiName }),
+      replace: champion === null,
+    });
 
   const update = useUpdateSearch<ChampionSearch>();
 

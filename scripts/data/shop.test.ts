@@ -34,6 +34,15 @@ describe("buildShop", () => {
     });
   });
 
+  it("takes the five numbers that are shares of a roll, and gives up when a level has none", () => {
+    const odds = (level: Record<string, unknown>) => ({
+      ...map,
+      "{odds}": { mDropRatesByLevel: [{ "{a}": [5, 4, 3, 2, 1], ...level }] },
+    });
+    expect(buildShop(odds({ "{b}": [0.5, 0.5, 0, 0, 0] }), 18)?.odds).toEqual([[0.5, 0.5, 0, 0, 0]]);
+    expect(buildShop(odds({}), 18)).toBeNull();
+  });
+
   it("is null for sets without shop data", () => {
     expect(buildShop(map, 3)).toBeNull();
   });
