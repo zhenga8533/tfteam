@@ -35,7 +35,7 @@ const toBoards = (rows: BoardRow[]) =>
   }));
 
 // 1. Accuracy on a set whose answer is known.
-{
+if (process.env.KNOWN_SET !== "0") {
   const data = await setData(KNOWN_SET);
   const rows = await readSet(KNOWN_SET);
   const emblems = new Map(
@@ -133,5 +133,49 @@ const toBoards = (rows: BoardRow[]) =>
     console.log(`  unknown items: ${top(unknown.items)}`);
     const sample = rows[0];
     if (sample) console.log(`  sample board: ${JSON.stringify(sample).slice(0, 600)}`);
+  }
+}
+
+// 3. How odd traits count: per trait, the most common (inferred members on board, holders of its emblem, reported
+// count, tier) combinations, and for each candidate unit how much more often it's on boards with the trait active.
+{
+  const newest = Math.max(...chunks.map((c) => c.set));
+  const data = await setData(newest).catch(() => null);
+  const rows = data ? await readSet(newest) : [];
+  const odd = (process.env.ODD_TRAITS ?? "").split(",").filter(Boolean);
+  for (const traitId of odd) {
+    const members = new Set(
+      data!.champions.filter((c) => c.traits.includes(traitId)).map((c) => c.apiName.toLowerCase()),
+    );
+    const emblem = data!.items.find((i) => i.kind === "emblem" && i.trait === traitId)?.apiName.toLowerCase();
+    const combos = new Map<string, number>();
+    const unitActive = new Map<string, number>();
+    const unitAll = new Map<string, number>();
+    let active = 0;
+    for (const [, , , , level, units, traits] of rows) {
+      const hit = traits.find(([t]) => t.toLowerCase() === traitId.toLowerCase());
+      const present = units.filter(([u]) => members.has(u.toLowerCase()));
+      const distinct = new Set(present.map(([u]) => u.toLowerCase())).size;
+      const emblems = units.filter(([, , items]) => items.some((i) => i.toLowerCase() === emblem)).length;
+      if (hit) {
+        active += 1;
+        const key = `units ${distinct} (copies ${present.length}) emblems ${emblems} lvl ${level} -> count ${hit[2]} tier ${hit[1]}`;
+        combos.set(key, (combos.get(key) ?? 0) + 1);
+      }
+      for (const u of new Set(units.map(([u]) => u))) {
+        unitAll.set(u, (unitAll.get(u) ?? 0) + 1);
+        if (hit) unitActive.set(u, (unitActive.get(u) ?? 0) + 1);
+      }
+    }
+    console.log(
+      `\n== ${traitId}: active on ${active}/${rows.length} boards; inferred members ${[...members].join(", ")}`,
+    );
+    for (const [k, n] of [...combos].sort((a, b) => b[1] - a[1]).slice(0, 25)) console.log(`  ${n}\t${k}`);
+    const lift = [...unitActive]
+      .map(([u, n]) => [u, n / active / ((unitAll.get(u) ?? 1) / rows.length), n] as const)
+      .filter(([, , n]) => n >= 30)
+      .sort((a, b) => b[1] - a[1])
+      .slice(0, 15);
+    console.log(`  lift: ${lift.map(([u, l, n]) => `${u} ${l.toFixed(1)}x (${n})`).join(", ")}`);
   }
 }

@@ -24,6 +24,8 @@ jobs:
           R2_BUCKET: ${{ secrets.R2_BUCKET }}
       - run: npx tsx scripts/check-inference.ts
         env:
+          KNOWN_SET: "0"
+          ODD_TRAITS: DA_KDA19,DA_Collab19,DA_TrueDamage19,DA_Heartsteel19,DA_Pentakill19,DA_Seraphine19_IndieTrait,DA_Seraphine19_RisingStarTrait,DA_Seraphine19_SuperstarTrait
           R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
           R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
           R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
