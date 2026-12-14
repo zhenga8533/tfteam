@@ -1,6 +1,6 @@
 import { createFileRoute } from "@tanstack/react-router";
 import { ChevronDown, Copy, Eraser, FileCode, ImageDown, Link2, RotateCcw, Share2 } from "lucide-react";
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { toast } from "sonner";
 import { PageHeader } from "@/components/layout/page-header";
 import { Button } from "@/components/ui/button";
@@ -18,15 +18,16 @@ import {
   decodeTierListCode,
   encodeTierListCode,
   isMakerKind,
+  knownRows,
   MAKER_KINDS,
   type MakerKind,
 } from "@/features/tier-maker/model";
-import { useDraft, useTierMakerStore } from "@/features/tier-maker/store";
+import { draftKey, useDraft, useTierMakerStore } from "@/features/tier-maker/store";
 import { renderTierListImage } from "@/features/tier-maker/tier-image";
 import { type MakerSource, useMakerSource } from "@/features/tier-maker/use-maker-source";
 import { imageFileName } from "@/lib/canvas";
 import { copyImage, copyText, saveImage, siteUrl } from "@/lib/share";
-import { useActiveSet } from "@/lib/data/hooks";
+import { useActiveSet, useSwitchSet } from "@/lib/data/hooks";
 import { stringParam } from "@/lib/search";
 import { useUpdateSearch } from "@/lib/use-update-search";
 
@@ -59,31 +60,47 @@ export const Route = createFileRoute("/tools/tier-list")({
   component: TierListMakerPage,
 });
 
-/** Loads a shared link's tier list as the draft for its kind, then drops the code from the URL. */
+/**
+ * Loads a shared link's tier list as the draft for its kind, switching to the link's set and tab first, then drops the
+ * code from the URL. The previous draft can be restored from the toast.
+ */
 function useSharedList(code: string | undefined, kind: MakerKind, source: MakerSource) {
   const { set } = useActiveSet();
-  const setDraft = useTierMakerStore((state) => state.setDraft);
+  const switchSet = useSwitchSet();
+  const { setDraft, clearDraft } = useTierMakerStore();
   const update = useUpdateSearch<TierListMakerSearch>();
   // The effect reruns before the URL drops the code, so each code is handled once.
   const handled = useRef<string | null>(null);
+  // The set switch shows up a few renders later; it's asked for once per link.
+  const switched = useRef<string | null>(null);
   useEffect(() => {
     if (!code || handled.current === code) return;
+    // Entries are checked against the link's own set and kind, so switch to them first.
     const peek = decodeTierListCode(code, () => true);
+    if (peek.ok && peek.set !== set && (switched.current === code || switchSet(peek.set))) {
+      switched.current = code;
+      return;
+    }
     if (peek.ok && peek.set === set && peek.kind !== kind) {
-      // Switch tabs first, so the entries it's checked against are that kind's.
       update({ kind: peek.kind });
       return;
     }
     handled.current = code;
     const shared = decodeTierListCode(code, (key) => source.byKey.has(key));
     if (!shared.ok) toast.error(shared.error);
-    else if (shared.set !== set) toast.error(`That tier list is for Set ${shared.set}. Switch sets to open it.`);
+    else if (shared.set !== set) toast.error(`Set ${shared.set} isn't available here.`);
     else {
+      const previous = useTierMakerStore.getState().drafts[draftKey(set, shared.kind)];
       setDraft(set, shared.kind, shared.rows);
-      toast.success("Loaded the shared tier list.");
+      toast.success("Loaded the shared tier list.", {
+        action: {
+          label: "Undo",
+          onClick: () => (previous ? setDraft(set, shared.kind, previous) : clearDraft(set, shared.kind)),
+        },
+      });
     }
     update({ list: undefined });
-  }, [code, kind, set, source.byKey, setDraft, update]);
+  }, [code, kind, set, source.byKey, switchSet, setDraft, clearDraft, update]);
 }
 
 const ranked = (rows: TierRows) => Object.values(rows).reduce((total, keys) => total + keys.length, 0);
@@ -99,7 +116,8 @@ function TierListMakerPage() {
   const [exporting, setExporting] = useState(false);
   useSharedList(search.list, kind, source);
 
-  const rows = draft ?? source.siteRows;
+  // A draft saved before a patch can name entries the set no longer has; they're left out rather than kept hidden.
+  const rows = useMemo(() => (draft ? knownRows(draft, source.byKey) : source.siteRows), [draft, source]);
   const change = (next: TierRows) => setDraft(set, kind, next);
   const withUndo = (message: string, apply: () => void) => {
     const previous = draft;

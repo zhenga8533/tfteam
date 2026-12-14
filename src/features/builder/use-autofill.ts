@@ -18,7 +18,7 @@ const SUGGESTIONS = 3;
  */
 export function useAutofill(enabled: boolean) {
   const data = useGameData();
-  const { set, board, level, openSlots, setBoard, addChampions } = useBuilder();
+  const { set, board, level, openSlots, restoreBoard, addChampions } = useBuilder();
   const { patch } = useActiveSet();
   // Not suspending: autofill works without stats, it just breaks ties by cost instead of placement.
   const stats = useQuery(statsQuery(patch, set)).data;
@@ -50,7 +50,7 @@ export function useAutofill(enabled: boolean) {
     const previous = board;
     addChampions(champions);
     toast(`Added ${champions.map((champion) => champion.name).join(", ")}.`, {
-      action: { label: "Undo", onClick: () => setBoard(previous) },
+      action: { label: "Undo", onClick: () => restoreBoard(level, previous) },
     });
   };
 

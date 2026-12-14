@@ -1,8 +1,7 @@
 import { useNavigate } from "@tanstack/react-router";
 import { useEffect, useRef } from "react";
 import { toast } from "sonner";
-import { useActiveSet, useGameData } from "@/lib/data/hooks";
-import { useSettings } from "@/stores/settings";
+import { useActiveSet, useGameData, useSwitchSet } from "@/lib/data/hooks";
 import { decodeShareCode } from "./share-link";
 import { EMPTY_TEAM, teamOf, useBuilderStore } from "./store";
 
@@ -14,7 +13,7 @@ export function useSharedTeam(code: string | undefined) {
   const navigate = useNavigate();
   const { set, sets } = useActiveSet();
   const { championsByApi } = useGameData();
-  const setSet = useSettings((state) => state.setSet);
+  const switchSet = useSwitchSet();
   const setTeam = useBuilderStore((state) => state.setTeam);
   // Effects run twice in development; a link must only load (and toast) once.
   const handled = useRef<string | null>(null);
@@ -32,7 +31,7 @@ export function useSharedTeam(code: string | undefined) {
     }
     // Validate champions against the link's own set, so switch to it first.
     if (header.set !== set) {
-      setSet(header.set === sets[0] ? null : header.set);
+      switchSet(header.set);
       return;
     }
 
@@ -43,5 +42,5 @@ export function useSharedTeam(code: string | undefined) {
     setTeam(set, teamOf(result.boards));
     toast.success("Loaded a shared team.", { action: { label: "Undo", onClick: () => setTeam(set, previous) } });
     clear();
-  }, [code, set, sets, championsByApi, navigate, setSet, setTeam]);
+  }, [code, set, sets, championsByApi, navigate, switchSet, setTeam]);
 }

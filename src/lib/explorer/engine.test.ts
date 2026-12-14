@@ -95,6 +95,11 @@ describe("explorer engine", () => {
     ]);
   });
 
+  it("counts a champion's items once when the champion is filtered twice", () => {
+    const ahri = { type: "unit", unit: "Ahri" } as const;
+    expect(runQuery(data, [ahri, ahri], 1).items).toEqual(runQuery(data, [ahri], 1).items);
+  });
+
   it("hides rows below the minimum games and handles unknown names", () => {
     expect(runQuery(data, [{ type: "unit", unit: "Ahri" }], 15).units.map((row) => row.key)).toEqual(["Sett"]);
     expect(runQuery(data, [{ type: "unit", unit: "Nobody" }]).summary).toBeNull();

@@ -1,7 +1,8 @@
-import { createRouter } from "@tanstack/react-router";
+import { createRouter, parseSearchWith, stringifySearchWith } from "@tanstack/react-router";
 import { ErrorState } from "@/components/layout/error-state";
 import { PageSkeleton } from "@/components/layout/page-skeleton";
 import { queryClient } from "@/lib/query-client";
+import { parseSearchValue } from "@/lib/search";
 import { routeTree } from "./routeTree.gen";
 
 export const router = createRouter({
@@ -13,6 +14,8 @@ export const router = createRouter({
   defaultPendingComponent: PageSkeleton,
   defaultErrorComponent: ({ error }) => <ErrorState error={error} />,
   scrollRestoration: true,
+  parseSearch: parseSearchWith(parseSearchValue),
+  stringifySearch: stringifySearchWith(JSON.stringify, parseSearchValue),
 });
 
 declare module "@tanstack/react-router" {

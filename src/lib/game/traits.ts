@@ -55,8 +55,12 @@ export interface TraitState {
 
 export const traitStyle = (code: number): TraitStyle => STYLE_CODES[code] ?? "bronze";
 
+/**
+ * The breakpoint `count` units reach, or -1. A breakpoint covers `minUnits` to `maxUnits`, and some traits have gaps
+ * between them (Set 13's Emissary is active at exactly 1 or 4), so a count can fall between breakpoints.
+ */
 export function activeBreakpointIndex(trait: Trait, count: number): number {
-  return trait.breakpoints.findLastIndex((breakpoint) => count >= breakpoint.minUnits);
+  return trait.breakpoints.findLastIndex((breakpoint) => count >= breakpoint.minUnits && count <= breakpoint.maxUnits);
 }
 
 interface UnitLike {

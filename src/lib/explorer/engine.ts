@@ -173,7 +173,11 @@ export function runQuery(
     for (let row = traitStart; row < traitEnd; row++) {
       bump(counterFor(traitCounters, `${data.traits[data.traitIndex[row]!]}:${data.traitMinUnits[row]}`), placement);
     }
+    // Items are kept per champion, so a champion filtered twice counts its items once.
+    const counted = new Set<string>();
     compiled.units.forEach((filter, i) => {
+      if (counted.has(filter.filter)) return;
+      counted.add(filter.filter);
       const row = matchedRows[i]!;
       // An item built twice on the unit counts once, so rows stay a share of boards.
       const held = new Set(data.unitItems.subarray(row * ITEM_SLOTS, (row + 1) * ITEM_SLOTS));
