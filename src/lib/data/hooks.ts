@@ -1,5 +1,5 @@
 import { useQuery, useSuspenseQuery } from "@tanstack/react-query";
-import { useDeferredValue } from "react";
+import { useCallback, useDeferredValue } from "react";
 import { useSettings } from "@/stores/settings";
 import { resolveActiveSet } from "./active-set";
 import type { Region } from "./constants";
@@ -33,6 +33,23 @@ export function useActiveSet() {
   const shownPatch = useDeferredValue(patch);
   const shownSet = useDeferredValue(set);
   return resolveActiveSet(manifest, shownPatch, shownSet);
+}
+
+/**
+ * Switches the site to another of the chosen patch's sets. The newest is stored as "follow the newest", so the site
+ * moves on at the next set launch. Returns false when the patch doesn't have the set.
+ */
+export function useSwitchSet() {
+  const { sets } = useActiveSet();
+  const setSet = useSettings((state) => state.setSet);
+  return useCallback(
+    (target: number) => {
+      if (!sets.includes(target)) return false;
+      setSet(target === sets[0] ? null : target);
+      return true;
+    },
+    [sets, setSet],
+  );
 }
 
 export interface GameData extends SetData {

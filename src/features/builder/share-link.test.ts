@@ -35,4 +35,23 @@ describe("share links", () => {
     expect(decodeShareCode("not-a-code", known).ok).toBe(false);
     expect(decodeShareCode(btoa(JSON.stringify({ v: 2 })), known).ok).toBe(false);
   });
+
+  it("refuses a team of the wrong shape, and skips units of the wrong shape", () => {
+    const code = (team: unknown) => btoa(JSON.stringify(team));
+    expect(decodeShareCode(code({ v: 1, set: 18, boards: [5] }), known).ok).toBe(false);
+    expect(decodeShareCode(code({ v: 1, set: 18, boards: [["x", []]] }), known).ok).toBe(false);
+    const result = decodeShareCode(
+      code({
+        v: 1,
+        set: 18,
+        boards: [
+          [8, [[24, "Ahri", 2, [7]], [3, "Sett", 9], "Rammus", [5, "Rammus", 1, [], null, ["Sett"]]]],
+          [8, [[0, "Sett"]]],
+        ],
+      }),
+      known,
+    );
+    const board = createBoard().with(5, { apiName: "Rammus", star: 1, items: [], alternatives: ["Sett"] });
+    expect(result.ok && result.boards).toEqual([{ level: 8, board }]);
+  });
 });

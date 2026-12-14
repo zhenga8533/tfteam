@@ -12,8 +12,13 @@ import { computeTraits } from "./traits";
 
 const champion = (apiName: string, traits: string[], cost = 1, formOf?: string) =>
   ({ apiName, name: apiName, cost, traits, ...(formOf && { formOf }) }) as Champion;
+// Each breakpoint lasts until the next, as in the game data.
 const trait = (apiName: string, breakpoints: number[], style = 1) =>
-  ({ apiName, name: apiName, breakpoints: breakpoints.map((minUnits) => ({ minUnits, style })) }) as Trait;
+  ({
+    apiName,
+    name: apiName,
+    breakpoints: breakpoints.map((minUnits, i) => ({ minUnits, maxUnits: (breakpoints[i + 1] ?? 25001) - 1, style })),
+  }) as Trait;
 
 const champions = [
   champion("A1", ["Mage"]),
@@ -69,8 +74,8 @@ describe("trait planner", () => {
           {
             ...trait("Deep", [2, 4]),
             breakpoints: [
-              { minUnits: 2, style: 1 },
-              { minUnits: 4, style: 5 },
+              { minUnits: 2, maxUnits: 3, style: 1 },
+              { minUnits: 4, maxUnits: 25000, style: 5 },
             ],
           },
           trait("WideA", [2]),

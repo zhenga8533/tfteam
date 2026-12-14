@@ -53,7 +53,7 @@ type Panel = "import" | "save" | "saved" | "guide" | null;
 
 export function TeamToolbar() {
   const { champions, championsByApi, itemsByApi } = useGameData();
-  const { set, board, boards, level, clear, setBoard } = useBuilder();
+  const { set, board, boards, level, clear, restoreBoard } = useBuilder();
   const { units, traits, cost } = useBoardSummary();
   const [panel, setPanel] = useState<Panel>(null);
   const codesSupported = supportsTeamCodes(champions);
@@ -91,7 +91,7 @@ export function TeamToolbar() {
   const clearBoard = () => {
     const previous = board;
     clear();
-    toast("Board cleared.", { action: { label: "Undo", onClick: () => setBoard(previous) } });
+    toast("Board cleared.", { action: { label: "Undo", onClick: () => restoreBoard(level, previous) } });
   };
 
   const panelProps = (name: Exclude<Panel, null>) => ({

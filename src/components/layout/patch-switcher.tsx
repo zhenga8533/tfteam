@@ -11,7 +11,7 @@ import {
 } from "@/components/ui/dropdown-menu";
 import { PATCHES } from "@/lib/data/constants";
 import { resolveActiveSet } from "@/lib/data/active-set";
-import { useActiveSet, useManifest, useSetPatch } from "@/lib/data/hooks";
+import { useActiveSet, useManifest, useSetPatch, useSwitchSet } from "@/lib/data/hooks";
 import type { Patch } from "@/lib/data/schema";
 import { useSettings } from "@/stores/settings";
 
@@ -31,6 +31,7 @@ export function PatchSwitcher() {
   const settings = useSettings();
   const { setPatch, setSet } = settings;
   const newest = sets[0];
+  const switchSet = useSwitchSet();
   // `useActiveSet` lags behind a switch until the new set's data has loaded.
   const chosen = resolveActiveSet(manifest, settings.patch, settings.set);
   const loading = chosen.patch !== patch || chosen.set !== set;
@@ -89,11 +90,7 @@ export function PatchSwitcher() {
         </DropdownMenuRadioGroup>
         <DropdownMenuSeparator />
         <DropdownMenuLabel className="text-xs text-muted-foreground">Set</DropdownMenuLabel>
-        <DropdownMenuRadioGroup
-          value={String(set)}
-          // The newest set is stored as "follow the newest", so the site moves on at the next set launch.
-          onValueChange={(value) => setSet(Number(value) === newest ? null : Number(value))}
-        >
+        <DropdownMenuRadioGroup value={String(set)} onValueChange={(value) => switchSet(Number(value))}>
           <div className="max-h-64 overflow-y-auto">
             {sets.map((value) => (
               <DropdownMenuRadioItem key={value} value={String(value)}>

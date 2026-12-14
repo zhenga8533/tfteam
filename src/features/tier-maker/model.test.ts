@@ -1,6 +1,14 @@
 import { describe, expect, it } from "vitest";
 import type { Tier } from "@/content/types";
-import { decodeTierListCode, encodeTierListCode, exportTierList, moveEntry, overridesFor, tierOf } from "./model";
+import {
+  decodeTierListCode,
+  encodeTierListCode,
+  exportTierList,
+  knownRows,
+  moveEntry,
+  overridesFor,
+  tierOf,
+} from "./model";
 
 describe("moveEntry", () => {
   const rows = { S: ["a", "b"], A: ["c"] };
@@ -22,6 +30,12 @@ describe("moveEntry", () => {
   });
 });
 
+describe("knownRows", () => {
+  it("leaves out entries the set no longer has, and rows left empty", () => {
+    expect(knownRows({ S: ["a", "gone"], A: ["gone"] }, new Set(["a"]))).toEqual({ S: ["a"] });
+  });
+});
+
 describe("overridesFor", () => {
   const stats = new Map<string, Tier | undefined>([
     ["a", "S"],
@@ -31,9 +45,21 @@ describe("overridesFor", () => {
   ]);
 
   it("keeps only entries placed away from their stats tier", () => {
-    const { overrides, unranked } = overridesFor({ S: ["a", "b"], B: ["c", "rare"] }, stats);
+    const { overrides, unranked } = overridesFor({ S: ["b", "a"], B: ["rare", "c"] }, stats);
     expect(overrides).toEqual({ S: ["b"], B: ["rare"] });
     expect(unranked).toEqual([]);
+  });
+
+  it("pins entries placed out of stats order, since the site lists overrides first", () => {
+    const ordered = new Map<string, Tier | undefined>([
+      ["a1", "S"],
+      ["a2", "S"],
+      ["a3", "S"],
+      ["b", "A"],
+    ]);
+    expect(overridesFor({ S: ["a2", "a1", "a3"] }, ordered).overrides).toEqual({ S: ["a2"] });
+    expect(overridesFor({ S: ["a1", "b", "a2", "a3"] }, ordered).overrides).toEqual({ S: ["a1", "b"] });
+    expect(overridesFor({ S: ["a1", "a2", "a3"] }, ordered).overrides).toEqual({});
   });
 
   it("reports ranked entries left unranked, which overrides can't express", () => {
@@ -52,7 +78,15 @@ describe("tier list codes", () => {
     });
   });
 
+  it("keeps an entry listed in two tiers in the first", () => {
+    const code = encodeTierListCode(18, "items", { S: ["a"], A: ["a", "b"] });
+    expect(decodeTierListCode(code, () => true)).toMatchObject({ ok: true, rows: { S: ["a"], A: ["b"] } });
+  });
+
   it("rejects broken codes", () => {
+    const code = (shared: unknown) => btoa(JSON.stringify(shared));
+    expect(decodeTierListCode(code({ v: 1, set: 18, kind: "items", rows: null }), () => true).ok).toBe(false);
+    expect(decodeTierListCode(code({ v: 1, set: 18, kind: "items", rows: { S: "a" } }), () => true).ok).toBe(false);
     expect(decodeTierListCode("not-a-code", () => true).ok).toBe(false);
     expect(decodeTierListCode(encodeTierListCode(18, "augments", {}).slice(0, 5), () => true).ok).toBe(false);
   });
@@ -92,7 +126,7 @@ describe("exportTierList", () => {
     const { list, unranked } = exportTierList({
       ...base,
       kind: "champions",
-      rows: { S: ["a", "b"] },
+      rows: { S: ["b", "a"] },
       mode: "overrides",
     });
     expect(list.champions).toEqual({ S: ["b"] });

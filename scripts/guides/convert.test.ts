@@ -35,8 +35,8 @@ const data = {
     champion("Ornn", "Ornn", ["Brawler"], 1),
   ],
   traits: [
-    { apiName: "Blossom", name: "Blossom", breakpoints: [{ minUnits: 2, style: 1 }] },
-    { apiName: "Brawler", name: "Brawler", breakpoints: [{ minUnits: 2, style: 1 }] },
+    { apiName: "Blossom", name: "Blossom", breakpoints: [{ minUnits: 2, maxUnits: 25000, style: 1 }] },
+    { apiName: "Brawler", name: "Brawler", breakpoints: [{ minUnits: 2, maxUnits: 25000, style: 1 }] },
   ],
   items: [
     item("JG", "Jeweled Gauntlet", { AP: 35 }),

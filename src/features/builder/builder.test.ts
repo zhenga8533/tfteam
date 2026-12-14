@@ -14,6 +14,7 @@ import {
   teamCost,
   toggleFlex,
 } from "@/lib/game/board";
+import { knownTeam, teamOf } from "./store";
 import { decodeTeamCode, encodeTeamCode } from "./team-code";
 
 const champion = (apiName: string, cost: number, traits: string[], plannerCode?: number): Champion => ({
@@ -171,5 +172,23 @@ describe("flex and alternatives", () => {
     next = swapAlternative(next, 0, "Ashe");
     expect([next[0]?.apiName, next[0]?.alternatives]).toEqual(["Ashe", ["Ahri"]]);
     expect(removeAlternative(next, 0, "Ahri")[0]?.alternatives).toBeUndefined();
+  });
+});
+
+describe("knownTeam", () => {
+  const known = { championsByApi: new Set(["Ahri", "Sett"]), itemsByApi: new Set(["BlueBuff"]) };
+
+  it("drops champions and items the set no longer has", () => {
+    let board = placeChampion(createBoard(), 0, "Gone");
+    board = placeChampion(board, 1, "Ahri");
+    board[1] = { ...board[1]!, items: ["BlueBuff", "OldItem"], alternatives: ["Sett", "Gone"] };
+    const team = knownTeam(teamOf([{ level: 8, board }]), known);
+    expect(team.boards[0]!.board[0]).toBeNull();
+    expect(team.boards[0]!.board[1]).toMatchObject({ items: ["BlueBuff"], alternatives: ["Sett"] });
+  });
+
+  it("returns the same team when nothing is missing", () => {
+    const team = teamOf([{ level: 8, board: placeChampion(createBoard(), 0, "Ahri") }]);
+    expect(knownTeam(team, known)).toBe(team);
   });
 });

@@ -5,7 +5,7 @@ import { placementOrder } from "@/features/comps/auto-place";
 import type { Champion } from "@/lib/data/schema";
 import * as B from "@/lib/game/board";
 import { computeTraits } from "@/lib/game/traits";
-import { DEFAULT_LEVEL, EMPTY_TEAM, teamOf, useBuilderStore } from "./store";
+import { DEFAULT_LEVEL, EMPTY_TEAM, knownTeam, teamOf, useBuilderStore } from "./store";
 
 const activeBoard = (team: { boards: B.LevelBoard[]; active: number }) =>
   team.boards[team.active] ?? team.boards[0] ?? { level: DEFAULT_LEVEL, board: B.createBoard() };
@@ -14,7 +14,8 @@ const activeBoard = (team: { boards: B.LevelBoard[]; active: number }) =>
 export function useBuilder() {
   const { set } = useActiveSet();
   const data = useGameData();
-  const team = useBuilderStore((state) => state.teams[set] ?? EMPTY_TEAM);
+  const stored = useBuilderStore((state) => state.teams[set] ?? EMPTY_TEAM);
+  const team = useMemo(() => knownTeam(stored, data), [stored, data]);
   const selected = useBuilderStore((state) => state.selected);
   const setTeam = useBuilderStore((state) => state.setTeam);
   const select = useBuilderStore((state) => state.select);
@@ -27,11 +28,16 @@ export function useBuilder() {
       return hex === undefined ? next : B.placeChampion(next, hex, champion.apiName);
     }, from);
 
-  const commit = (next: B.Board) =>
+  // The team as stored now, not as of this render: an Undo button outlives the render that made it.
+  const currentTeam = () => knownTeam(useBuilderStore.getState().teams[set] ?? EMPTY_TEAM, data);
+
+  const commit = (next: B.Board) => {
+    const current = currentTeam();
     setTeam(set, {
-      ...team,
-      boards: team.boards.map((entry, i) => (i === team.active ? { ...entry, board: next } : entry)),
+      ...current,
+      boards: current.boards.map((entry, i) => (i === current.active ? { ...entry, board: next } : entry)),
     });
+  };
 
   const actions = {
     /** Replaces the whole team, e.g. with a saved team or a comp. */
@@ -45,6 +51,19 @@ export function useBuilder() {
       select(null);
     },
     clear: () => actions.setBoard(B.createBoard()),
+    /**
+     * Puts back the board a level had, for Undo: only that level changes, whichever is being edited by then, so
+     * edits made since on other levels are kept.
+     */
+    restoreBoard: (atLevel: number, previous: B.Board) => {
+      const current = currentTeam();
+      if (!current.boards.some((entry) => entry.level === atLevel)) return;
+      setTeam(set, {
+        ...current,
+        boards: current.boards.map((entry) => (entry.level === atLevel ? { ...entry, board: previous } : entry)),
+      });
+      select(null);
+    },
     select,
     showLevel: (index: number) => {
       setTeam(set, { ...team, active: index });
@@ -151,7 +170,8 @@ export function useBuilder() {
 export function useBoardSummary() {
   const { set } = useActiveSet();
   const data = useGameData();
-  const team = useBuilderStore((state) => state.teams[set] ?? EMPTY_TEAM);
+  const stored = useBuilderStore((state) => state.teams[set] ?? EMPTY_TEAM);
+  const team = useMemo(() => knownTeam(stored, data), [stored, data]);
   const { board } = activeBoard(team);
 
   return useMemo(() => {

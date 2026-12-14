@@ -1,6 +1,6 @@
 import { create } from "zustand";
 import { persist } from "zustand/middleware";
-import { createBoard, type LevelBoard } from "@/lib/game/board";
+import { type Board, createBoard, type LevelBoard } from "@/lib/game/board";
 import type { AutofillGoal } from "@/lib/game/trait-planner";
 
 /** A team being built: one board per player level, e.g. a level 6 early board and a level 8 final board. */
@@ -31,6 +31,34 @@ export function teamOf(boards: LevelBoard[]): BuilderTeam {
 }
 
 export const EMPTY_TEAM = teamOf([{ level: DEFAULT_LEVEL, board: createBoard() }]);
+
+interface Known {
+  championsByApi: { has: (apiName: string) => boolean };
+  itemsByApi: { has: (apiName: string) => boolean };
+}
+
+/**
+ * `team` without champions and items the set's data doesn't have, e.g. ones a patch removed since it was saved, which
+ * would otherwise take up hexes and item slots without being shown. Returns `team` itself when nothing is missing.
+ */
+export function knownTeam(team: BuilderTeam, { championsByApi, itemsByApi }: Known): BuilderTeam {
+  let changed = false;
+  const known = (board: Board): Board =>
+    board.map((unit) => {
+      if (!unit) return unit;
+      if (!championsByApi.has(unit.apiName)) {
+        changed = true;
+        return null;
+      }
+      const items = unit.items.filter((item) => itemsByApi.has(item));
+      const alternatives = unit.alternatives?.filter((apiName) => championsByApi.has(apiName));
+      if (items.length === unit.items.length && alternatives?.length === unit.alternatives?.length) return unit;
+      changed = true;
+      return { ...unit, items, ...(alternatives && { alternatives }) };
+    });
+  const boards = team.boards.map((entry) => ({ ...entry, board: known(entry.board) }));
+  return changed ? { ...team, boards } : team;
+}
 
 interface BuilderState {
   /** The working team for each set, keyed by set number. */

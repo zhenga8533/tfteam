@@ -3,7 +3,7 @@ import { persist } from "zustand/middleware";
 import type { TierRows } from "@/content/types";
 import type { MakerKind } from "./model";
 
-const draftKey = (set: number, kind: MakerKind) => `${set}:${kind}`;
+export const draftKey = (set: number, kind: MakerKind) => `${set}:${kind}`;
 
 interface TierMakerState {
   /** Edited tier lists, by set and kind; a kind without a draft shows the site's current list. */

@@ -22,3 +22,13 @@ export const oneOf = <T extends string>(values: readonly T[], value: unknown): T
 
 export const matches = (text: string, query: string | undefined) =>
   !query || text.toLowerCase().includes(query.trim().toLowerCase());
+
+/**
+ * Reads a search value as JSON, as the router does by default, except that a number which doesn't read back the same
+ * (the patch "16.10" would become 16.1) stays the string the URL has. Throwing leaves the value as text.
+ */
+export function parseSearchValue(value: string): unknown {
+  const parsed: unknown = JSON.parse(value);
+  if (typeof parsed === "number" && String(parsed) !== value) throw new Error(`${value} isn't a plain number`);
+  return parsed;
+}

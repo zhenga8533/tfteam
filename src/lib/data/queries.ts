@@ -39,9 +39,11 @@ export const setDataQuery = (patch: Patch, set: number) =>
 async function fetchStats<T>(patch: Patch, path: string): Promise<T | null> {
   if (patch !== "latest") return null;
   const response = await fetch(`${import.meta.env.BASE_URL}data/stats/${path}`);
-  // The dev server answers unknown paths with index.html, so check the content type too.
-  if (response.status === 404 || !response.headers.get("content-type")?.includes("json")) return null;
+  if (response.status === 404) return null;
+  // Any other failure is an error, to be retried, rather than "no stats" for the rest of the visit.
   if (!response.ok) throw new Error(`Failed to load ${path} (${response.status})`);
+  // The dev server answers unknown paths with index.html, so check the content type too.
+  if (!response.headers.get("content-type")?.includes("json")) return null;
   return (await response.json()) as T;
 }
 
