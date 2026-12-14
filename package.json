@@ -22,6 +22,7 @@
     "crawl": "tsx scripts/crawl.ts",
     "stats": "tsx scripts/build-stats.ts",
     "import:guides": "tsx scripts/import-guides.ts",
+    "partial-set": "tsx scripts/build-partial-set.ts",
     "publish-explorer": "tsx scripts/publish-explorer.ts",
     "test:e2e": "vite build && playwright test"
   },

@@ -24,7 +24,7 @@ const slotsIn = (rows: readonly number[], columns = CENTER_OUT) =>
 const EVERYWHERE = slotsIn([3, 2, 0, 1]);
 
 function lineOf(champion: Champion | undefined): Line {
-  const range = champion?.stats.range ?? MID_RANGE + 1;
+  const range = champion?.stats?.range ?? MID_RANGE + 1;
   return range <= MELEE_RANGE ? "front" : range <= MID_RANGE ? "middle" : "back";
 }
 

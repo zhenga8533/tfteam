@@ -2,7 +2,8 @@
 
 `npm run data` (`scripts/build-data.ts`) turns CommunityDragon's TFT export (about 24 MB per patch) into small per-set
 files the site loads one at a time. It runs on every deploy and skips a patch whose client version hasn't changed
-(`npm run data:force` rebuilds anyway).
+(`npm run data:force` rebuilds anyway). A set CommunityDragon doesn't export yet is pieced together separately; see
+[below](#before-communitydragon-has-a-new-set).
 
 ## What it produces
 
@@ -39,3 +40,23 @@ The live client keeps older sets' data, so the site can show them, but Riot stop
 and data can drift. When a set is frozen (see [Match stats](match-stats.md#finished-sets)), its game data is archived
 with its stats and used instead of the client's copy from then on. In the set switcher, older sets always show live
 data, labelled with the patch their stats come from.
+
+## Before CommunityDragon has a new set
+
+CommunityDragon's export can lag a new set by weeks, while ranked games are already played on it. Until then
+`npm run partial-set` (`scripts/build-partial-set.ts`, run on deploys after `npm run data`) pieces the set together
+when the crawler's boards include a set newer than the game data's newest, and marks it `partial`:
+
+- **From Riot's Data Dragon**: champion names, costs and icons; trait names and icons; item and augment names, icons
+  and augment descriptions. Augment tiers come from the client's item list (icon names), the previous set, or a
+  numeral in the name; some stay unknown.
+- **From the boards** (`scripts/data/infer-traits.ts`): each trait's champions and breakpoints. Boards record active
+  traits with their unit counts, so the members are the champions whose presence explains those counts, searched
+  over whole numbers (a champion can count twice) with emblem holders discounted, and checked against boards where
+  the trait isn't active. Breakpoints are the smallest count seen at each tier. The step summary lists every trait
+  with its champions, breakpoints, how many boards it explains exactly, and champions it's unsure of.
+- **From the previous set**: items it shares by name (with descriptions, effects and recipes), and trait styles.
+
+Missing until CommunityDragon catches up: abilities, champion stats, trait descriptions, emblem recipes, new items'
+descriptions, shop odds and champion pool. The site says so in a notice on every page. Once CommunityDragon has the
+set, `npm run data` writes the full file and the partial build does nothing.

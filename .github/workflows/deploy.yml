@@ -35,6 +35,16 @@ jobs:
       # Lint already ran on the PR; tests run again because they check the freshly generated game data.
       - run: npm run data
       - run: npm test
+      # When the crawler has boards from a set CommunityDragon doesn't export yet, pieces that set together from Data
+      # Dragon and traits inferred from the boards (see docs/game-data.md), so the site shows it early. Once
+      # CommunityDragon has the set this does nothing. A failure (e.g. Data Dragon down) only costs the early set.
+      - run: npm run partial-set
+        continue-on-error: true
+        env:
+          R2_ACCOUNT_ID: ${{ secrets.R2_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
       # Reads stored boards from R2; without credentials (or boards) it skips and the site hides stats. Finished sets
       # are frozen: their Explorer files go to the public bucket's archive once, and later deploys publish the archive.
       # With nothing new (no boards, game data or stats code), it republishes the last build; a manual run always

@@ -52,7 +52,7 @@ export function unhashVariables(record: Record<string, number | null>, desc: str
   );
 }
 
-const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+export const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
 
 const isDisplayable = (name: string | null): name is string => !!name && !/[_@{}]/.test(name);
 
@@ -66,7 +66,7 @@ export function parseAugmentTier(icon: string | null): AugmentTier | null {
 }
 
 /** Upper bound CDragon uses for open-ended breakpoints; also substituted when it reports none. */
-const UNBOUNDED_UNITS = 25000;
+export const UNBOUNDED_UNITS = 25000;
 
 /**
  * Champions reference traits by display name, but several traits can share one: Set 17 has

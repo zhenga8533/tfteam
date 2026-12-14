@@ -32,7 +32,8 @@ const TAG_STYLES: Record<string, TextStyle> = {
 
 const BLOCK_TAGS = new Set(["row", "expandrow", "li"]);
 
-const TOKEN_PATTERN = /<(\/?)([A-Za-z]+)[^>]*>|%i:([A-Za-z]+)%|@([^@]+)@/g;
+// `</>` is Riot's shorthand for closing whichever tag was opened last.
+const TOKEN_PATTERN = /<(\/?)([A-Za-z]+)[^>]*>|<\/>|%i:([A-Za-z]+)%|@([^@]+)@/g;
 
 function resolveValue(expression: string, resolve: VariableResolver): number[] | null {
   const [name = "", multiplier] = expression.split("*");
@@ -56,6 +57,8 @@ export function parseDescription(desc: string, resolve: VariableResolver = () =>
 
   const lines: DescriptionLine[] = [[]];
   const styleStack: TextStyle[] = [];
+  // Open inline tags, styled or not, so `</>` knows which one it closes.
+  const openTags: string[] = [];
   const currentStyle = () => styleStack.at(-1);
   const push = (token: DescriptionToken) => lines.at(-1)!.push(token);
   const pushText = (text: string) => {
@@ -78,10 +81,17 @@ export function parseDescription(desc: string, resolve: VariableResolver = () =>
         lines.push([]);
       } else if (BLOCK_TAGS.has(name)) {
         if (lines.at(-1)!.length > 0) lines.push([]);
-      } else if (name in TAG_STYLES) {
-        if (closing) styleStack.pop();
-        else styleStack.push(TAG_STYLES[name]!);
+      } else if (closing) {
+        const index = openTags.lastIndexOf(name);
+        if (index >= 0) openTags.splice(index, 1);
+        if (name in TAG_STYLES) styleStack.pop();
+      } else {
+        openTags.push(name);
+        if (name in TAG_STYLES) styleStack.push(TAG_STYLES[name]!);
       }
+    } else if (match[0] === "</>") {
+      const name = openTags.pop();
+      if (name && name in TAG_STYLES) styleStack.pop();
     } else if (stat) {
       push({ type: "stat", stat });
     } else if (variable) {
