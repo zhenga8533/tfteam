@@ -240,7 +240,11 @@ async function main() {
   if (failures.length && failures.length === results.length) throw failures[0];
 }
 
-main().catch((error: unknown) => {
+main().catch(async (error: unknown) => {
   console.error(error);
+  // Tells the workflow's alert job why the crawl failed, so a rejected key is reported at once.
+  if (error instanceof ApiKeyRejectedError && process.env.GITHUB_OUTPUT) {
+    await appendFile(process.env.GITHUB_OUTPUT, "failure=api-key\n");
+  }
   process.exit(1);
 });

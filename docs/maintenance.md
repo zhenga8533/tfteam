@@ -5,6 +5,9 @@ what recurs and what's known.
 
 ## Recurring tasks
 
+- **Fixing failed crawls.** When crawls fail, the Crawl workflow opens a "Crawls are failing" issue assigned to the
+  repository owner: at once if Riot rejected the key, otherwise after two failures in a row. It closes the issue after
+  the next successful crawl.
 - **Renewing a development key.** Development keys expire 24 hours after they're generated. Crawls then fail with
   "Riot rejected the API key" and the site's stats stop updating until it's replaced: `gh secret set RIOT_API_KEY --env production`. A
   production key removes this; until then, setting the `CRAWL_ENABLED` variable to `false` pauses crawling.
