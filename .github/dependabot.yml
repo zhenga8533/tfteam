@@ -10,6 +10,11 @@ updates:
       # changes.
       minor-and-patch:
         update-types: [minor, patch]
+    ignore:
+      # typescript-eslint supports only TypeScript below 6.1, so a major TypeScript update fails `npm ci`. Remove this
+      # once a typescript-eslint release supports the next major.
+      - dependency-name: typescript
+        update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /
     schedule:
