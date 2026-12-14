@@ -11,7 +11,7 @@ import { CompBoard } from "@/features/comps/components/comp-board";
 import { CopyTeamCodeButton } from "@/features/comps/components/copy-team-code-button";
 import { ExploreCompButton } from "@/features/comps/components/explore-comp-button";
 import { Section } from "@/components/layout/section";
-import { Carries, CompTraits } from "@/features/comps/components/comp-sections";
+import { Carries, CompTraits, ComponentsToGrab } from "@/features/comps/components/comp-sections";
 import { TierBadge } from "@/features/comps/components/tier-badge";
 import { useAutoCompUnits } from "@/features/comps/use-auto-comp-units";
 import { useOpenInBuilder } from "@/features/comps/use-open-in-builder";
@@ -243,6 +243,7 @@ function AutoCompDetail({
           <Section title="Carries & items">
             <Carries units={units} />
           </Section>
+          <ComponentsToGrab units={units} />
         </aside>
       </div>
     </div>
