@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Item } from "@/lib/data/schema";
-import { bestBuildable, buildableItems, canBuild, componentValues } from "./components";
+import { bestBuildable, buildableItems, canBuild, componentsNeeded, componentValues } from "./components";
 
 const item = (apiName: string, composition: string[] = []) =>
   ({ apiName, composition, kind: composition.length ? "completed" : "component" }) as unknown as Item;
@@ -47,6 +47,26 @@ describe("component values", () => {
     expect(values.find((value) => value.component.apiName === "Sword")?.avg).toBeCloseTo(3.8);
     expect(values.find((value) => value.component.apiName === "Sword")?.strong.map((item) => item.apiName)).toEqual([
       "JG",
+    ]);
+  });
+});
+
+describe("components needed", () => {
+  it("counts the components a set of items needs, most needed first", () => {
+    const needs = componentsNeeded(["Shojin", "JG", "IE", "BB"], byApi);
+    expect(needs.map(({ component, count }) => [component.apiName, count])).toEqual([
+      ["Sword", 4],
+      ["Tear", 3],
+      ["Rod", 1],
+    ]);
+  });
+
+  it("keeps first-needed order for ties and skips items without a recipe or unknown items", () => {
+    const needs = componentsNeeded(["Shojin", "Sword", "Unknown", "JG"], byApi);
+    expect(needs.map(({ component, count }) => [component.apiName, count])).toEqual([
+      ["Sword", 2],
+      ["Tear", 1],
+      ["Rod", 1],
     ]);
   });
 });

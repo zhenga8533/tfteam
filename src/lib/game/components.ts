@@ -72,3 +72,27 @@ export function componentValues(
     })
     .sort((a, b) => a.avg - b.avg);
 }
+
+export interface ComponentNeed {
+  component: Item;
+  count: number;
+}
+
+/**
+ * The components that build `itemApiNames` (e.g. a comp's items, carries' first), most needed first; ties keep the order
+ * they're first needed in. Items without a two-component recipe, like artifacts, are left out.
+ */
+export function componentsNeeded(itemApiNames: string[], itemsByApi: Map<string, Item>): ComponentNeed[] {
+  const counts = new Map<string, number>();
+  for (const apiName of itemApiNames) {
+    const recipe = itemsByApi.get(apiName)?.composition ?? [];
+    if (recipe.length !== 2) continue;
+    for (const part of recipe) counts.set(part, (counts.get(part) ?? 0) + 1);
+  }
+  return [...counts]
+    .flatMap(([apiName, count]) => {
+      const component = itemsByApi.get(apiName);
+      return component ? [{ component, count }] : [];
+    })
+    .sort((a, b) => b.count - a.count);
+}

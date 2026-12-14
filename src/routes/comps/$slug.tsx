@@ -14,7 +14,7 @@ import { CompBoard } from "@/features/comps/components/comp-board";
 import { CopyTeamCodeButton } from "@/features/comps/components/copy-team-code-button";
 import { ExploreCompButton } from "@/features/comps/components/explore-comp-button";
 import { Section } from "@/components/layout/section";
-import { Carries, CompTraits } from "@/features/comps/components/comp-sections";
+import { Carries, CompTraits, ComponentsToGrab } from "@/features/comps/components/comp-sections";
 import { SetGuard } from "@/features/comps/components/set-guard";
 import { GuideTrendBadge, TierBadge } from "@/features/comps/components/tier-badge";
 import { DIFFICULTY_TEXT } from "@/features/comps/styles";
@@ -176,6 +176,7 @@ function CompGuidePage() {
             <Section title="Carries & items">
               <Carries units={comp.board} />
             </Section>
+            <ComponentsToGrab units={comp.board} />
             {comp.augments && comp.augments.length > 0 && (
               <Section title="Augments">
                 <Augments apiNames={comp.augments} />
