@@ -112,11 +112,17 @@ export class StatsStore {
    * `timeline` shows was replaced on its release day count as the replacing patch's, which they really are. A chunk
    * filed under an older patch is kept while any of its games falls in a kept patch by `timeline` (the crawler files
    * games under the timeline it had then, before a later mid-patch update was announced), since the stats count each
-   * game by its own time.
+   * game by its own time. A chunk filed under a label the timeline no longer has (a mid-patch update re-lettered or
+   * dropped) counts as the patch live when it was written, so it can't take the place of a real patch.
    */
   async pruneBoards(keep: number, timeline: TftPatch[] = []) {
     const replacements = patchReplacements(timeline);
-    const patchOf = (chunk: BoardChunk) => replacements.get(chunk.patch) ?? chunk.patch;
+    const known = new Set(timeline.map((patch) => `${patch.set}/${patch.label}`));
+    const patchOf = (chunk: BoardChunk) =>
+      replacements.get(chunk.patch) ??
+      (known.has(`${chunk.set}/${chunk.patch}`)
+        ? chunk.patch
+        : (patchAt(timeline, chunk.set, Date.parse(chunkTime(chunk.name))) ?? chunk.patch));
     const bySet = Map.groupBy(await this.listBoardChunks(), (chunk) => chunk.set);
     for (const [set, chunks] of bySet) {
       const patches = [...new Set(chunks.map(patchOf))].sort((a, b) => comparePatches(b, a));

@@ -11,6 +11,9 @@ what recurs and what's known.
 - **Renewing a development key.** Development keys expire 24 hours after they're generated. Crawls then fail with
   "Riot rejected the API key" and the site's stats stop updating until it's replaced: `gh secret set RIOT_API_KEY --env production`. A
   production key removes this; until then, setting the `CRAWL_ENABLED` variable to `false` pauses crawling.
+- **Switching to another key's app** (e.g. a development key to a production one). Riot encrypts player ids per app, so
+  the stored pools stop working. The first crawl on the new key notices, skips those pools and says so in its summary;
+  the next one reseeds them.
 - **Keeping scheduled workflows alive.** GitHub disables scheduled workflows in public repositories after 60 days
   without activity. If stats stop updating, re-enable **Crawl** from the Actions tab.
 - **Merging dependency updates.** Dependabot opens weekly PRs: one for all minor and patch npm updates, one per major

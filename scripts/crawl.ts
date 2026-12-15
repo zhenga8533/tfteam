@@ -5,7 +5,7 @@ import { isRankedStandard, matchToRows } from "./lib/aggregate.ts";
 import { REGIONAL_HOSTS, type RegionalHost, selectPlatforms } from "./crawl/regions.ts";
 import { crawlOrder } from "./crawl/order.ts";
 import { renderCrawlReport } from "./crawl/report.ts";
-import { ApiKeyRejectedError, BudgetExceededError, RiotClient } from "./crawl/riot.ts";
+import { ApiKeyRejectedError, BudgetExceededError, PlayerIdRejectedError, RiotClient } from "./crawl/riot.ts";
 import { seedPlayers } from "./crawl/seed.ts";
 import { createStatsStore, runStamp } from "./store/state.ts";
 import { type BoardRow, RANK_BUCKETS, type RankBucket } from "./store/types.ts";
@@ -16,6 +16,16 @@ const DAY = 24 * HOUR;
 const SEEN_DAYS = 10;
 /** Failed lookups in a row after which a region counts as down for this run. */
 const MAX_FAILURES_IN_A_ROW = 10;
+/**
+ * The most budget a run may have: boards and state are only written once it's spent, and the workflow stops the job
+ * at 60 minutes, so a longer budget would lose the whole run.
+ */
+const MAX_BUDGET_MINUTES = 50;
+/**
+ * How far before a player's last crawl the next one asks from, so a game still in progress at the last crawl is
+ * listed once it ends. The seen ids skip anything already fetched.
+ */
+const CRAWL_OVERLAP = 1 * 3600;
 
 const { values: args } = parseArgs({
   options: {
@@ -51,7 +61,11 @@ async function main() {
 
   const startedAt = Date.now();
   const nowSeconds = Math.floor(startedAt / 1000);
-  const client = new RiotClient({ apiKey, deadline: startedAt + Number(args["budget-minutes"]) * 60_000 });
+  const budgetMinutes = Math.min(Number(args["budget-minutes"]), MAX_BUDGET_MINUTES);
+  if (budgetMinutes < Number(args["budget-minutes"])) {
+    console.warn(`Budget capped at ${MAX_BUDGET_MINUTES} minutes, to leave time to write before the job's timeout.`);
+  }
+  const client = new RiotClient({ apiKey, deadline: startedAt + budgetMinutes * 60_000 });
   const store = createStatsStore(args.state);
   if (!store) throw new Error("Set the R2_* environment variables or pass --state <dir>");
   const platforms = selectPlatforms(args.platforms?.split(","));
@@ -92,9 +106,15 @@ async function main() {
     }),
   );
 
+  /** Platforms whose stored player ids Riot can't read (see `PlayerIdRejectedError`); they reseed next run. */
+  const unreadablePools = new Set<string>();
+
   const crawlRegion = async (region: RegionalHost): Promise<RegionSummary> => {
     const summary: RegionSummary = { players: 0, fetched: 0, kept: 0, failed: 0, byBucket: {} };
     const regionPlatforms = platforms.filter((platform) => platform.region === region);
+    const platformOf = new Map(
+      regionPlatforms.flatMap((platform) => states.get(platform.id)!.players.map((player) => [player, platform.id])),
+    );
     const regionBoards = new Map<string, BoardRow[]>();
     boards.set(region, regionBoards);
     // A failed lookup skips its player for this run rather than stopping the region; only many failures in a row,
@@ -106,7 +126,13 @@ async function main() {
         failuresInARow = 0;
         return { value };
       } catch (error) {
-        if (error instanceof BudgetExceededError || error instanceof ApiKeyRejectedError) throw error;
+        if (
+          error instanceof BudgetExceededError ||
+          error instanceof ApiKeyRejectedError ||
+          error instanceof PlayerIdRejectedError
+        ) {
+          throw error;
+        }
         if (++failuresInARow >= MAX_FAILURES_IN_A_ROW) throw error;
         summary.failed += 1;
         return null;
@@ -115,12 +141,28 @@ async function main() {
     try {
       for (const player of crawlOrder(regionPlatforms.map((platform) => states.get(platform.id)!.players))) {
         if (summary.fetched >= maxMatches) break;
+        const platform = platformOf.get(player)!;
+        if (unreadablePools.has(platform)) continue;
         // Never reach back past the seen ids' memory, or matches fetched before would be fetched and stored again.
         const since = Math.max(
-          player.lastCrawledAt ?? nowSeconds - Number(args["lookback-hours"]) * HOUR,
+          player.lastCrawledAt !== undefined
+            ? player.lastCrawledAt - CRAWL_OVERLAP
+            : nowSeconds - Number(args["lookback-hours"]) * HOUR,
           nowSeconds - SEEN_DAYS * DAY + HOUR,
         );
-        const ids = await attempt(() => client.matchIds(region, player.puuid, since));
+        let ids: { value: string[] | null } | null;
+        try {
+          ids = await attempt(() => client.matchIds(region, player.puuid, since));
+        } catch (error) {
+          if (!(error instanceof PlayerIdRejectedError)) throw error;
+          // Every id in the pool was encrypted for the same key, so the rest would fail too: reseed the pool next run.
+          console.warn(
+            `[${platform}] Riot can't read this pool's player ids (the API key changed?); reseeding next run.`,
+          );
+          unreadablePools.add(platform);
+          states.get(platform)!.seededAt = undefined;
+          continue;
+        }
         if (!ids) continue;
         // The player moves on only once every match is in hand, so a failed one is tried again next run.
         let complete = true;
@@ -207,7 +249,7 @@ async function main() {
   if (process.env.GITHUB_STEP_SUMMARY) {
     const summary = renderCrawlReport({
       minutesUsed: (Date.now() - startedAt) / 60_000,
-      budgetMinutes: Number(args["budget-minutes"]),
+      budgetMinutes,
       regions: results.map((result, index) =>
         result.status === "fulfilled"
           ? { region: regions[index]!, ...result.value }
@@ -224,6 +266,7 @@ async function main() {
           ),
         ),
       })),
+      unreadablePools: [...unreadablePools],
       newBoards: [...newBoards].map(([key, entries]) => [
         `set ${key.replace("/", " patch ")}`,
         entries.reduce((total, [, rows]) => total + rows.length, 0),

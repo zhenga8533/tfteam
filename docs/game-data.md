@@ -1,9 +1,10 @@
 # Game data
 
 `npm run data` (`scripts/build-data.ts`) turns CommunityDragon's TFT export (about 24 MB per patch) into small per-set
-files the site loads one at a time. It runs on every deploy and skips a patch whose client version hasn't changed
-(`npm run data:force` rebuilds anyway). A set CommunityDragon doesn't export yet is pieced together separately; see
-[below](#before-communitydragon-has-a-new-set).
+files the site loads one at a time. Deploys start without `public/data`, so they always rebuild it. A local run skips a
+patch whose client version (major and minor) hasn't changed since the last one, so after a partial set (below) or a
+hotfix within a patch, use `npm run data:force` to rebuild from CommunityDragon. A set CommunityDragon doesn't export
+yet is pieced together separately; see [below](#before-communitydragon-has-a-new-set).
 
 ## What it produces
 
