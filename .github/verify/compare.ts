@@ -71,3 +71,15 @@ for (const c of after) console.log(`  ${show(c)}`);
 const names = (list: AutoComp[]) => new Set(list.map((c) => c.name));
 console.log(`\nAdded: ${[...names(after)].filter((n) => !names(before).has(n)).join("; ") || "none"}`);
 console.log(`Removed: ${[...names(before)].filter((n) => !names(after).has(n)).join("; ") || "none"}`);
+
+// How much of each comp is its own (largest) signature, and its placement spread.
+const own = new Map<string, number>();
+const detector = new CompDetector(data);
+for (const board of boards) {
+  const signature = detector.signature(board);
+  own.set(signature, (own.get(signature) ?? 0) + 1);
+}
+console.log("\nNEW RULE detail (own games of the named signature / total; places 1-8):");
+for (const c of after) {
+  console.log(`  ${c.name}: ${own.get(c.signature) ?? 0} / ${c.games}; places ${c.places?.join(",")}; ${c.signature}`);
+}
