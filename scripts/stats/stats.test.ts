@@ -151,6 +151,35 @@ describe("buildSetStats", () => {
   });
 });
 
+describe("buildSetStats trait breakpoints", () => {
+  const breakpoints = [
+    { minUnits: 3, maxUnits: 4 },
+    { minUnits: 5, maxUnits: 25000 },
+  ];
+  const traits: Counters["traits"] = {
+    "TFT18_Blossom|1|3": [100, 400, 50, 10],
+    // An upgraded tier reported at 3 units, which inferred breakpoints leave out.
+    "TFT18_Blossom|3|3": [10, 30, 8, 3],
+    "TFT18_Blossom|2|5": [40, 120, 30, 10],
+    // Saved before counters kept the unit count.
+    "TFT18_Blossom|2": [20, 60, 15, 5],
+  };
+  const build = (partial: boolean) => {
+    const data = { number: 18, partial, champions: [], traits: [{ apiName: "TFT18_Blossom", breakpoints }], items: [] };
+    const counters = withMatches(3000, { traits });
+    const { stats } = buildSetStats(data as unknown as SetData, [patch("16.19", { diamond: counters })]);
+    return Object.fromEntries(stats.traits.map((line) => [line.minUnits, line.games]));
+  };
+
+  it("finds a partial set's breakpoint by unit count, adding up keys that reach the same one", () => {
+    expect(build(true)).toEqual({ 3: 110, 5: 60 });
+  });
+
+  it("finds a full set's breakpoint by Riot's tier", () => {
+    expect(build(false)).toEqual({ 3: 100, 5: 60 });
+  });
+});
+
 describe("distinctFloors", () => {
   const floor = (name: string, matches: number) => ({ name, matches });
   const names = (floors: { name: string }[]) => floors.map((entry) => entry.name);

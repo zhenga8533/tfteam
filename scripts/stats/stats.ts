@@ -1,6 +1,7 @@
 import { RANK_FLOORS, type Region, STAT_TIERS } from "../../src/lib/data/constants.ts";
-import type { RankFloor, SetData, SetStats, StatLine, TraitStat } from "../../src/lib/data/schema.ts";
+import type { RankFloor, SetData, SetStats, StatLine, Trait, TraitStat } from "../../src/lib/data/schema.ts";
 import { addCounter, counterFor, statLine } from "../../src/lib/game/stat-line.ts";
+import { activeBreakpointIndex } from "../../src/lib/game/traits.ts";
 import { emptyCounters, mergeCounters } from "../lib/aggregate.ts";
 
 import { comparePatches } from "../store/state.ts";
@@ -207,6 +208,18 @@ export function buildRegionStats(
   return { ...buildSetStats(data, [regional], now, sample).stats, region };
 }
 
+/**
+ * The breakpoint a trait reached on a board. Riot's `tier_current` counts reached breakpoints, so it's a 1-based index
+ * into them; but a partial set's breakpoints are inferred, leaving out tiers that are upgrades rather than unit counts
+ * (Set 19's True Damage reports tier 4 at 3 units), so there the unit count decides, as it does in the browser.
+ */
+export function reachedBreakpoint(trait: Trait | undefined, partial: boolean, tier: number, count?: number) {
+  if (!trait) return undefined;
+  return partial && count !== undefined
+    ? trait.breakpoints[activeBreakpointIndex(trait, count)]
+    : trait.breakpoints[tier - 1];
+}
+
 export function buildSetStats(
   data: SetData,
   patches: PatchCounters[],
@@ -257,19 +270,20 @@ export function buildSetStats(
   );
 
   const traitsByApi = new Map(data.traits.map((trait) => [trait.apiName, trait]));
-  const traitLines: TraitStat[] = [];
+  // Keys that reach the same breakpoint (other counts, or a form's name) add up; a board holds a trait once.
+  const traitCounters = new Map<string, Counter>();
   for (const [key, counter] of Object.entries(counters.traits)) {
-    const [name = "", tierCurrent] = key.split("|");
+    const [name = "", tier = "", count] = key.split("|");
     const apiName = traits.resolve(name, counter[0]);
-    // `tier_current` counts reached breakpoints, so it is a 1-based index into the trait's breakpoints.
-    const breakpoint = apiName ? traitsByApi.get(apiName)?.breakpoints[Number(tierCurrent) - 1] : undefined;
+    const trait = apiName ? traitsByApi.get(apiName) : undefined;
+    const breakpoint = reachedBreakpoint(trait, data.partial === true, Number(tier), count ? Number(count) : undefined);
     if (!apiName || !breakpoint) continue;
-    traitLines.push({
-      trait: apiName,
-      minUnits: breakpoint.minUnits,
-      ...statLine(counter, counters.boards, { places: true }),
-    });
+    addCounter(counterFor(traitCounters, `${apiName}|${breakpoint.minUnits}`), counter);
   }
+  const traitLines: TraitStat[] = [...traitCounters].map(([key, counter]) => {
+    const [trait = "", minUnits = ""] = key.split("|");
+    return { trait, minUnits: Number(minUnits), ...statLine(counter, counters.boards, { places: true }) };
+  });
   assignTiers(traitLines, MIN_GAMES.trait);
 
   const bestItems: SetStats["bestItems"] = {};

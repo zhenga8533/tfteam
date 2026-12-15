@@ -94,7 +94,10 @@ export interface Counters {
   items: Record<string, Counter>;
   /** Keyed by `character_id|item`; counted once per board. */
   unitItems: Record<string, Counter>;
-  /** Keyed by `trait|tier_current` for active traits; counted once per board. */
+  /**
+   * Keyed by `trait|tier_current|num_units` for active traits (`trait|tier_current` in counters saved before the count
+   * was added); counted once per board.
+   */
   traits: Record<string, Counter>;
 }
 

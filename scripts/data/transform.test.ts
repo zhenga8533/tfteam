@@ -158,6 +158,17 @@ describe("buildAugments", () => {
       "TFT_Augment_BeltOverflow",
     ]);
   });
+
+  it('keeps an augment and its "+" version apart', () => {
+    const icon = "assets/augments/hexcore/explosivegrowth_ii.tex";
+    const pool = [
+      rawItem({ apiName: "TFT_Augment_ExplosiveGrowth", name: "Explosive Growth", icon, effects: { HP: 1 } }),
+      rawItem({ apiName: "DA_ExplosiveGrowthPlus", name: "Explosive Growth+", icon, effects: { HP: 1, Extra: 2 } }),
+    ];
+    const set = { augments: pool.map((item) => item.apiName) } as RawSet;
+    const result = buildAugments(set, new Map(pool.map((item) => [item.apiName, item])), "latest");
+    expect(result.map((augment) => augment.apiName)).toEqual(["TFT_Augment_ExplosiveGrowth", "DA_ExplosiveGrowthPlus"]);
+  });
 });
 
 describe("buildSet champions and traits", () => {
