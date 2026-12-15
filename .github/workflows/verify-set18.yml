@@ -1,4 +1,4 @@
-# Temporary: looks at Smeech boards. Runs only on pushes to this branch and uses no secrets.
+# Temporary: compares comps without 7-cost carries. Runs only on pushes to this branch and uses no secrets.
 name: Review comps
 
 on:
@@ -20,7 +20,7 @@ jobs:
           node-version: 22
           cache: npm
       - run: npm ci
-      - run: npx tsx .github/verify/smeech.ts
+      - run: npx tsx .github/verify/compare.ts
         env:
           EXPLORER_PUBLIC_URL: ${{ vars.EXPLORER_PUBLIC_URL }}
           EXPLORER_RUN: "49568290255"
