@@ -80,7 +80,8 @@ Boards are grouped by their carries (the units holding most items) and two core 
 (Set 19's 7-costs) are never carries: they come late and take items on boards that already have their carries. Groups
 whose core boards share most of their units are merged, so an emblem or an extra unit doesn't split one comp in two; the
 comp is named after the carries most of its boards play. A comp needs at least 150 games, 0.2% of boards and at least
-one first place. Match data has no positions, so comp boards are laid out by attack range.
+one first place. Match data has no positions, so comp boards are laid out by attack range
+(or, for a partial set without ranges, by where the set's guides place each champion).
 
 ## Explorer
 

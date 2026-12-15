@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import type { Champion } from "@/lib/data/schema";
-import { autoPlace } from "./auto-place";
+import { autoPlace, guideLines } from "./auto-place";
 
 const champion = (apiName: string, range: number) => ({ apiName, stats: { range } }) as unknown as Champion;
 const championsByApi = new Map(
@@ -64,5 +64,55 @@ describe("autoPlace", () => {
     expect(guided.get("Carry")).toBe(27);
     expect(guided.get("Tank")).toBe(2);
     expect(guided.get("Bruiser")).toBe(3);
+  });
+});
+
+describe("guideLines", () => {
+  const hex = (row: number, col = 3) => row * 7 + col;
+  const lines = guideLines([
+    {
+      board: [
+        { apiName: "Tank", hex: hex(0) },
+        { apiName: "Flex", hex: hex(1) },
+        { apiName: "Carry", hex: hex(3) },
+      ],
+    },
+    {
+      board: [
+        { apiName: "Tank", hex: hex(1) },
+        { apiName: "Flex", hex: hex(3) },
+        { apiName: "Carry", hex: hex(3, 0) },
+      ],
+    },
+  ]);
+
+  it("puts each champion in the line nearest its average row", () => {
+    expect(Object.fromEntries(lines)).toEqual({ Tank: "front", Flex: "middle", Carry: "back" });
+  });
+
+  // A partial set's data has no attack ranges.
+  const rangeless = new Map(["Tank", "Flex", "Carry", "Unseen"].map((apiName) => [apiName, { apiName } as Champion]));
+  const placed = new Map(
+    autoPlace(
+      [{ apiName: "Carry", carry: true }, { apiName: "Tank" }, { apiName: "Flex" }, { apiName: "Unseen" }],
+      rangeless,
+      new Map(),
+      lines,
+    ).map((unit) => [unit.apiName, Math.floor(unit.hex / 7)]),
+  );
+
+  it("places champions without a range where the guides put them", () => {
+    expect(placed.get("Tank")).toBe(0);
+    expect(placed.get("Flex")).toBe(1);
+    expect(placed.get("Carry")).toBe(3);
+  });
+
+  it("leaves champions no guide places at the back", () => {
+    expect(placed.get("Unseen")).toBe(3);
+  });
+
+  it("prefers a known range to the guides", () => {
+    const [unit] = autoPlace([{ apiName: "Tank" }], championsByApi, new Map(), new Map([["Tank", "back"]]));
+    expect(Math.floor(unit!.hex / 7)).toBe(0);
   });
 });

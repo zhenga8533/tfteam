@@ -1,7 +1,9 @@
+import { useQuery } from "@tanstack/react-query";
 import { useMemo } from "react";
 import { toast } from "sonner";
+import { compGuidesQuery } from "@/content/hooks";
 import { useActiveSet, useGameData } from "@/lib/data/hooks";
-import { placementOrder } from "@/features/comps/auto-place";
+import { guideLines, placementOrder } from "@/features/comps/auto-place";
 import type { Champion } from "@/lib/data/schema";
 import * as B from "@/lib/game/board";
 import { computeTraits } from "@/lib/game/traits";
@@ -20,11 +22,14 @@ export function useBuilder() {
   const setTeam = useBuilderStore((state) => state.setTeam);
   const select = useBuilderStore((state) => state.select);
   const { board, level } = activeBoard(team);
+  // Where champions usually stand, for sets without attack ranges. Placing doesn't wait for the guides to load.
+  const guides = useQuery(compGuidesQuery(set)).data;
+  const lines = useMemo(() => guideLines(guides ?? []), [guides]);
 
   /** Puts each champion where it would usually stand (melee front, ranged back); stops when the board is full. */
   const placeAll = (from: B.Board, champions: Champion[]) =>
     champions.reduce((next, champion) => {
-      const hex = placementOrder(champion).find((index) => next[index] === null);
+      const hex = placementOrder(champion, lines).find((index) => next[index] === null);
       return hex === undefined ? next : B.placeChampion(next, hex, champion.apiName);
     }, from);
 
