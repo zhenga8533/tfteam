@@ -178,32 +178,39 @@ export class CompDetector {
   }
 
   /**
-   * Decides which signatures are comps. A signature below the thresholds folds into the largest
-   * qualifying comp with the same carries and at least one shared core trait, otherwise it's dropped.
+   * Decides which signatures are comps. Signatures with the same carries and a shared core trait are one comp, often
+   * split many ways by whichever 2-unit trait ranks second, so they count toward the thresholds together: each joins
+   * the most played signature with its carries that it shares a core trait with. In a comp that qualifies, a
+   * signature that qualifies on its own stays a variant (see `merged`); the rest fold into the most played one.
    */
   private assign(): Map<string, string> {
-    // Boards with no item holder have no carry to build around, so they never form a comp.
-    const qualifies = ([signature, [games, , , wins]]: [string, Counter]) =>
-      !signature.startsWith("|") &&
+    const qualifies = (games: number, wins: number) =>
       games >= COMP_THRESHOLDS.minGames &&
       games >= this.boards * COMP_THRESHOLDS.minPlayRate &&
       wins >= COMP_THRESHOLDS.minWins;
-    const qualifying = [...this.signatures].filter(qualifies).sort((a, b) => b[1][0] - a[1][0]);
-    const byCarries = Map.groupBy(qualifying, ([signature]) => signature.split("|")[0]!);
+    const coreTraits = (signature: string) => new Set((signature.split("|")[1] ?? "").split("+").filter(Boolean));
+    // Boards with no item holder have no carry to build around, so they never form a comp.
+    const withCarries = [...this.signatures]
+      .filter(([signature]) => !signature.startsWith("|"))
+      .sort((a, b) => b[1][0] - a[1][0]);
 
-    const assignment = new Map(qualifying.map(([signature]) => [signature, signature]));
-    for (const [signature] of this.signatures) {
-      if (assignment.has(signature)) continue;
-      const [carries = "", traits = ""] = signature.split("|");
-      if (!carries) continue;
-      const own = new Set(traits.split("+").filter(Boolean));
-      const target = byCarries.get(carries)?.find(([candidate]) =>
-        candidate
-          .split("|")[1]!
-          .split("+")
-          .some((trait) => own.has(trait)),
-      );
-      if (target) assignment.set(signature, target[0]);
+    const assignment = new Map<string, string>();
+    for (const signatures of Map.groupBy(withCarries, ([signature]) => signature.split("|")[0]!).values()) {
+      const groups: { lead: string; traits: Set<string>; members: [string, Counter][] }[] = [];
+      for (const entry of signatures) {
+        const traits = coreTraits(entry[0]);
+        const group = groups.find((candidate) => [...traits].some((trait) => candidate.traits.has(trait)));
+        if (group) group.members.push(entry);
+        else groups.push({ lead: entry[0], traits, members: [entry] });
+      }
+      for (const { lead, members } of groups) {
+        const games = members.reduce((total, [, counter]) => total + counter[0], 0);
+        const wins = members.reduce((total, [, counter]) => total + counter[3], 0);
+        if (!qualifies(games, wins)) continue;
+        for (const [signature, [ownGames, , , ownWins]] of members) {
+          assignment.set(signature, qualifies(ownGames, ownWins) ? signature : lead);
+        }
+      }
     }
     return assignment;
   }

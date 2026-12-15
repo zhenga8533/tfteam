@@ -231,6 +231,29 @@ describe("CompDetector", () => {
     expect(comps[0]!.units.map((unit) => unit.apiName)).not.toContain("Zyra");
   });
 
+  it("counts a comp's signatures together toward the thresholds", () => {
+    // Neither split of the board has enough games on its own; together they do.
+    const half = Math.ceil(games * 0.6);
+    const brawler = (placement: number) =>
+      board(
+        placement,
+        [
+          ["Ahri", ["JG", "BB", "Rab"]],
+          ["Sett", []],
+        ],
+        [
+          ["Blossom", 5, 5],
+          ["Brawler", 2, 2],
+        ],
+      );
+    const comps = run([
+      ...Array.from({ length: half }, (_, i) => ahriBlossom(i === 0 ? 1 : 4)),
+      ...Array.from({ length: half - 1 }, () => brawler(5)),
+    ]);
+    expect(comps).toHaveLength(1);
+    expect(comps[0]).toMatchObject({ signature: "Ahri|Blossom+Spellweaver", games: half * 2 - 1, variants: [] });
+  });
+
   it("merges the same carries when they share a core trait, even one that doesn't lead", () => {
     // Brawler leads instead of Blossom, and the board shares only Ahri, so only the shared Spellweaver joins them.
     const brawler = (placement: number) =>
