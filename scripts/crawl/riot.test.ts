@@ -2,6 +2,7 @@ import { describe, expect, it } from "vitest";
 import {
   ApiKeyRejectedError,
   BudgetExceededError,
+  PlayerIdRejectedError,
   type Clock,
   parseRateLimitHeader,
   RateLimiter,
@@ -85,6 +86,27 @@ describe("RiotClient", () => {
     await expect(client.match("americas", "NA1_1")).rejects.toThrow(ApiKeyRejectedError);
     await expect(client.match("americas", "NA1_1")).rejects.toThrow(/RIOT_API_KEY/);
     expect(calls).toBe(2);
+  });
+});
+
+describe("RiotClient player ids", () => {
+  it("tells a player id another key encrypted apart from other bad requests", async () => {
+    const responses = [
+      new Response(
+        JSON.stringify({ status: { message: "Bad Request - Exception decrypting abc", status_code: 400 } }),
+        {
+          status: 400,
+        },
+      ),
+      new Response(JSON.stringify({ status: { message: "Bad Request - Invalid count", status_code: 400 } }), {
+        status: 400,
+      }),
+    ];
+    const client = new RiotClient({ apiKey: "key", clock: fakeClock(), fetch: async () => responses.shift()! });
+    await expect(client.matchIds("americas", "abc", 0)).rejects.toThrow(PlayerIdRejectedError);
+    const other = client.matchIds("americas", "abc", 0);
+    await expect(other).rejects.toThrow(/failed: 400/);
+    await expect(other).rejects.not.toThrow(PlayerIdRejectedError);
   });
 });
 

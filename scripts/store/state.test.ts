@@ -141,6 +141,28 @@ describe("StatsStore", () => {
     ]);
   });
 
+  it("counts a chunk filed under a label the timeline no longer has as the patch live when it was written", async () => {
+    root = await mkdtemp(join(tmpdir(), "tft-stats-"));
+    const store = new StatsStore(new FileBlobStore(root));
+    const day = (date: number) => Date.UTC(2026, 9, date, 18);
+    const at = (date: number) => matchToRows(match({ game_datetime: day(date) }), "diamond");
+    await store.appendBoards(18, "18.4", "20261008T120000Z-americas", at(8));
+    // Filed as 18.4c under an older lettering of the mid-patch updates; the timeline now calls that time 18.4b.
+    await store.appendBoards(18, "18.4c", "20261012T120000Z-americas", at(12));
+    await store.appendBoards(18, "18.4b", "20261014T120000Z-americas", at(14));
+    await store.appendBoards(18, "18.5", "20261022T120000Z-americas", at(22));
+    await store.pruneBoards(2, [
+      { label: "18.4", set: 18, since: day(7) },
+      { label: "18.4b", set: 18, since: day(10) },
+      { label: "18.5", set: 18, since: day(21) },
+    ]);
+    expect((await store.listBoardChunks()).map((chunk) => chunk.name).sort()).toEqual([
+      "20261012T120000Z-americas",
+      "20261014T120000Z-americas",
+      "20261022T120000Z-americas",
+    ]);
+  });
+
   it("keeps a chunk filed under an old patch while it holds games of a kept patch", async () => {
     root = await mkdtemp(join(tmpdir(), "tft-stats-"));
     const store = new StatsStore(new FileBlobStore(root));

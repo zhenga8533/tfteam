@@ -29,6 +29,17 @@ export class ApiKeyRejectedError extends Error {
   }
 }
 
+/**
+ * Riot couldn't read a player id (HTTP 400, "Exception decrypting"). Ids are encrypted per API key's app, so after a
+ * switch to another key (e.g. a development key to a production one) every stored player id fails this way.
+ */
+export class PlayerIdRejectedError extends Error {
+  constructor(message: string) {
+    super(message);
+    this.name = "PlayerIdRejectedError";
+  }
+}
+
 /** `"20:1,100:120"` → `[[20, 1], [100, 120]]` (requests per seconds). */
 export const parseRateLimitHeader = (header: string | null): [number, number][] =>
   (header ?? "")
@@ -160,6 +171,10 @@ export class RiotClient {
       if (response.status >= 500) {
         await this.backOff(attempt);
         continue;
+      }
+      if (response.status === 400) {
+        const body = await response.text();
+        if (/decrypt/i.test(body)) throw new PlayerIdRejectedError(`GET ${host}${path}: ${body}`);
       }
       if (!response.ok) throw new Error(`GET ${host}${path} failed: ${response.status}`);
       return (await response.json()) as T;

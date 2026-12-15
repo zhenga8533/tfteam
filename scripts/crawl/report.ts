@@ -6,6 +6,8 @@ export interface RegionResult {
   players?: number;
   fetched?: number;
   kept?: number;
+  /** Lookups that failed and were skipped, to be tried again next run. */
+  failed?: number;
   byBucket?: Partial<Record<RankBucket, number>>;
   error?: string;
 }
@@ -18,6 +20,8 @@ export interface CrawlReport {
   pools: { platform: string; byBucket: Partial<Record<RankBucket, number>> }[];
   /** New boards per set and patch, e.g. `["set 18 patch 18.3b", 27264]`. */
   newBoards: [label: string, boards: number][];
+  /** Platforms whose pools Riot couldn't read (the API key changed), to be reseeded next run. */
+  unreadablePools?: string[];
 }
 
 const BUCKET_LABEL: Record<RankBucket, string> = {
@@ -35,7 +39,14 @@ const bucketsIn = (rows: Partial<Record<RankBucket, number>>[]) =>
   RANK_BUCKETS.filter((bucket) => rows.some((row) => row[bucket]));
 
 /** The crawl's summary as Markdown, for the Actions run page. */
-export function renderCrawlReport({ minutesUsed, budgetMinutes, regions, pools, newBoards }: CrawlReport): string {
+export function renderCrawlReport({
+  minutesUsed,
+  budgetMinutes,
+  regions,
+  pools,
+  newBoards,
+  unreadablePools = [],
+}: CrawlReport): string {
   const lines = [
     "## Crawl",
     "",
@@ -48,8 +59,8 @@ export function renderCrawlReport({ minutesUsed, budgetMinutes, regions, pools, 
   const keptBuckets = bucketsIn(kept);
   lines.push(
     "",
-    `| Region | Players checked | Games fetched | Kept | ${keptBuckets.map((bucket) => BUCKET_LABEL[bucket]).join(" | ")} |`,
-    `| --- | ---: | ---: | ---: |${" ---: |".repeat(keptBuckets.length)}`,
+    `| Region | Players checked | Games fetched | Kept | Failed lookups | ${keptBuckets.map((bucket) => BUCKET_LABEL[bucket]).join(" | ")} |`,
+    `| --- | ---: | ---: | ---: | ---: |${" ---: |".repeat(keptBuckets.length)}`,
   );
   for (const region of regions) {
     if (region.error !== undefined) {
@@ -58,7 +69,7 @@ export function renderCrawlReport({ minutesUsed, budgetMinutes, regions, pools, 
     }
     const tiers = keptBuckets.map((bucket) => count(region.byBucket?.[bucket] ?? 0));
     lines.push(
-      `| ${region.region} | ${count(region.players ?? 0)} | ${count(region.fetched ?? 0)} | ${count(region.kept ?? 0)} | ${tiers.join(" | ")} |`,
+      `| ${region.region} | ${count(region.players ?? 0)} | ${count(region.fetched ?? 0)} | ${count(region.kept ?? 0)} | ${count(region.failed ?? 0)} | ${tiers.join(" | ")} |`,
     );
   }
 
@@ -72,6 +83,14 @@ export function renderCrawlReport({ minutesUsed, budgetMinutes, regions, pools, 
   );
   for (const pool of pools) {
     lines.push(`| ${pool.platform} | ${poolBuckets.map((bucket) => count(pool.byBucket[bucket] ?? 0)).join(" | ")} |`);
+  }
+
+  if (unreadablePools.length) {
+    lines.push(
+      "",
+      `⚠️ Riot couldn't read the stored player ids of ${unreadablePools.join(", ")} (the API key changed?). ` +
+        "Those pools are reseeded next run.",
+    );
   }
 
   lines.push("");

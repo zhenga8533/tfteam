@@ -11,17 +11,18 @@ so the augment tier list and comp guides stay hand-written.
 1. **A player pool per server.** Each pool is split between tiers: 40% Master+, 35% Diamond and 25% Emerald, so every
    rank floor gets games of its own. Space a tier can't fill passes down, reaching Platinum and Gold only early in a
    set. Pools are reseeded from the ladder daily.
-2. **New ranked games.** For each player it fetches standard ranked games since their last check (a new player's first
-   check looks back 6 hours). A match counts toward the tier of the player it was found through, and each match is
-   only processed once.
+2. **New ranked games.** For each player it fetches standard ranked games since an hour before their last check, so a
+   game still in progress then isn't missed (a new player's first check looks back 6 hours). A match counts toward the
+   tier of the player it was found through, and each match is only processed once.
 3. **Each game's patch**, from Riot's patch notes (see [Patches](#patches)), since match data has no version.
 4. **Stores every player's final board** in R2, as one gzipped chunk per set, patch and region per run.
 5. **Prunes** boards older than each set's two newest patches.
 
-Each run's summary on its Actions page shows players checked, games kept per tier and the pools' make-up.
+Each run's summary on its Actions page shows players checked, games kept per tier, failed lookups and the pools'
+make-up.
 
-Options for running it by hand: `--platforms na1,euw1`, `--max-matches 200`, `--budget-minutes 45` (the default),
-`--state <dir>` to store locally instead of R2, and `--dry-run`.
+Options for running it by hand: `--platforms na1,euw1`, `--max-matches 200`, `--budget-minutes 45` (the default; at
+most 50), `--state <dir>` to store locally instead of R2, and `--dry-run`.
 
 ## Patches
 

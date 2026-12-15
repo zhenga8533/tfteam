@@ -9,7 +9,7 @@ on:
         description: Comma-separated platforms to crawl (blank for all)
         required: false
       budget-minutes:
-        description: Time budget for API requests
+        description: Time budget for API requests, in minutes (at most 50, to leave time to write before the timeout)
         required: false
         default: "45"
 
