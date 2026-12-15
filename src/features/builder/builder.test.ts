@@ -90,6 +90,11 @@ describe("board", () => {
     ).toBe(4 * 3 + 5);
   });
 
+  it("prices a 7-cost at its listed cost", () => {
+    const smeech = { ...champion("Smeech", 5, []), listedCost: 7 };
+    expect(teamCost([{ apiName: "Smeech", star: 2, items: [] }], new Map([["Smeech", smeech]]))).toBe(7 * 3);
+  });
+
   it("blocks emblems on units that already have the trait", () => {
     const unit = { apiName: "Ahri", star: 1 as const, items: [] };
     expect(equipBlocker(unit, championsByApi.get("Ahri")!, emblem)).toMatch(/already has that trait/);
@@ -113,6 +118,19 @@ describe("computeTraits", () => {
       ["Mage", 2, "silver"],
       ["Fae", 2, "bronze"],
     ]);
+  });
+
+  it("counts an emblem once per champion, however many copies hold it", () => {
+    const traits = computeTraits(
+      [
+        { apiName: "Ashe", items: ["FaeEmblem"] },
+        { apiName: "Ashe", items: ["FaeEmblem"] },
+      ],
+      championsByApi,
+      traitsByApi,
+      itemsByApi,
+    );
+    expect(traits.find(({ trait }) => trait.apiName === "Fae")?.count).toBe(1);
   });
 
   it("counts a trait in traitCounts more than once", () => {

@@ -13,6 +13,7 @@ import { MAX_ITEMS, STAR_LEVELS, type StarLevel } from "@/lib/game/board";
 import { BestItems } from "@/features/stats/components/best-items";
 import { useBuilder } from "../use-builder";
 import { FlexControls } from "./flex-controls";
+import { listedCost } from "@/lib/game/cost";
 
 export function UnitInspector({ className }: { className?: string }) {
   const { championsByApi, itemsByApi } = useGameData();
@@ -48,7 +49,7 @@ export function UnitInspector({ className }: { className?: string }) {
         <ChampionIcon champion={champion} className="size-14" />
         <div className="min-w-0 flex-1">
           <p className="font-display text-lg font-semibold">{champion.name}</p>
-          <p className={cn("text-xs", COST_TEXT[champion.cost])}>{champion.cost} cost</p>
+          <p className={cn("text-xs", COST_TEXT[champion.cost])}>{listedCost(champion)} cost</p>
         </div>
         <Button variant="ghost" size="icon" className="-mt-1 -mr-2" onClick={() => select(null)} aria-label="Close">
           <X />

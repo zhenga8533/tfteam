@@ -71,7 +71,9 @@ export function PatchSwitcher() {
           {!current && <span className="block font-normal">Older sets always use live data.</span>}
         </DropdownMenuLabel>
         <DropdownMenuRadioGroup
-          value={patch}
+          // The stored choice, not the patch shown: an older set picked on the PBE shows live data, but picking the
+          // newest set again goes back to the PBE.
+          value={settings.patch}
           // Switching game data goes to its newest set: the PBE only changes that one.
           onValueChange={(value) => {
             setPatch(value as Patch);

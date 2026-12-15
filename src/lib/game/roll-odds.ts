@@ -36,7 +36,9 @@ export interface RollOdds {
  */
 export function rollOdds(input: RollInput, shops: number): RollOdds {
   const remaining = input.copiesPerChampion - input.taken;
-  const pool = input.copiesPerChampion * input.championsOfCost - input.taken - input.othersTaken;
+  // Other champions can't give up more copies than they have.
+  const othersTaken = Math.min(input.othersTaken, input.copiesPerChampion * (input.championsOfCost - 1));
+  const pool = input.copiesPerChampion * input.championsOfCost - input.taken - othersTaken;
   const impossible = input.wanted > remaining || input.costOdds === 0 || pool <= 0;
   if (input.wanted <= 0) return { byShop: Array<number>(shops + 1).fill(1), expectedShops: 0 };
   if (impossible) return { byShop: Array<number>(shops + 1).fill(0), expectedShops: null };

@@ -1,12 +1,13 @@
 /**
- * Columnar binary format for the Explorer's boards: each file holds one champion's or trait's boards at one rank
+ * Columnar binary format for the Explorer's boards: each file holds one champion's, trait's or item's boards at one rank
  * (see `EXPLORER_FILES`), gzipped on disk:
  *
  *   "TFTX" | u8 version | 3 bytes padding | u32 header length | header JSON | padding to 4 bytes
  *   then each section in `SECTIONS` order, each padded to 4 bytes.
  *
  * Names are stored once in the header; sections hold indices. Unit item slots store `index + 1`,
- * with 0 meaning empty. All indices fit a byte: sets have well under 255 units, items and traits.
+ * with 0 meaning empty. All indices fit a byte: a file's boards name well under 255 units, items or traits (a whole
+ * set can have more, e.g. Set 15's 173 traits, but no one file's boards come close).
  */
 
 const MAGIC = "TFTX";

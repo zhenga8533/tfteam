@@ -259,6 +259,8 @@ export function similarBoards(
   floor = data.defaultRank,
 ): SimilarBoards | null {
   const index = new Map(data.units.map((name, i) => [name, i]));
+  // A unit no board in the file has can't be shared, but it still counts toward the board's units.
+  const total = new Set(units).size;
   const wanted = new Set(units.flatMap((unit) => index.get(unit) ?? []));
   if (wanted.size < MIN_SHARED) return null;
 
@@ -275,11 +277,11 @@ export function similarBoards(
   }
 
   // Walk down from a full match, adding boards with one fewer shared unit until there are enough.
-  const total = emptyCounter();
+  const matched = emptyCounter();
   for (let shared = wanted.size; shared >= MIN_SHARED; shared--) {
-    addCounter(total, byOverlap[shared]!);
-    if (total[0] >= minGames) {
-      return { shared, total: wanted.size, line: statLine(total, boardsAtFloor(data.population, floor)) };
+    addCounter(matched, byOverlap[shared]!);
+    if (matched[0] >= minGames) {
+      return { shared, total, line: statLine(matched, boardsAtFloor(data.population, floor)) };
     }
   }
   return null;

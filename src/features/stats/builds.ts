@@ -14,7 +14,7 @@ export function remainder(build: string[], items: string[]): string[] | null {
 }
 
 /**
- * The builds that add exactly one item to `chosen` (duplicates allowed), best first by delta.
+ * The builds that add exactly one item to `chosen` (duplicates allowed), best first by score.
  * With nothing chosen this is the best single items.
  */
 export function nextItems(builds: Build[], chosen: string[]): { item: string; build: Build }[] {

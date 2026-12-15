@@ -16,6 +16,7 @@ import type { TraitStat } from "@/lib/data/schema";
 import { matches, oneOf, stringParam } from "@/lib/search";
 import { useUpdateSearch } from "@/lib/use-update-search";
 import { cn } from "@/lib/utils";
+import { isUniqueTrait } from "@/lib/game/comp-signature";
 
 interface TraitSearch {
   q?: string;
@@ -80,8 +81,8 @@ function TraitsPage() {
     }));
     type Entry = (typeof withChampions)[number];
     const fromChampions = (entry: Entry) => entry.trait.source === "champion";
-    // Unique traits belong to a single champion and have a single breakpoint.
-    const isUnique = (entry: Entry) => entry.champions.length <= 1;
+    // The same rule comp signatures use: every breakpoint needs only one unit.
+    const isUnique = (entry: Entry) => isUniqueTrait(entry.trait);
     return [
       {
         title: "Traits",

@@ -3,7 +3,7 @@ import { usePatchHistory, useStats } from "@/lib/data/hooks";
 import type { PatchTrend } from "@/lib/data/schema";
 import { traitKey } from "@/lib/game/traits";
 import { cn } from "@/lib/utils";
-import { MIN_TREND, placement, share } from "../format";
+import { MIN_PLAY_CHANGE, MIN_TREND, placement, share } from "../format";
 
 /**
  * Change in average placement since the previous patch. Lower placements are better, so a negative
@@ -50,7 +50,7 @@ export function StatTrend({
 
 /** A change in play rate, in percentage points, colored like `TrendBadge` (more play is green). */
 export function PlayTrend({ change, className }: { change: number; className?: string }) {
-  if (!change) return null;
+  if (Math.abs(change) < MIN_PLAY_CHANGE) return null;
   return (
     <span
       className={cn(
@@ -162,7 +162,7 @@ export function PatchHistoryChart({ kind, entry }: { kind: HistoryKind; entry: s
             <dt className="text-[11px] text-muted-foreground">Play rate since {trend.patch}</dt>
             <dd className="flex items-center gap-1.5 tabular-nums">
               {share(before[1])} → <span className="font-medium">{share(line.play)}</span>
-              {Math.abs(line.play - before[1]) >= 0.001 && <PlayTrend change={line.play - before[1]} />}
+              <PlayTrend change={line.play - before[1]} />
             </dd>
           </div>
         </dl>

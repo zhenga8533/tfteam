@@ -54,3 +54,6 @@ export function timeAgo(iso: string, now = Date.now()) {
  * leaves out changes within chance, and this keeps out real but negligible ones.
  */
 export const MIN_TREND = 0.05;
+
+/** Changes in play rate smaller than this (0.1 percentage points) aren't shown: they'd read as "+<0.1 pts". */
+export const MIN_PLAY_CHANGE = 0.001;

@@ -14,6 +14,7 @@ import { traitStyle } from "@/lib/game/traits";
 import { cn } from "@/lib/utils";
 import { isNavGroup, NAV } from "./nav";
 import { OPEN_SEARCH } from "./open-search";
+import { listedCost } from "@/lib/game/cost";
 
 interface Entry {
   key: string;
@@ -58,7 +59,7 @@ function useEntries(): Entry[] {
         key: `champion:${champion.apiName}`,
         label: champion.name,
         group: "Champions",
-        hint: `${champion.cost} cost`,
+        hint: `${listedCost(champion)} cost`,
         icon: <ChampionIcon champion={champion} className="size-7" />,
         link: { to: "/champions/$apiName" as const, params: { apiName: champion.apiName } },
       })),
