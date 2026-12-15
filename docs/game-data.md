@@ -13,8 +13,9 @@ files the site loads one at a time. It runs on every deploy and skips a patch wh
 
 ## Per set
 
-- **Champions**: shop champions with their abilities, stats, traits, cost and team planner code. Forms that never
-  appear in the shop (e.g. Lux (Coven)) are found by name and listed as champions of their own.
+- **Champions**: shop champions with their abilities, stats, traits, cost and team planner code. A 7-cost has its shop
+  tier (5) as its cost and its listed cost kept apart. Forms that never appear in the shop (e.g. Lux (Coven)) are found
+  by name and listed as champions of their own.
 - **Traits**: every trait, including ones granted by augments or set mechanics, with breakpoints and styles.
 - **Items**, classified into kinds:
   - components, completed items, emblems, radiants, artifacts;

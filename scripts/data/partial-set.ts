@@ -165,6 +165,7 @@ export function buildPartialSet(input: PartialSetInput): { data: SetData; report
       apiName: champion.id,
       name: displayName(champion.id, champion.name),
       cost: Math.min(5, Math.max(1, champion.tier)),
+      ...(champion.cost > 5 && { listedCost: champion.cost }),
       traits: [...traits.keys()].filter((trait) => traitNames.has(trait)),
       icon: image(champion, champion.image.icon ?? champion.image.full),
       splash: image(champion),

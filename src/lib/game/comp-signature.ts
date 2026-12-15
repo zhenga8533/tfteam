@@ -1,7 +1,8 @@
-import type { Trait } from "@/lib/data/schema";
+import type { Champion, Trait } from "@/lib/data/schema";
 import { STYLE_RANK, type TraitStyle } from "./traits";
 
 const MAX_CARRIES = 2;
+const MAX_CARRY_COST = 5;
 const CORE_TRAITS = 2;
 
 /** A trait that only ever needs one unit (e.g. a champion's unique trait) says nothing about the comp. */
@@ -10,16 +11,26 @@ export const isUniqueTrait = (trait: Trait) => trait.breakpoints.every((breakpoi
 export interface CarryCandidate {
   apiName: string;
   items: number;
+  /** Its listed cost (see `carryCost`). */
   cost: number;
 }
 
-/** Units holding 3 items (or 2 when nobody has 3), most expensive first, at most two. */
+/** The cost `pickCarries` ranks a champion by: what Riot lists it as costing, above its shop tier for a 7-cost. */
+export const carryCost = (champion: Pick<Champion, "cost" | "listedCost"> | undefined) =>
+  champion ? (champion.listedCost ?? champion.cost) : 0;
+
+/**
+ * Units holding 3 items (or 2 when nobody has 3), most expensive first, at most two. Champions listed above 5 cost
+ * (Set 19's Smeech, Rakan, Sona and Baron Nashor) never count: they come late, and players hand them items on boards
+ * that already have their carries, so picking them would hide those carries and split every comp they join.
+ */
 export function pickCarries(units: CarryCandidate[]): string[] {
-  const most = Math.max(0, ...units.map((unit) => unit.items));
+  const candidates = units.filter((unit) => unit.cost <= MAX_CARRY_COST);
+  const most = Math.max(0, ...candidates.map((unit) => unit.items));
   if (most < 2) return [];
   return [
     ...new Set(
-      units
+      candidates
         .filter((unit) => unit.items === most)
         .sort((a, b) => b.cost - a.cost || a.apiName.localeCompare(b.apiName))
         .map((unit) => unit.apiName),

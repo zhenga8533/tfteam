@@ -1,5 +1,6 @@
 import type { AutoComp, SetData } from "../../src/lib/data/schema.ts";
 import {
+  carryCost,
   compId,
   compSignature,
   isUniqueTrait,
@@ -149,7 +150,7 @@ export class CompDetector {
 
   constructor(data: SetData) {
     this.data = data;
-    this.costs = new Map(data.champions.map((champion) => [champion.apiName, champion.cost]));
+    this.costs = new Map(data.champions.map((champion) => [champion.apiName, carryCost(champion)]));
     this.unique = new Set(data.traits.filter(isUniqueTrait).map((trait) => trait.apiName));
     this.championTraits = new Set(data.traits.filter((trait) => trait.source === "champion").map((t) => t.apiName));
   }

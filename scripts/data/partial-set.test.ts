@@ -5,10 +5,10 @@ import type { InferredTrait } from "./infer-traits.ts";
 import { buildPartialSet, type PartialSetInput } from "./partial-set.ts";
 
 const entry = (id: string, name: string, group: string) => ({ id, name, image: { full: `${id}.png`, group } });
-const champion = (id: string, name: string, tier: number) => ({
+const champion = (id: string, name: string, tier: number, cost = tier) => ({
   ...entry(id, name, "tft-champion"),
   tier,
-  cost: tier,
+  cost,
   image: { full: `${id}_splash.png`, icon: `${id}.png`, group: "tft-champion" },
 });
 
@@ -19,7 +19,7 @@ const dataDragon: DataDragon = {
     champion("DA_Garen19", "Garen", 2),
     champion("DA_AkaliKDA19", "Akali", 3),
     champion("DA_Akali_TrueDamage19", "Akali", 3),
-    champion("DA_Sona19", "Sona", 5),
+    champion("DA_Sona19", "Sona", 5, 7),
     champion("DA_Baron19", "Baron Nashor", 5),
     champion("DA_Unseen19", "Unseen", 4),
   ],
@@ -152,6 +152,11 @@ describe("buildPartialSet", () => {
       splash: "https://ddragon.leagueoflegends.com/cdn/1.2.3/img/tft-champion/DA_Garen19_splash.png",
     });
     expect(champion("DA_Garen19")!.stats).toBeUndefined();
+    expect(champion("DA_Garen19")!.listedCost).toBeUndefined();
+  });
+
+  it("puts a 7-cost in the 5-cost shop tier and keeps its listed cost", () => {
+    expect(champion("DA_Sona19")).toMatchObject({ cost: 5, listedCost: 7 });
   });
 
   it("tells same-name champions apart by the trait their id names", () => {

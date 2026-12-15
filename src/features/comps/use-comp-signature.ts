@@ -1,6 +1,6 @@
 import type { CompUnit } from "@/content/types";
 import { type GameData, useGameData } from "@/lib/data/hooks";
-import { compSignature, isUniqueTrait, pickCarries, pickCoreTraits } from "@/lib/game/comp-signature";
+import { carryCost, compSignature, isUniqueTrait, pickCarries, pickCoreTraits } from "@/lib/game/comp-signature";
 import { computeTraits } from "@/lib/game/traits";
 
 /** The same signature the stats build gives boards, so a guide can be matched to a detected comp. */
@@ -12,7 +12,7 @@ export function boardSignature(
     units.map((unit) => ({
       apiName: unit.apiName,
       items: unit.items?.length ?? 0,
-      cost: championsByApi.get(unit.apiName)?.cost ?? 0,
+      cost: carryCost(championsByApi.get(unit.apiName)),
     })),
   );
   const traits = computeTraits(

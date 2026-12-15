@@ -61,6 +61,23 @@ describe("comp signatures", () => {
     expect(pickCarries([{ apiName: "Ahri", items: 1, cost: 4 }])).toEqual([]);
   });
 
+  it("never picks a 7-cost as a carry, even when only it holds 3 items", () => {
+    expect(
+      pickCarries([
+        { apiName: "Smeech", items: 3, cost: 7 },
+        { apiName: "Ahri", items: 3, cost: 4 },
+        { apiName: "Zyra", items: 3, cost: 3 },
+      ]),
+    ).toEqual(["Ahri", "Zyra"]);
+    expect(
+      pickCarries([
+        { apiName: "Smeech", items: 3, cost: 7 },
+        { apiName: "Ahri", items: 2, cost: 4 },
+      ]),
+    ).toEqual(["Ahri"]);
+    expect(pickCarries([{ apiName: "Smeech", items: 3, cost: 7 }])).toEqual([]);
+  });
+
   it("ignores unique traits and has stable IDs", () => {
     const detector = new CompDetector(data);
     expect(detector.signature(ahriBlossom(1))).toBe("Ahri|Blossom+Spellweaver");
