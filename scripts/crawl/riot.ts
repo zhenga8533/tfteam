@@ -18,12 +18,12 @@ export class BudgetExceededError extends Error {
   }
 }
 
-/** Riot refused the key (401/403): it's invalid, or it's a development key past its 24 hours. */
+/** Riot refused the key (401/403): it's invalid, revoked, or a development key past its 24 hours. */
 export class ApiKeyRejectedError extends Error {
   constructor(status: number) {
     super(
-      `Riot rejected the API key (HTTP ${status}). Development keys expire 24 hours after they're generated: ` +
-        "create a new one and update the RIOT_API_KEY secret.",
+      `Riot rejected the API key (HTTP ${status}): it was regenerated or revoked, or it's a development key past its ` +
+        "24 hours. Get a key on the Riot Developer Portal and update the RIOT_API_KEY secret.",
     );
     this.name = "ApiKeyRejectedError";
   }
