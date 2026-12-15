@@ -56,7 +56,7 @@ against a timeline read from [Riot's patch notes](https://teamfighttactics.leagu
   A, the next 35% B and the rest C. Entries with too few games for a tier are listed as not ranked yet; under 30
   games is marked low sample everywhere. `src/content/tierlists` can override individual tiers.
 - **Rank floors** (Master+, Diamond+, Emerald+, …): each has its own tier lists and comps when it has enough games and
-  differs from its neighbours by at least 10% in games.
+  differs from its neighbours by at least 10% in matches.
 - **Regions:** tier lists and Compare can narrow to one region at the default floor, once it has 1,000 matches.
 - **Other patches:** tier lists, comps and Patch Changes can switch to another of the set's patches. Earlier patches
   use their saved snapshots. While the stats fall back to the previous patch, the newest one is offered early from
@@ -67,9 +67,11 @@ against a timeline read from [Riot's patch notes](https://teamfighttactics.leagu
   compared with the champion's own average (the Δ column). Boards with more items place better simply because the
   player is ahead, so Δ is the fairer comparison.
 - **Patch history and trends:** each patch's tier list stats, comps and raw counters are saved permanently, even after
-  its boards are pruned. Detail pages chart average placement and play rate per patch; Patch Changes and trend
-  badges compare with the previous patch. A change in average placement is shown only when it's at least twice what
-  chance would give for the games on both patches (and at least 0.05), so thin samples need bigger moves.
+  its boards are pruned. Detail pages chart average placement and play rate per patch; Patch Changes and trend badges
+  compare with the previous patch at the same rank floor, since early patches of a set are often shown at a lower floor.
+  A comp compares with every previous comp it covers (by its own signature, its variants' or ones folded into it); one
+  that covers none is new. A change in average placement is shown only when it's at least twice what chance would give
+  for the games on both patches (and at least 0.05), so thin samples need bigger moves.
 
 ## Detected comps
 

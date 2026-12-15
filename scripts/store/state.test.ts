@@ -32,12 +32,36 @@ describe("StatsStore", () => {
     root = await mkdtemp(join(tmpdir(), "tft-stats-"));
     const store = new StatsStore(new FileBlobStore(root));
     for (const patch of ["18.3b", "18.4", "18.4b"]) {
-      await store.putSummary(18, patch, JSON.stringify({ patch, status: "ready" }));
+      await store.putSummary(18, patch, JSON.stringify({ patch, status: "ready", rankFloor: "diamond" }));
       await store.putComps(18, patch, JSON.stringify({ comps: [] }));
     }
     store.ignoredPatches = new Set(["18.4"]);
     expect((await store.summaries(18)).map((entry) => entry.patch)).toEqual(["18.3b", "18.4b"]);
-    expect((await store.previousComps(18, "18.4b"))?.patch).toBe("18.3b");
+    expect((await store.previousComps(18, "18.4b", "diamond"))?.patch).toBe("18.3b");
+  });
+
+  it("finds earlier patches' summaries and comps at a rank floor, whether default or saved for that floor", async () => {
+    root = await mkdtemp(join(tmpdir(), "tft-stats-"));
+    const store = new StatsStore(new FileBlobStore(root));
+    const summary = (patch: string, rankFloor: string) => JSON.stringify({ patch, status: "ready", rankFloor });
+    const comps = (patch: string) => JSON.stringify({ comps: [{ id: patch }] });
+    // 19.1 defaulted to Emerald; 19.2 to Diamond, with Emerald offered as a floor.
+    await store.putSummary(19, "19.1", summary("19.1", "emerald"));
+    await store.putComps(19, "19.1", comps("19.1 default"));
+    await store.putSummary(19, "19.2", summary("19.2", "diamond"));
+    await store.putComps(19, "19.2", comps("19.2 default"));
+    await store.putSummary(19, "19.2", summary("19.2", "emerald"), "emerald");
+    await store.putComps(19, "19.2", comps("19.2 emerald"), "emerald");
+
+    expect((await store.summariesAt(19, "emerald")).map((entry) => entry.patch)).toEqual(["19.1", "19.2"]);
+    expect((await store.summariesAt(19, "diamond")).map((entry) => entry.patch)).toEqual(["19.2"]);
+    const previous = async (floor: "diamond" | "emerald") =>
+      (await store.previousComps(19, "19.3", floor))?.comps[0]?.id ?? null;
+    expect(await previous("emerald")).toBe("19.2 emerald");
+    expect(await previous("diamond")).toBe("19.2 default");
+    // 19.2's Diamond comps don't compare with 19.1's, which were Emerald.
+    expect((await store.previousComps(19, "19.2", "diamond"))?.patch).toBeUndefined();
+    expect((await store.previousComps(19, "19.2", "emerald"))?.comps[0]?.id).toBe("19.1 default");
   });
 
   it("keeps a patch's counters after its boards are pruned", async () => {

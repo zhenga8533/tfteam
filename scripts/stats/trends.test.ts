@@ -1,7 +1,8 @@
 import { describe, expect, it } from "vitest";
-import type { AutoComp, SetData, SetStats, StatLine } from "../../src/lib/data/schema.ts";
+import type { SetData, SetStats, StatLine } from "../../src/lib/data/schema.ts";
 import { emptyCounters } from "../lib/aggregate.ts";
 import type { PatchCounters } from "../store/types.ts";
+import type { DetectedComp } from "./comps.ts";
 import { MIN_EARLY_MATCHES, MIN_GAMES } from "./stats.ts";
 import { compTrends, droppedComps, otherPatchStats, patchHistory, patchTrend } from "./trends.ts";
 
@@ -88,15 +89,25 @@ describe("patch trends", () => {
 });
 
 describe("comp trends", () => {
-  const comp = (signature: string, avg: number, games = 2000, variants: string[] = []) =>
-    ({ id: signature, signature, variants, avg, games }) as AutoComp;
+  const comp = (signature: string, avg: number, games = 2000, variants: string[] = [], folded?: string[]) =>
+    ({ id: signature, signature, variants, folded, avg, games }) as DetectedComp;
 
-  it("compares each comp with the same comp on the previous patch", () => {
+  it("compares each comp with the same comp on the previous patch, and marks comps it can't as new", () => {
     const result = compTrends([comp("a", 3.5), comp("new", 4)], [comp("a", 3.9), comp("gone", 4.2)]);
-    expect(result.map((entry) => [entry.id, entry.trend])).toEqual([
-      ["a", -0.4],
-      ["new", undefined],
+    expect(result.map((entry) => [entry.id, entry.trend, entry.isNew])).toEqual([
+      ["a", -0.4, undefined],
+      ["new", undefined, true],
     ]);
+  });
+
+  it("finds a previous comp by its variants and by signatures folded into the current one", () => {
+    // Last patch's "a+b" (with variant "a") is now "a", with "a+b" too small to be a variant.
+    const [shrunk] = compTrends([comp("a", 3.5, 2000, [], ["a+b"])], [comp("a+b", 3.9, 2000, ["a"])]);
+    expect(shrunk).toMatchObject({ trend: -0.4 });
+    expect(shrunk!.isNew).toBeUndefined();
+    expect(droppedComps([comp("a", 3.5, 2000, [], ["a+b"])], [comp("a+b", 3.9, 2000, ["a"])])).toEqual([]);
+    // Matched by a variant alone.
+    expect(compTrends([comp("c", 3.5)], [comp("old", 3.9, 2000, ["c"])])[0]!.trend).toBe(-0.4);
   });
 
   it("compares a merged comp with every previous comp it now covers, weighted by games", () => {
@@ -105,9 +116,10 @@ describe("comp trends", () => {
     expect(merged!.trend).toBe(-0.5);
   });
 
-  it("leaves out changes within chance for the games behind them", () => {
+  it("leaves out changes within chance for the games behind them, without calling the comp new", () => {
     const [thin] = compTrends([comp("a", 3.7, 150)], [comp("a", 4, 150)]);
     expect(thin!.trend).toBeUndefined();
+    expect(thin!.isNew).toBeUndefined();
   });
 
   it("lists previous comps no current comp covers", () => {
@@ -131,7 +143,9 @@ describe("otherPatchStats", () => {
     updatedAt: "",
     buckets: { diamond: { ...emptyCounters(), matches, boards: matches * 8 } },
   });
-  const summaries = [stats("18.2", {}), stats("18.3", {}), { ...stats("18.1", {}), ranks: ["master" as const] }];
+  // Saved summaries, without the patch being built (18.3), as the build passes them.
+  const summaries = [stats("18.2", {}), { ...stats("18.1", {}), ranks: ["master" as const] }];
+  const atFloor = (floor: string) => summaries.filter((summary) => summary.rankFloor === floor);
   const current = () => ({ ...stats("18.3", {}), previousPatch: true });
 
   it("offers the newest patch early once it has enough matches, then earlier patches newest first", () => {
@@ -141,9 +155,13 @@ describe("otherPatchStats", () => {
       [counters("18.4", MIN_EARLY_MATCHES), counters("18.3", 3000)],
       base,
       summaries,
+      atFloor,
     );
     expect(others.map((entry) => entry.patch)).toEqual(["18.4", "18.2", "18.1"]);
     expect(base.newestPatch).toEqual({ patch: "18.4", matches: MIN_EARLY_MATCHES });
+    // The newest patch compares with the patch it's offered after, which has no summary yet.
+    expect(others[0]!.trend?.patch).toBe("18.3");
+    expect(others[1]!.trend?.patch).toBe("18.1");
     // An earlier patch's floors were built for that patch and are gone.
     expect(others[2]!.ranks).toBeUndefined();
   });
@@ -155,6 +173,7 @@ describe("otherPatchStats", () => {
       [counters("18.4", MIN_EARLY_MATCHES - 1), counters("18.3", 3000)],
       base,
       summaries,
+      atFloor,
     );
     expect(others.map((entry) => entry.patch)).toEqual(["18.2", "18.1"]);
     expect(base.newestPatch?.matches).toBe(MIN_EARLY_MATCHES - 1);

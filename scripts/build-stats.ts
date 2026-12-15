@@ -143,14 +143,17 @@ async function detectComps(eachBoard: EachBoard, data: SetData) {
  * Returns what `comps.json` holds.
  */
 async function withCompTrends(store: StatsStore, stats: SetStats, comps: AutoComp[], floor?: RankFloor) {
-  const file = await compsFile(store, stats, comps, floor);
+  const file = await compsFile(store, stats, comps);
   await store.putComps(stats.set, stats.patch, JSON.stringify({ comps }), floor);
   return file;
 }
 
-/** What `comps.json` holds: `comps` with each one's change since the previous patch's saved comps. */
-async function compsFile(store: StatsStore, stats: SetStats, comps: AutoComp[], floor?: RankFloor) {
-  const previous = await store.previousComps(stats.set, stats.patch, floor);
+/**
+ * What `comps.json` holds: `comps` with each one's change since the previous patch's comps at the same rank floor
+ * (`stats.rankFloor`, which `comps` were detected at).
+ */
+async function compsFile(store: StatsStore, stats: SetStats, comps: AutoComp[]) {
+  const previous = await store.previousComps(stats.set, stats.patch, stats.rankFloor);
   return autoCompsSchema.parse({
     comps: previous ? compTrends(comps, previous.comps) : comps,
     ...(previous && { trendPatch: previous.patch, dropped: droppedComps(comps, previous.comps) }),
@@ -302,26 +305,15 @@ async function regionStatsFor(read: ReadBoards, data: SetData, stats: SetStats, 
   return regions;
 }
 
-/**
- * Each earlier patch's summary at `floor`: its default summary when that was at `floor`, otherwise the one saved for
- * that floor, if any. Early patches of a set are often shown at a lower floor than later ones, and comparing across
- * floors would read the floor change as a balance change.
- */
-async function summariesAtFloor(store: StatsStore, set: number, floor: RankFloor, summaries: SetStats[]) {
-  const atFloor = new Map((await store.summaries(set, floor)).map((summary) => [summary.patch, summary]));
-  return summaries.flatMap((summary) => {
-    const match = summary.rankFloor === floor ? summary : atFloor.get(summary.patch);
-    return match ? [match] : [];
-  });
-}
-
-/** Saves each floor's summary, with its trend since the previous patch, so later patches can compare. */
-async function saveFloorSummaries(store: StatsStore, set: number, floorStats: SetStats[]) {
+/** Saves each floor's summary, with its trend since the previous patch at that floor, so later patches can compare. */
+async function saveFloorSummaries(
+  store: StatsStore,
+  set: number,
+  floorStats: SetStats[],
+  atFloor: (floor: RankFloor) => SetStats[],
+) {
   for (const entry of floorStats) {
-    const floorTrend = patchTrend(
-      entry,
-      (await store.summaries(set, entry.rankFloor)).filter((summary) => summary.patch !== entry.patch),
-    );
+    const floorTrend = patchTrend(entry, atFloor(entry.rankFloor));
     if (floorTrend) entry.trend = floorTrend;
     await store.putSummary(set, entry.patch, JSON.stringify(setStatsSchema.parse(entry)), entry.rankFloor);
   }
@@ -428,9 +420,21 @@ async function buildSet(
       (await read(chunk)).filter((row) => patchOf(row, chunk) === patch);
   const sample = holders.get(stats.patch) ?? [];
   const readSample = readPatch(stats.patch);
+  // Earlier runs' summaries of the patch being built are replaced by this run's.
   const summaries = (await store.summaries(set)).filter((summary) => summary.patch !== stats.patch);
-  const sameFloor = await summariesAtFloor(store, set, stats.rankFloor, summaries);
-  const trend = patchTrend(stats, sameFloor);
+  const byFloor = new Map(
+    await Promise.all(
+      RANK_OPTIONS.map(
+        async (floor) =>
+          [
+            floor,
+            (await store.summariesAt(set, floor, summaries)).filter((summary) => summary.patch !== stats.patch),
+          ] as const,
+      ),
+    ),
+  );
+  const atFloor = (floor: RankFloor) => byFloor.get(floor) ?? [];
+  const trend = patchTrend(stats, atFloor(stats.rankFloor));
   if (trend) stats.trend = trend;
 
   // Tier lists can switch to another rank floor, or narrow to one region at the default floor.
@@ -439,8 +443,8 @@ async function buildSet(
   const regionStats = ready ? await regionStatsFor(readSample, data, stats, sample) : [];
   if (floorStats.length) stats.ranks = floorStats.map((entry) => entry.rankFloor);
   if (regionStats.length) stats.regions = regionStats.map((entry) => entry.region!);
-  await saveFloorSummaries(store, set, floorStats);
-  const patchStats = ready ? otherPatchStats(data, patches, stats, summaries) : [];
+  await saveFloorSummaries(store, set, floorStats, atFloor);
+  const patchStats = ready ? otherPatchStats(data, patches, stats, summaries, atFloor) : [];
   for (const entry of [stats, ...patchStats])
     entry.notes = timeline.find((patch) => patch.label === entry.patch)?.notes;
   if (patchStats.length) stats.patches = patchStats.map((entry) => entry.patch);
@@ -461,7 +465,7 @@ async function buildSet(
   );
   const floors = await writeFloorFiles(store, readSample, data, floorStats, sample);
   if (ready) {
-    const history = patchHistory([...sameFloor, stats]);
+    const history = patchHistory([...atFloor(stats.rankFloor), stats]);
     await writeFile(join(OUT_DIR, `set${set}`, "history.json"), JSON.stringify(patchHistorySchema.parse(history)));
   }
 

@@ -49,6 +49,7 @@ describe("freezeSet and restoreArchive", () => {
     await write("set18.json", JSON.stringify({ set: 18, patch: "18.5" }));
     await write("set18/ranks/master_plus.json", JSON.stringify({ set: 18 }));
     await write("set18/ranks/master_plus.comps.json", JSON.stringify({ comps: [] }));
+    await write("set18/patches/18.4.json", JSON.stringify({ set: 18, patch: "18.4" }));
     await write("set18/champions/Ahri.json", JSON.stringify({ apiName: "Ahri" }));
     await write("set18/explorer/totals.json", "{}");
     // Left over from an earlier, interrupted freeze; the new build doesn't have it.
@@ -60,11 +61,12 @@ describe("freezeSet and restoreArchive", () => {
     expect(await restoreArchive(store, outDir, 18)).toBeNull();
 
     const now = new Date("2026-12-20T00:00:00Z");
-    expect(await freezeSet(store, bucket, outDir, dataDir, 18, "18.5", now)).toEqual({ files: 4, explorerFiles: 1 });
+    expect(await freezeSet(store, bucket, outDir, dataDir, 18, "18.5", now)).toEqual({ files: 5, explorerFiles: 1 });
     expect(await bucket.list("archive/")).toEqual(["archive/set18/explorer/totals.json"]);
     expect((await store.list("archive/set18/files/")).sort()).toEqual([
       "archive/set18/files/set18.json",
       "archive/set18/files/set18/champions/Ahri.json",
+      "archive/set18/files/set18/patches/18.4.json",
       "archive/set18/files/set18/ranks/master_plus.comps.json",
       "archive/set18/files/set18/ranks/master_plus.json",
     ]);
@@ -72,6 +74,7 @@ describe("freezeSet and restoreArchive", () => {
     expect(JSON.parse(await read("set18.json"))).toEqual({ set: 18, patch: "18.5", frozen: true });
     expect(JSON.parse(await read("set18/ranks/master_plus.json")).frozen).toBe(true);
     expect(JSON.parse(await read("set18/ranks/master_plus.comps.json"))).toEqual({ comps: [] });
+    expect(JSON.parse(await read("set18/patches/18.4.json")).frozen).toBe(true);
 
     await rm(outDir, { recursive: true });
     expect(await restoreArchive(store, outDir, 18)).toEqual({ patch: "18.5", frozenAt: now.toISOString() });

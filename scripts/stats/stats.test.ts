@@ -243,8 +243,10 @@ describe("buildNewestPatchStats", () => {
       patch("18.3", { master_plus: withMatches(1500), diamond: withMatches(1500) }),
       patch("18.4", { master_plus: withMatches(100), diamond: withMatches(200), gold: withMatches(900) }),
     ];
-    const { stats } = buildSetStats(data, patches);
+    const { stats } = buildSetStats(data, [{ ...patches[0]!, updatedAt: "2026-09-29T00:00:00Z" }, patches[1]!]);
     expect(stats).toMatchObject({ patch: "18.3", rankFloor: "diamond", previousPatch: true });
+    // The previous patch gets no new boards, but crawling goes on.
+    expect(stats.updatedAt).toBe("2026-09-30T00:00:00Z");
     expect(buildNewestPatchStats(data, patches, stats)).toMatchObject({
       patch: "18.4",
       rankFloor: "diamond",
