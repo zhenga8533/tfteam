@@ -33,9 +33,12 @@ what recurs and what's known.
 
 ## Re-freezing a set
 
-A frozen set is published from its archive. To rebuild it from its stored boards (for example after a stats fix),
-delete `archive/set{N}/complete.json` from the stats bucket and run **Deploy** by hand. It rebuilds the set and
-freezes it again.
+A frozen set is published from its archive, game data included. To rebuild it from its stored boards and counters
+(for example after a stats fix), delete `archive/set{N}/complete.json` from the stats bucket and run **Deploy** by hand.
+It rebuilds the set and freezes it again. To refresh its game data too (for example after a game data fix), also delete
+`archive/set{N}/game-data.json`: otherwise every deploy writes the archived copy over the client's, and the re-freeze
+archives that same copy again. Only do this while the client still has the set (the deploy log lists it under
+`[latest]`), or the set has no game data to rebuild from.
 
 ## Triggering a deploy by hand
 
