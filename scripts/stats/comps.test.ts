@@ -231,6 +231,45 @@ describe("CompDetector", () => {
     expect(comps[0]!.units.map((unit) => unit.apiName)).not.toContain("Zyra");
   });
 
+  it("merges the same carries when they share a core trait, even one that doesn't lead", () => {
+    // Brawler leads instead of Blossom, and the board shares only Ahri, so only the shared Spellweaver joins them.
+    const brawler = (placement: number) =>
+      board(
+        placement,
+        [
+          ["Ahri", ["JG", "BB", "Rab"]],
+          ["Zyra", []],
+        ],
+        [
+          ["Brawler", 4, 4],
+          ["Spellweaver", 2, 2],
+        ],
+      );
+    const comps = run([
+      ...Array.from({ length: games * 2 }, (_, i) => ahriBlossom(i === 0 ? 1 : 3)),
+      ...Array.from({ length: games }, (_, i) => brawler(i === 0 ? 1 : 5)),
+    ]);
+    expect(comps).toHaveLength(1);
+    expect(comps[0]).toMatchObject({ games: games * 3, variants: ["Ahri|Brawler+Spellweaver"] });
+  });
+
+  it("keeps the same carries apart when their boards share no core trait", () => {
+    const brawler = (placement: number) =>
+      board(
+        placement,
+        [
+          ["Ahri", ["JG", "BB", "Rab"]],
+          ["Zyra", []],
+        ],
+        [["Brawler", 4, 4]],
+      );
+    const comps = run([
+      ...Array.from({ length: games * 2 }, (_, i) => ahriBlossom(i === 0 ? 1 : 3)),
+      ...Array.from({ length: games }, (_, i) => brawler(i === 0 ? 1 : 5)),
+    ]);
+    expect(comps.map((comp) => comp.signature)).toEqual(["Ahri|Blossom+Spellweaver", "Ahri|Brawler"]);
+  });
+
   it("merges qualifying variants that share carries and main trait, keeping their signatures", () => {
     const brawlerVariant = (placement: number) =>
       board(
