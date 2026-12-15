@@ -70,7 +70,7 @@ interface UnitLike {
 
 /**
  * Counts each trait once per distinct champion (twice for a trait in its `traitCounts`), plus emblems that grant a trait the holder
- * doesn't already have (matching in-game rules).
+ * doesn't already have, again once per distinct champion (matching in-game rules).
  */
 export function computeTraits(
   units: UnitLike[],
@@ -81,6 +81,7 @@ export function computeTraits(
   const counts = new Map<string, number>();
   const increment = (trait: string, by = 1) => counts.set(trait, (counts.get(trait) ?? 0) + by);
   const seenChampions = new Set<string>();
+  const seenGrants = new Set<string>();
 
   for (const unit of units) {
     const champion = championsByApi.get(unit.apiName);
@@ -90,7 +91,12 @@ export function computeTraits(
       for (const trait of champion.traits) increment(trait, champion.traitCounts?.[trait] ?? 1);
     }
     const granted = new Set(unit.items.flatMap((item) => itemsByApi.get(item)?.trait ?? []));
-    for (const trait of granted) if (!champion.traits.includes(trait)) increment(trait);
+    for (const trait of granted) {
+      const grant = `${champion.apiName}|${trait}`;
+      if (champion.traits.includes(trait) || seenGrants.has(grant)) continue;
+      seenGrants.add(grant);
+      increment(trait);
+    }
   }
 
   return [...counts.entries()]

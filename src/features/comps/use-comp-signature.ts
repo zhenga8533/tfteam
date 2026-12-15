@@ -3,11 +3,15 @@ import { type GameData, useGameData } from "@/lib/data/hooks";
 import { carryCost, compSignature, isUniqueTrait, pickCarries, pickCoreTraits } from "@/lib/game/comp-signature";
 import { computeTraits } from "@/lib/game/traits";
 
-/** The same signature the stats build gives boards, so a guide can be matched to a detected comp. */
+/**
+ * The same signature the stats build gives boards, so a guide can be matched to a detected comp. Flex units are left
+ * out, as everywhere a guide's board is fielded.
+ */
 export function boardSignature(
-  units: CompUnit[],
+  guideUnits: CompUnit[],
   { championsByApi, traitsByApi, itemsByApi }: Pick<GameData, "championsByApi" | "traitsByApi" | "itemsByApi">,
 ): string {
+  const units = guideUnits.filter((unit) => !unit.flex);
   const carries = pickCarries(
     units.map((unit) => ({
       apiName: unit.apiName,

@@ -21,7 +21,7 @@ export function buildableItems(items: Item[], counts: ComponentCounts): Item[] {
 }
 
 /**
- * The best build of up to `size` items `counts` can make all at once, from a list of builds best first
+ * The best build of exactly `size` items `counts` can make all at once, from a list of builds best first
  * (e.g. a champion's item builds ranked by placement). Builds naming items without a recipe are skipped.
  */
 export function bestBuildable<T extends { items: string[] }>(

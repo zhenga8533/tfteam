@@ -48,9 +48,11 @@ export const Route = createFileRoute("/tools/rolling")({
   head: () => ({ meta: [{ title: "Roll Odds · TFTeam" }] }),
   validateSearch: (search: Record<string, unknown>): RollingSearch => {
     const star = numberParam(search.star);
+    const level = numberParam(search.level);
     return {
       champion: stringParam(search.champion),
-      level: numberParam(search.level),
+      // A level with no shop odds (?level=11) would show 0% everywhere, so it falls back to the default.
+      level: level !== undefined && LEVELS.includes(level) ? level : undefined,
       gold: numberParam(search.gold),
       owned: numberParam(search.owned),
       contested: numberParam(search.contested),

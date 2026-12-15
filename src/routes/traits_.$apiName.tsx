@@ -18,11 +18,14 @@ import type { Trait, TraitStats } from "@/lib/data/schema";
 import { breakpointOf, traitKey, traitStyle } from "@/lib/game/traits";
 import { loadActiveSetData } from "@/lib/data/active-set";
 import { BackLink } from "@/components/layout/back-link";
+import { listedCost } from "@/lib/game/cost";
 
 export const Route = createFileRoute("/traits_/$apiName")({
   loader: async ({ context: { queryClient }, params }) => ({
     name: (await loadActiveSetData(queryClient)).traits.find((entry) => entry.apiName === params.apiName)?.name,
   }),
+  // A new entry starts fresh: filters, sorts and held items belong to the entry they were set on.
+  remountDeps: ({ params }) => params.apiName,
   head: ({ loaderData }) => ({
     meta: [{ title: `${loaderData?.name ?? "Trait Stats"} · TFTeam` }],
   }),
@@ -88,7 +91,7 @@ function Members({ trait }: { trait: Trait }) {
         {members.map((champion) => (
           <li key={champion.apiName} className="flex items-center justify-between gap-2 text-sm">
             <ChampionLink champion={champion} />
-            <span className={COST_TEXT[champion.cost]}>{champion.cost}</span>
+            <span className={COST_TEXT[champion.cost]}>{listedCost(champion)}</span>
           </li>
         ))}
         {emblem && (

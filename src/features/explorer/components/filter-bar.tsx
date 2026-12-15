@@ -41,6 +41,24 @@ export function FilterBar({ filters, onChange, boardItems }: FilterBarProps) {
     ]);
 
   const chips = filters.filter((filter) => filter.type !== "level");
+  // A filter from another set's link still narrows the boards, so it stays as a chip that can be removed.
+  const missingChip = (index: number, name: string) => (
+    <div
+      key={index}
+      className="flex items-center gap-1.5 rounded-lg border border-destructive/40 bg-card py-1 pr-1 pl-2.5"
+    >
+      <span className="text-sm text-destructive">{name} isn't in this set</span>
+      <Button
+        variant="ghost"
+        size="icon"
+        className="size-7"
+        onClick={() => remove(index)}
+        aria-label={`Remove ${name}`}
+      >
+        <X />
+      </Button>
+    </div>
+  );
 
   return (
     <div className="space-y-2">
@@ -88,7 +106,7 @@ export function FilterBar({ filters, onChange, boardItems }: FilterBarProps) {
         {filters.map((filter, index) => {
           if (filter.type === "unit") {
             const champion = championsByApi.get(filter.unit);
-            if (!champion) return null;
+            if (!champion) return missingChip(index, filter.unit);
             return (
               <div key={index} className="flex items-center gap-1.5 rounded-lg border bg-card py-1 pr-1 pl-1.5">
                 <ChampionIcon champion={champion} className="size-7" decorative />
@@ -110,19 +128,26 @@ export function FilterBar({ filters, onChange, boardItems }: FilterBarProps) {
                 </Select>
                 {(filter.items ?? []).map((apiName, itemIndex) => {
                   const item = itemsByApi.get(apiName);
-                  return item ? (
+                  const name = item?.name ?? `${apiName} (not in this set)`;
+                  return (
                     <button
                       key={itemIndex}
                       type="button"
                       onClick={() =>
                         replace(index, { ...filter, items: filter.items!.filter((_, i) => i !== itemIndex) })
                       }
-                      aria-label={`Remove ${item.name}`}
-                      title={`Remove ${item.name}`}
+                      aria-label={`Remove ${name}`}
+                      title={`Remove ${name}`}
                     >
-                      <ItemIcon item={item} className="size-6 hover:opacity-60" />
+                      {item ? (
+                        <ItemIcon item={item} className="size-6 hover:opacity-60" />
+                      ) : (
+                        <span className="flex size-6 items-center justify-center rounded border border-destructive/40 text-xs text-destructive hover:opacity-60">
+                          ?
+                        </span>
+                      )}
                     </button>
-                  ) : null;
+                  );
                 })}
                 {(filter.items?.length ?? 0) < MAX_ITEMS && (
                   <Button
@@ -149,7 +174,7 @@ export function FilterBar({ filters, onChange, boardItems }: FilterBarProps) {
           }
           if (filter.type === "trait") {
             const trait = traitsByApi.get(filter.trait);
-            if (!trait) return null;
+            if (!trait) return missingChip(index, filter.trait);
             const breakpoint = breakpointOf(trait, filter.minUnits) ?? trait.breakpoints[0];
             return (
               <div key={index} className="flex items-center gap-1.5 rounded-lg border bg-card py-1 pr-1 pl-1.5">
@@ -189,7 +214,7 @@ export function FilterBar({ filters, onChange, boardItems }: FilterBarProps) {
           }
           if (filter.type === "item") {
             const item = itemsByApi.get(filter.item);
-            if (!item) return null;
+            if (!item) return missingChip(index, filter.item);
             return (
               <div key={index} className="flex items-center gap-1.5 rounded-lg border bg-card py-1 pr-1 pl-1.5">
                 <ItemIcon item={item} className="size-7" decorative />

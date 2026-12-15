@@ -8,6 +8,7 @@ import { explorerFiles } from "@/lib/explorer/files";
 import { AvgPlacement } from "@/features/stats/components/stat-summary";
 import { count, percent } from "@/features/stats/format";
 import { useActiveSet, useGameData } from "@/lib/data/hooks";
+import { byCarry, carryCost } from "@/lib/game/comp-signature";
 import { statsQuery } from "@/lib/data/queries";
 import { useBoardSummary } from "../use-builder";
 
@@ -17,8 +18,8 @@ const MIN_UNITS = 3;
 const EXPLORE_UNITS = 3;
 
 /**
- * How ranked boards like the one being built place: every board with its main carry (the unit holding the most
- * items, then the costliest) that shares the most of its units.
+ * How ranked boards like the one being built place: every board with its main carry (picked as comps pick carries)
+ * that shares the most of its units.
  */
 export function BoardInsight() {
   const { patch, set } = useActiveSet();
@@ -26,13 +27,15 @@ export function BoardInsight() {
   // Not suspending: the builder works without stats; this strip just stays hidden.
   const stats = useQuery(statsQuery(patch, set)).data;
   const { units } = useBoardSummary();
-  const core = units
-    .filter((unit) => !unit.flex)
-    .toSorted(
-      (a, b) =>
-        b.items.length - a.items.length ||
-        (championsByApi.get(b.apiName)?.cost ?? 0) - (championsByApi.get(a.apiName)?.cost ?? 0),
-    );
+  const core = byCarry(
+    units
+      .filter((unit) => !unit.flex)
+      .map((unit) => ({
+        apiName: unit.apiName,
+        items: unit.items.length,
+        cost: carryCost(championsByApi.get(unit.apiName)),
+      })),
+  );
   const names = [...new Set(core.map((unit) => unit.apiName))].sort();
   const carry = core[0] && championsByApi.get(core[0].apiName);
   const urls =

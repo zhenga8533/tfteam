@@ -24,6 +24,7 @@ import { traitBreakpoint, traitKey, traitStyle } from "@/lib/game/traits";
 import { oneOf, stringParam } from "@/lib/search";
 import { useUpdateSearch } from "@/lib/use-update-search";
 import { cn } from "@/lib/utils";
+import { listedCost } from "@/lib/game/cost";
 
 const KINDS = ["champions", "items", "comps"] as const;
 type Kind = (typeof KINDS)[number];
@@ -165,7 +166,7 @@ function ChampionCompare({ a, b, rank, region }: { a?: string; b?: string; rank?
       line: stats?.units[champion.apiName],
       trend: <StatTrend trend={stats?.trend} kind="units" entry={champion.apiName} />,
       details: [
-        { label: "Cost", value: <span className={COST_TEXT[champion.cost]}>{champion.cost}</span> },
+        { label: "Cost", value: <span className={COST_TEXT[champion.cost]}>{listedCost(champion)}</span> },
         { label: "Role", value: champion.role ?? "–" },
         {
           label: "Traits",
@@ -294,7 +295,7 @@ function usePickerOptions(kind: Kind, rank?: RankFloor): EntityOption[] {
       key: champion.apiName,
       label: champion.name,
       icon: <ChampionIcon champion={champion} />,
-      hint: `${champion.cost}`,
+      hint: `${listedCost(champion)}`,
     }));
   }
   if (kind === "items") {

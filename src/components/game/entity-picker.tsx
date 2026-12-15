@@ -41,6 +41,9 @@ export function EntityPicker({
   const [query, setQuery] = useState("");
   const [active, setActive] = useState(0);
   const selected = options.find((option) => option.key === value);
+  // A value from another set's link (or a since-removed entry) still filters, so it stays visible and clearable.
+  const missing = value !== undefined && !selected;
+  const shownLabel = selected?.label ?? (missing ? "Not in this set" : placeholder);
   // The clear option leads the list while nothing is being searched for.
   const shown: (EntityOption | null)[] = [
     ...(query || !clearable ? [] : [null]),
@@ -67,7 +70,7 @@ export function EntityPicker({
         <PopoverTrigger asChild>
           <Button
             variant="outline"
-            aria-label={`${label}: ${selected?.label ?? placeholder}`}
+            aria-label={`${label}: ${shownLabel}`}
             className="w-full justify-start gap-2 pr-8 font-normal"
           >
             {selected ? (
@@ -76,11 +79,13 @@ export function EntityPicker({
                 <span className="truncate">{selected.label}</span>
               </>
             ) : (
-              <span className="truncate text-muted-foreground">{placeholder}</span>
+              <span className={cn("truncate", missing ? "text-destructive" : "text-muted-foreground")}>
+                {shownLabel}
+              </span>
             )}
           </Button>
         </PopoverTrigger>
-        {selected ? (
+        {selected || missing ? (
           <button
             type="button"
             onClick={() => onChange(undefined)}

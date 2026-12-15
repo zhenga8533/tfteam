@@ -1,4 +1,5 @@
 import type { Champion, Item } from "@/lib/data/schema";
+import { listedCost } from "./cost";
 
 export const BOARD_ROWS = 4;
 export const BOARD_COLS = 7;
@@ -80,9 +81,9 @@ export function unequipItem(board: Board, index: number, itemIndex: number): Boa
   return unit ? update(board, index, { ...unit, items: unit.items.filter((_, i) => i !== itemIndex) }) : board;
 }
 
-/** Gold spent on the board: a 2★ costs three copies, a 3★ nine. */
+/** Gold spent on the board, at each champion's listed cost: a 2★ costs three copies, a 3★ nine. */
 export function teamCost(units: BoardUnit[], championsByApi: Map<string, Champion>): number {
-  return units.reduce((total, unit) => total + (championsByApi.get(unit.apiName)?.cost ?? 0) * 3 ** (unit.star - 1), 0);
+  return units.reduce((total, unit) => total + listedCost(championsByApi.get(unit.apiName)) * 3 ** (unit.star - 1), 0);
 }
 
 export function toggleFlex(board: Board, index: number): Board {

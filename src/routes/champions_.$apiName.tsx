@@ -22,11 +22,14 @@ import type { Champion, ChampionStats } from "@/lib/data/schema";
 import { traitBreakpoint, traitKey, traitStyle } from "@/lib/game/traits";
 import { loadActiveSetData } from "@/lib/data/active-set";
 import { BackLink } from "@/components/layout/back-link";
+import { listedCost } from "@/lib/game/cost";
 
 export const Route = createFileRoute("/champions_/$apiName")({
   loader: async ({ context: { queryClient }, params }) => ({
     name: (await loadActiveSetData(queryClient)).champions.find((entry) => entry.apiName === params.apiName)?.name,
   }),
+  // A new entry starts fresh: filters, sorts and held items belong to the entry they were set on.
+  remountDeps: ({ params }) => params.apiName,
   head: ({ loaderData }) => ({
     meta: [{ title: `${loaderData?.name ?? "Champion Stats"} · TFTeam` }],
   }),
@@ -114,7 +117,7 @@ function ChampionHeader({ champion }: { champion: Champion }) {
       <div className="min-w-0 flex-1 space-y-1">
         <h1 className="font-display text-3xl font-bold tracking-tight">{champion.name}</h1>
         <p className="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
-          <span className={COST_TEXT[champion.cost]}>{champion.cost} cost</span>
+          <span className={COST_TEXT[champion.cost]}>{listedCost(champion)} cost</span>
           {champion.role && <span className="text-muted-foreground">{champion.role}</span>}
           {champion.traits.map((apiName) => {
             const trait = traitsByApi.get(apiName);

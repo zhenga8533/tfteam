@@ -120,7 +120,9 @@ describe("similar boards", () => {
 
   it("counts boards missing one of four units once the full match is too rare", () => {
     // Nobody fields Kayle, so the 10 Ahri + Sett + Zyra boards share 3 of the 4.
-    expect(similarBoards(data, ["Ahri", "Sett", "Zyra", "Kayle"], 10)).toMatchObject({ shared: 3, total: 3 });
+    expect(similarBoards(data, ["Ahri", "Sett", "Zyra", "Kayle"], 10)).toMatchObject({ shared: 3, total: 4 });
+    // A unit listed twice is still one unit.
+    expect(similarBoards(data, ["Ahri", "Sett", "Zyra", "Zyra"], 10)).toMatchObject({ shared: 3, total: 3 });
   });
 
   it("gives shares of the whole patch from a champion's file", () => {

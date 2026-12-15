@@ -10,8 +10,7 @@ import {
   DialogTitle,
 } from "@/components/ui/dialog";
 import { Input } from "@/components/ui/input";
-import { useActiveSet, useGameData } from "@/lib/data/hooks";
-import { useSettings } from "@/stores/settings";
+import { useActiveSet, useGameData, useSwitchSet } from "@/lib/data/hooks";
 import { addChampion, type Board, createBoard } from "@/lib/game/board";
 import { decodeTeamCode, teamCodeSet } from "../team-code";
 import { useBuilder } from "../use-builder";
@@ -24,7 +23,7 @@ interface TeamCodeDialogProps {
 export function ImportTeamCodeDialog({ open, onOpenChange }: TeamCodeDialogProps) {
   const { champions } = useGameData();
   const { set, sets } = useActiveSet();
-  const setActiveSet = useSettings((state) => state.setSet);
+  const switchSet = useSwitchSet();
   const { setBoard } = useBuilder();
   const [code, setCode] = useState("");
   const [error, setError] = useState<string | null>(null);
@@ -78,7 +77,7 @@ export function ImportTeamCodeDialog({ open, onOpenChange }: TeamCodeDialogProps
                 {sets.includes(otherSet) ? "." : ", which isn't available."}
               </span>
               {sets.includes(otherSet) && (
-                <Button type="button" size="sm" variant="secondary" onClick={() => setActiveSet(otherSet)}>
+                <Button type="button" size="sm" variant="secondary" onClick={() => switchSet(otherSet)}>
                   Switch to Set {otherSet}
                 </Button>
               )}

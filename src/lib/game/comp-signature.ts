@@ -1,4 +1,5 @@
 import type { Champion, Trait } from "@/lib/data/schema";
+import { listedCost } from "./cost";
 import { STYLE_RANK, type TraitStyle } from "./traits";
 
 const MAX_CARRIES = 2;
@@ -16,8 +17,7 @@ export interface CarryCandidate {
 }
 
 /** The cost `pickCarries` ranks a champion by: what Riot lists it as costing, above its shop tier for a 7-cost. */
-export const carryCost = (champion: Pick<Champion, "cost" | "listedCost"> | undefined) =>
-  champion ? (champion.listedCost ?? champion.cost) : 0;
+export const carryCost = (champion: Pick<Champion, "cost" | "listedCost"> | undefined) => listedCost(champion);
 
 /**
  * Units holding 3 items (or 2 when nobody has 3), most expensive first, at most two. Champions listed above 5 cost
@@ -40,13 +40,35 @@ export function pickCarries(units: CarryCandidate[]): string[] {
     .sort();
 }
 
+/**
+ * Units in the order they'd be named as the board's carry: `pickCarries`' picks, then other champions that can carry,
+ * then the rest, each by items held and then listed cost.
+ */
+export function byCarry<T extends CarryCandidate>(units: T[]): T[] {
+  const carries = new Set(pickCarries(units));
+  const rank = (unit: T) => [
+    carries.has(unit.apiName) ? 1 : 0,
+    unit.cost <= MAX_CARRY_COST ? 1 : 0,
+    unit.items,
+    unit.cost,
+  ];
+  return units.toSorted((a, b) => {
+    const [ranksA, ranksB] = [rank(a), rank(b)];
+    const differs = ranksA.findIndex((value, i) => value !== ranksB[i]);
+    return differs === -1 ? a.apiName.localeCompare(b.apiName) : ranksB[differs]! - ranksA[differs]!;
+  });
+}
+
 export interface ActiveTrait {
   apiName: string;
   style: TraitStyle;
   count: number;
 }
 
-/** The two traits defining a board: highest style, then most units; unique traits excluded. */
+/**
+ * The two traits defining a board: highest style, then most units. Callers pass only active champion traits that aren't
+ * unique (see `isUniqueTrait`).
+ */
 export function pickCoreTraits(traits: ActiveTrait[]): string[] {
   return [...traits]
     .sort(

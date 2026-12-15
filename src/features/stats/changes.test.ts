@@ -6,9 +6,15 @@ const line = (avg: number, play: number): StatLine => ({ games: 500, avg, score:
 
 describe("patch changes", () => {
   const entries = changeEntries(
-    { Ahri: line(4, 0.3), Sett: line(4.6, 0.1), Zyra: line(4.4, 0.2), New: line(4.5, 0.05) },
+    { Ahri: line(4, 0.3), Sett: line(4.6, 0.1), Zyra: line(4.4, 0.2), Lux: line(4.5, 0.1004), New: line(4.5, 0.05) },
     { Ahri: -0.4, Sett: 0.3, Zyra: 0.02 },
-    { Ahri: [4.4, 0.2, 400], Sett: [4.3, 0.15, 400], Zyra: [4.38, 0.2, 400], Gone: [4.5, 0.08, 300] },
+    {
+      Ahri: [4.4, 0.2, 400],
+      Sett: [4.3, 0.15, 400],
+      Zyra: [4.38, 0.2, 400],
+      Lux: [4.5, 0.1, 400],
+      Gone: [4.5, 0.08, 300],
+    },
   );
 
   it("ranks placement moves, leaving out tiny ones", () => {
@@ -17,7 +23,7 @@ describe("patch changes", () => {
     expect(worse.map((entry) => entry.key)).toEqual(["Sett"]);
   });
 
-  it("ranks play rate changes for entries on both patches", () => {
+  it("ranks play rate changes for entries on both patches, leaving out ones under 0.1 points", () => {
     const { pickedUp, droppedOff } = playMovers(entries);
     expect(pickedUp.map((entry) => entry.key)).toEqual(["Ahri"]);
     expect(droppedOff.map((entry) => entry.key)).toEqual(["Sett"]);

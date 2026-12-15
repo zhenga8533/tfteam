@@ -1,5 +1,5 @@
 import type { StatLine } from "@/lib/data/schema";
-import { MIN_TREND } from "./format";
+import { MIN_PLAY_CHANGE, MIN_TREND } from "./format";
 
 /** An entry on the earlier patch: average placement, play rate and games (see `PatchTrend.before`). */
 export type PriorLine = [avg: number, play: number, games: number];
@@ -38,11 +38,11 @@ export function placementMovers(entries: ChangeEntry[]) {
 export const playChange = (entry: ChangeEntry) =>
   entry.now && entry.before ? entry.now.play - entry.before[1] : undefined;
 
-/** Entries played more and less often than on the earlier patch, biggest change first. */
+/** Entries played at least `MIN_PLAY_CHANGE` more or less often than on the earlier patch, biggest change first. */
 export function playMovers(entries: ChangeEntry[]) {
   const changed = entries.flatMap((entry) => {
     const change = playChange(entry);
-    return change ? [{ entry, change }] : [];
+    return change !== undefined && Math.abs(change) >= MIN_PLAY_CHANGE ? [{ entry, change }] : [];
   });
   return {
     pickedUp: changed

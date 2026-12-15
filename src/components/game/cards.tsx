@@ -9,6 +9,7 @@ import { AugmentIcon, ChampionIcon, ItemIcon, TraitIcon } from "./icons";
 import { StatIcon } from "./stat-icon";
 import type { Stat } from "./stats";
 import { AUGMENT_TIER_LABEL, AUGMENT_TIER_TEXT, COST_TEXT, TRAIT_TEXT } from "./styles";
+import { listedCost } from "@/lib/game/cost";
 
 function CardHeading({ icon, title, subtitle }: { icon: React.ReactNode; title: string; subtitle?: React.ReactNode }) {
   return (
@@ -101,7 +102,7 @@ export function ChampionCard({ champion, star }: { champion: Champion; star?: nu
         title={champion.name}
         subtitle={
           <span className={COST_TEXT[champion.cost]}>
-            {champion.cost} cost
+            {listedCost(champion)} cost
             {champion.role && <span className="text-muted-foreground"> · {champion.role}</span>}
           </span>
         }

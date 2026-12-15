@@ -26,6 +26,8 @@ export const Route = createFileRoute("/items_/$apiName")({
   loader: async ({ context: { queryClient }, params }) => ({
     name: (await loadActiveSetData(queryClient)).items.find((entry) => entry.apiName === params.apiName)?.name,
   }),
+  // A new entry starts fresh: filters, sorts and held items belong to the entry they were set on.
+  remountDeps: ({ params }) => params.apiName,
   head: ({ loaderData }) => ({
     meta: [{ title: `${loaderData?.name ?? "Item Stats"} · TFTeam` }],
   }),

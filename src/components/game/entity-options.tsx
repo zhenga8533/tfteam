@@ -3,6 +3,7 @@ import { traitStyle } from "@/lib/game/traits";
 import type { EntityOption } from "./entity-picker";
 import { ChampionIcon, ItemIcon, TraitIcon } from "./icons";
 import { ITEM_KIND_LABELS } from "./styles";
+import { listedCost } from "@/lib/game/cost";
 
 /** The set's champions as picker options with portraits; `only` limits them to these apiNames. */
 export function useChampionOptions(only?: string[]): EntityOption[] {
@@ -13,7 +14,7 @@ export function useChampionOptions(only?: string[]): EntityOption[] {
       key: champion.apiName,
       label: champion.name,
       icon: <ChampionIcon champion={champion} />,
-      hint: `${champion.cost}`,
+      hint: `${listedCost(champion)}`,
     }));
 }
 

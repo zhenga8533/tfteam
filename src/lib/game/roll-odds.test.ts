@@ -24,6 +24,14 @@ describe("roll odds", () => {
     expect(thinned).toBeGreaterThan(rollOdds(base, 1).byShop[1]!);
   });
 
+  it("caps the copies other champions can take at what they have", () => {
+    // Two champions of 9 copies: the other one can give up at most its own 9, leaving this one's 9 in a pool of 9.
+    const small = { ...base, costOdds: 0.5, copiesPerChampion: 9, championsOfCost: 2 };
+    const emptied = rollOdds({ ...small, othersTaken: 9 }, 1).byShop[1]!;
+    expect(rollOdds({ ...small, othersTaken: 15 }, 1).byShop[1]).toBeCloseTo(emptied, 9);
+    expect(emptied).toBeCloseTo(1 - 0.5 ** 5, 9);
+  });
+
   it("expects about 1 / per-shop chance shops for one copy", () => {
     const perShop = 1 - 0.97 ** 5;
     expect(rollOdds(base, 0).expectedShops).toBeCloseTo(1 / perShop, 1);

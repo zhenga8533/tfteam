@@ -166,7 +166,6 @@ export function useLittleLegends() {
   return useSuspenseQuery(littleLegendsQuery(patch, set)).data?.legends ?? null;
 }
 
-/** Comps detected from match data (at `rank` when it has its own), best first; null when not published (or on PBE). */
 /** Detected comps' file at `rank`, or on another of the set's patches (`gamePatch`, at the default floor). */
 export function useAutoCompsFile(rank?: RankFloor, gamePatch?: string) {
   const { patch, set } = useActiveSet();
@@ -175,6 +174,7 @@ export function useAutoCompsFile(rank?: RankFloor, gamePatch?: string) {
   return useSuspenseQuery(autoCompsQuery(patch, set, other ? null : floor, other)).data;
 }
 
+/** Comps detected from match data (at `rank` when it has its own), best first; null when not published (or on PBE). */
 export function useAutoComps(rank?: RankFloor, gamePatch?: string) {
   return useAutoCompsFile(rank, gamePatch)?.comps ?? null;
 }
