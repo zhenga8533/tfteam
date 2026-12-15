@@ -1,0 +1,98 @@
+# Imports TFT Academy's comp guides and augment tier lists weekly and opens (or updates) one pull request with the
+# changes. Nothing is merged without review.
+name: Import guides
+
+on:
+  schedule:
+    # Thursdays: patches land every other Wednesday, and guides follow within a few days.
+    - cron: "23 5 * * 4"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+  pull-requests: write
+  # Starts CI on the pull request's branch: pushes made with this workflow's token don't start workflows themselves.
+  actions: write
+
+concurrency:
+  group: import-guides
+  cancel-in-progress: false
+
+env:
+  BRANCH: content/tftacademy-guides
+  SITE_DATA: https://zhenga8533.github.io/tfteam/data
+
+jobs:
+  import:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      # The deployed site's game data, so guides are checked against what the site shows, including a set pieced
+      # together before CommunityDragon has it (which `npm run data` alone doesn't build).
+      - name: Download the site's game data
+        run: |
+          mkdir -p public/data/latest
+          curl -fsS "$SITE_DATA/manifest.json" -o public/data/manifest.json
+          for set in $(jq -r '.patches.latest.sets[]' public/data/manifest.json); do
+            curl -fsS "$SITE_DATA/latest/set$set.json" -o "public/data/latest/set$set.json"
+          done
+      - run: npm run import:guides
+      - run: npm run lint
+      - run: npm run format:check
+      - run: npm run typecheck
+      - run: npm test
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          git add src/content
+          if git diff --cached --quiet; then
+            echo "The guides are up to date." | tee -a "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+
+          {
+            echo "This week's import of TFT Academy's comp guides and augment tier lists."
+            echo
+            git diff --cached --name-status -- src/content/comps | awk -F'\t' '
+              { split($NF, parts, "/"); set = parts[4]; sets[set] = 1 }
+              $1 == "A" { added[set]++ } $1 == "M" { changed[set]++ } $1 == "D" { removed[set]++ }
+              $1 ~ /^R/ { changed[set]++ }
+              END {
+                for (set in sets) {
+                  counts = ""
+                  if (added[set]) counts = counts ", " added[set] " new"
+                  if (changed[set]) counts = counts ", " changed[set] " updated"
+                  if (removed[set]) counts = counts ", " removed[set] " removed"
+                  print "- " set " guides: " substr(counts, 3)
+                }
+              }' | sort -V
+            for list in $(git diff --cached --name-only -- src/content/tierlists); do
+              echo "- $(basename "$list" .ts) augment tier list updated"
+            done
+            echo
+            echo "Lint, formatting, type checks and tests passed against the site's game data in [the import run]($RUN_URL)."
+          } > "$RUNNER_TEMP/body.md"
+          cat "$RUNNER_TEMP/body.md" >> "$GITHUB_STEP_SUMMARY"
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$BRANCH"
+          git commit -q -m "Update TFT Academy guides"
+          # The branch only ever holds this workflow's latest import.
+          git push --force origin "$BRANCH"
+
+          pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
+          if [ -n "$pr" ]; then
+            gh pr edit "$pr" --body-file "$RUNNER_TEMP/body.md"
+          else
+            gh pr create --base main --head "$BRANCH" --title "Update TFT Academy guides" --body-file "$RUNNER_TEMP/body.md"
+          fi
+          gh workflow run ci.yml --ref "$BRANCH"

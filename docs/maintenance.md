@@ -21,7 +21,11 @@ what recurs and what's known.
 - **Merging dependency updates.** Dependabot opens weekly PRs: one for all minor and patch npm updates, one per major
   npm update, and one for GitHub Actions. CI runs on each; a major update may need code changes before it passes.
   TypeScript major updates are skipped until typescript-eslint supports them (see `.github/dependabot.yml`).
-- **Updating tier list overrides and comp guides** when a patch changes the meta (see
+- **Merging the weekly guide import.** Every Thursday the Import guides workflow opens or updates an "Update TFT
+  Academy guides" pull request when TFT Academy's guides or augment tier lists changed; its body lists what changed
+  per set. It needs **Allow GitHub Actions to create and approve pull requests** turned on (Settings → Actions →
+  General).
+- **Updating tier list overrides and hand-written comp guides** when a patch changes the meta (see
   [Writing comps and tier lists](../src/content/README.md)). Tests fail if a patch removes or renames something a
   guide uses.
 
