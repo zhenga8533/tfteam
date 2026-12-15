@@ -42,7 +42,9 @@ export default {
   ],
   augments: [
     "TFT_Augment_LateGameScaling",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_ComponentQuestRod",
+    "TFT_Augment_ExplosiveGrowthPlus",
     "TFT_Augment_MagicRoll",
     "TFT6_Augment_Electrocharge1",
     "TFT_Augment_GroupHug1",
@@ -50,7 +52,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, Tear of the Goddess, Chain Vest and Negatron Cloak.",
-    "At level 8, add Nami to the board.",
     "At level 9, add Leona, Morgana and Vex to the board.",
     "Bard can also hold Blighting Jewel and Ahri's Aura.",
     "Sona can also hold Dawncore, Lich Bane and Eternal Pact.",

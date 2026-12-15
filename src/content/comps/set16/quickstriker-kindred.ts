@@ -46,6 +46,7 @@ export default {
     { apiName: "TFT16_Draven", hex: 25, items: ["TFT_Item_RunaansHurricane", "TFT_Item_GuinsoosRageblade"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT11_Augment_Calltochaos",
     "TFT_Augment_ComponentQuestBow",
     "TFT_Augment_BirthdayReunion",

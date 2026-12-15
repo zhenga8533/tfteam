@@ -27,6 +27,7 @@ export default {
     { apiName: "TFT16_TwistedFate", hex: 24 },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT_Augment_TraitTree",
     "TFT9_Augment_LearningFromExperience2",
     "TFT9_Augment_JeweledLotus",

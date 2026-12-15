@@ -48,13 +48,13 @@ export default {
   augments: [
     "TFT16_Augment_TheDarkinForge",
     "TFT_Augment_SwordOverflow",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT_Augment_HomeCooking",
     "TFT6_Augment_PortableForge",
     "TFT11_Augment_Calltochaos",
   ],
   tips: [
     "On carousels and early slams, look for Titan's Resolve, B.F. Sword, Negatron Cloak and Recurve Bow.",
-    "At level 9, add Aatrox  to the board.",
     "Zaahen can also hold Death's Defiance and Infinity Force.",
     "Favor item and economy augments, in that order.",
   ],

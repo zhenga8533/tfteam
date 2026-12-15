@@ -46,6 +46,7 @@ export default {
     },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_ClutteredMind",
     "TFT14_Augment_AnimaSquad_SupportSpire",
     "TFT10_Augment_LittleBuddies",

@@ -48,10 +48,10 @@ export default {
     "TFT_Augment_JustSlayer",
     "TFT6_Augment_Electrocharge1",
     "TFT9_Augment_ArmyBuilding",
+    "TFT_Augment_HeroicGrabBagPlusPlus",
   ],
   tips: [
     "On carousels and early slams, look for B.F. Sword, Deathblade, Giant's Belt and Guinsoo's Rageblade.",
-    "At level 8, add Akali to the board.",
     "At level 9, add Diana to the board.",
     "Miss Fortune can also hold Dawncore, Guinsoo's Rageblade and Infinity Edge.",
     "Favor item, combat and economy augments, in that order.",

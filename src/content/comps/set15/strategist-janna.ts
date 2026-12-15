@@ -37,6 +37,7 @@ export default {
     { apiName: "TFT15_Janna", hex: 24, carry: true, items: ["TFT_Item_BlueBuff", "TFT_Item_JeweledGauntlet"] },
   ],
   augments: [
+    "TFT_Augment_HeroicGrabBagPlusPlus",
     "TFT_Augment_TwoMuchValue",
     "TFT_Augment_PatienceIsAVirtue",
     "TFT9_Augment_BardPlaybook1",

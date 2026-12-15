@@ -42,6 +42,7 @@ export default {
     { apiName: "TFT16_Sona", hex: 24 },
   ],
   augments: [
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT9_Augment_Commander_RollingForDays",
     "TFT9_Augment_JeweledLotus",
     "TFT_Augment_TheVidalion",
@@ -52,7 +53,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Jeweled Gauntlet, Recurve Bow, Giant's Belt and Tear of the Goddess.",
-    "At level 8, add Taric and Ornn to the board.",
     "Malzahar can also hold Dawncore and Radiant Nashor's Tooth.",
     "Favor item, economy and combat augments, in that order.",
   ],

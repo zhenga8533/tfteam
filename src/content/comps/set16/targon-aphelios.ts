@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
-    "A 2-cost reroll comp built around three-star Aphelios. Aphelios (Kraken's Fury, Infinity Edge and Guinsoo's Rageblade) carries alongside Bard  (Archangel's Staff, Spear of Shojin and Void Staff). The board runs 1 Targon, 2 Arcanist and 2 Defender.",
+    "A 2-cost reroll comp built around three-star Aphelios. Aphelios (Kraken's Fury, Infinity Edge and Guinsoo's Rageblade) carries alongside Bard (Archangel's Staff, Spear of Shojin and Void Staff). The board runs 1 Targon, 2 Arcanist and 2 Defender.",
   board: [
     { apiName: "TFT16_Loris", hex: 1 },
     { apiName: "TFT16_Swain", hex: 2 },
@@ -63,8 +63,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Kraken's Fury, B.F. Sword and Sparring Gloves.",
-    "At level 8, add Skarner , Sett and Shyvana to the board.",
-    "At level 9, add Taric to the board.",
     "Aphelios can also hold Gold Collector and Flickerblades.",
     "Favor economy, item and combat augments, in that order.",
   ],

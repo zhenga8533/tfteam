@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
-    "A 2-cost reroll comp built around three-star Aphelios. Aphelios (Kraken's Fury, Guinsoo's Rageblade and Infinity Edge) carries alongside Bard  (Jeweled Gauntlet, Nashor's Tooth and Archangel's Staff). The board runs 6 Bruiser and 1 Targon.",
+    "A 2-cost reroll comp built around three-star Aphelios. Aphelios (Kraken's Fury, Guinsoo's Rageblade and Infinity Edge) carries alongside Bard (Jeweled Gauntlet, Nashor's Tooth and Archangel's Staff). The board runs 6 Bruiser and 1 Targon.",
   board: [
     { apiName: "TFT16_Kobuko", hex: 1 },
     { apiName: "TFT16_Wukong", hex: 2 },
@@ -59,7 +59,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Recurve Bow, B.F. Sword and Sparring Gloves.",
-    "At level 9, add Taric, Fiddlesticks, Lucian & Senna and Sett to the board.",
     "Sion can also hold The Indomitable and Talisman Of Ascension.",
     "Aphelios can also hold Flickerblades.",
     "Favor economy, item and combat augments, in that order.",

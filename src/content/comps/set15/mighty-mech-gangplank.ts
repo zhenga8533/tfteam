@@ -52,6 +52,7 @@ export default {
     "TFT10_Augment_HeroicGrabBag",
     "TFT_Augment_LastSecondSave",
     "TFT_Augment_TwoMuchValue",
+    "TFT_Augment_EyeForAnEye",
     "TFT6_Augment_Keepers1",
   ],
   tips: [

@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Diana . Diana  (Guinsoo's Rageblade, Bloodthirster and Titan's Resolve) carries. The board runs 3 Shurima, 1 Targon and 2 Arcanist.",
+    "A level 8 comp that rolls for Diana. Diana (Guinsoo's Rageblade, Bloodthirster and Titan's Resolve) carries. The board runs 3 Shurima, 1 Targon and 2 Arcanist.",
   board: [
     { apiName: "TFT16_Swain", hex: 0 },
     { apiName: "TFT16_Vi", hex: 2 },
@@ -36,6 +36,7 @@ export default {
   ],
   augments: [
     "TFT16_Augment_TheDarkinForge",
+    "TFT11_Augment_Slammin",
     "TFT11_Augment_Calltochaos",
     "TFT9_Augment_Commander_RollingForDays",
     "TFT16_Augment_Shurima_SecretsOfTheSands",
@@ -45,9 +46,9 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, Needlessly Large Rod, B.F. Sword and Negatron Cloak.",
-    "At level 9, add Shyvana, Neeko and Renekton  to the board.",
-    "Diana  can also hold Infinity Force.",
-    "Diana  can also hold Wit's End, Seeker's Armguard and Lich Bane.",
+    "At level 9, add Shyvana and Neeko to the board.",
+    "Diana can also hold Infinity Force.",
+    "Diana can also hold Wit's End, Seeker's Armguard and Lich Bane.",
     "Favor economy, item and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

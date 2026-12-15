@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
-    "A 3-cost reroll comp built around three-star Gwen . Gwen  (Hextech Gunblade, Rabadon's Deathcap and Blue Buff) carries alongside Kindred (Kraken's Fury, Last Whisper and Guinsoo's Rageblade). The board runs 4 Shadow Isles, 4 Warden and 2 Disruptor.",
+    "A 3-cost reroll comp built around three-star Gwen. Gwen (Hextech Gunblade, Rabadon's Deathcap and Blue Buff) carries alongside Kindred (Kraken's Fury, Last Whisper and Guinsoo's Rageblade). The board runs 4 Shadow Isles, 4 Warden and 2 Disruptor.",
   board: [
     {
       apiName: "TFT16_Loris",
@@ -54,6 +54,7 @@ export default {
     "TFT11_Augment_Calltochaos",
     "TFT9_Augment_BigGrabBag",
     "TFT11_Augment_Epoch",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT9_Augment_HealingOrbsI",
     "TFT_Augment_HomeCooking",
     "TFT_Augment_FiresalePlus",
@@ -61,7 +62,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, Recurve Bow, Needlessly Large Rod and B.F. Sword.",
-    "At level 9, add Kalista , Fiddlesticks and Ornn to the board.",
+    "At level 9, add Kalista, Fiddlesticks and Ornn to the board.",
     "Favor item, economy and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

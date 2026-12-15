@@ -47,7 +47,7 @@ export default {
     "Aphelios can also hold Guinsoo's Rageblade, Infinity Edge and Kraken's Fury.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-moon-fire",

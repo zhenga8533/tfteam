@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Ezreal. Ezreal (Spear of Shojin, Last Whisper and Deathblade) carries alongside Ahri (Executioner Emblem, Morellonomicon and Spear of Shojin). The board runs 4 Executioner, 2 Flora Fatalis and 3 Blossom.",
+    "A level 8 comp that rolls for Ezreal. Ezreal (Spear of Shojin, Last Whisper and Deathblade) carries alongside Ahri (Executioner Emblem, Spear of Shojin and Void Staff). The board runs 4 Executioner, 2 Flora Fatalis and 3 Blossom.",
   board: [
     { apiName: "DA_18_Ornn", hex: 1 },
     { apiName: "DA_18_Alistar", hex: 2 },
@@ -16,15 +16,15 @@ export default {
     {
       apiName: "DA_18_Sett",
       hex: 4,
-      items: ["TFT_Item_WarmogsArmor", "TFT_Item_GargoyleStoneplate", "TFT_Item_GargoyleStoneplate"],
+      items: ["TFT_Item_WarmogsArmor", "TFT_Item_GargoyleStoneplate", "TFT_Item_RedBuff"],
     },
     { apiName: "DA_18_Yunara", hex: 21 },
-    { apiName: "DA_18_Soraka", hex: 23 },
+    { apiName: "DA_18_Soraka", hex: 23, items: ["TFT_Item_AdaptiveHelm", "TFT_Item_ArchangelsStaff"] },
     {
       apiName: "DA_18_Ahri",
       hex: 25,
       carry: true,
-      items: ["DA_18_EmblemExecutioner", "TFT_Item_Morellonomicon", "TFT_Item_SpearOfShojin"],
+      items: ["DA_18_EmblemExecutioner", "TFT_Item_SpearOfShojin", "TFT_Item_StatikkShiv"],
     },
     {
       apiName: "DA_18_Ezreal",
@@ -41,7 +41,6 @@ export default {
   ],
   augments: [
     "DA_18_ElderwoodTraitAugment",
-    "DA_BodyguardTraining",
     "DA_18_LuxAugmentII",
     "DA_SwordOverflow",
     "DA_Swordsmith",
@@ -51,11 +50,12 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, B.F. Sword, Sparring Gloves and Recurve Bow.",
-    "At level 9, add LeBlanc, Kennen and Lux to the board.",
+    "At level 9, add LeBlanc to the board.",
+    "Soraka can also hold Spellweaver Emblem.",
     "Ezreal can also hold Gold Collector and Dawncore.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-woodblossom",

@@ -38,10 +38,12 @@ export default {
     { apiName: "TFT14_Morgana", hex: 24, items: ["TFT_Item_BlueBuff", "TFT_Item_HextechGunblade"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT14_Augment_Thirsty_Vertical",
     "TFT9_Augment_BuildingACollectionPlusPlus",
     "TFT9_Augment_BigGrabBag",
     "TFT_Augment_CloningFacility",
+    "TFT_Augment_EyeForAnEye",
   ],
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, Needlessly Large Rod, B.F. Sword and Sparring Gloves.",

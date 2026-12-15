@@ -42,6 +42,7 @@ export default {
   augments: [
     "TFT_Augment_ChallengerDash",
     "TFT16_Augment_TheDarkinForge",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT6_Augment_PortableForge",
     "TFT_Augment_BoxingLessons",
@@ -50,7 +51,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Negatron Cloak, Sparring Gloves, B.F. Sword and Recurve Bow.",
-    "At level 9, add Skarner  and Lucian & Senna to the board.",
+    "At level 9, add Skarner and Lucian & Senna to the board.",
     "Bel'Veth can also hold Rapid Firecannon and Flickerblades.",
     "Bel'Veth can also hold Guinsoo's Rageblade, Titan's Resolve and Kraken's Fury.",
     "Favor economy, item and combat augments, in that order.",

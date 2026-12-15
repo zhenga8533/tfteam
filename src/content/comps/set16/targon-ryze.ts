@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 9",
   difficulty: "Hard",
   summary:
-    "A level 9 comp that caps its board around Ryze . Ryze  (Spear of Shojin, Morellonomicon and Jeweled Gauntlet) carries alongside Ziggs  (Nashor's Tooth, Jeweled Gauntlet and Void Staff). The board runs 1 Targon, 3 Ionia and 3 Zaun.",
+    "A level 9 comp that caps its board around Ryze. Ryze (Spear of Shojin, Morellonomicon and Jeweled Gauntlet) carries alongside Ziggs (Nashor's Tooth, Jeweled Gauntlet and Void Staff). The board runs 1 Targon, 3 Ionia and 3 Zaun.",
   board: [
     { apiName: "TFT16_DrMundo", hex: 0 },
     { apiName: "TFT16_Kennen", hex: 1 },
@@ -50,14 +50,16 @@ export default {
   ],
   augments: [
     "TFT_Augment_TraitTree",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT9_Augment_BigGrabBag",
     "TFT11_Augment_Calltochaos",
     "TFT_Augment_UpwardMobility",
+    "TFT_Augment_SpreadingRoots",
+    "TFT_Augment_ExplosiveGrowthPlus",
   ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, Needlessly Large Rod, Giant's Belt and Sparring Gloves.",
-    "At level 9, add Renekton , Seraphine and Azir to the board.",
     "Favor economy, item and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

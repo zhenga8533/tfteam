@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Hard",
   summary:
-    "A level 8 comp that rolls for Aurelion Sol. Aurelion Sol (Jeweled Gauntlet and 2× Nashor's Tooth) carries alongside Nidalee  (Rabadon's Deathcap, Jeweled Gauntlet and Hextech Gunblade). The board runs 3 Targon, 3 Ixtal and 2 Defender.",
+    "A level 8 comp that rolls for Aurelion Sol. Aurelion Sol (Jeweled Gauntlet and 2× Nashor's Tooth) carries alongside Nidalee (Rabadon's Deathcap, Jeweled Gauntlet and Hextech Gunblade). The board runs 3 Targon, 3 Ixtal and 2 Defender.",
   board: [
     {
       apiName: "TFT16_Nidalee",
@@ -40,6 +40,8 @@ export default {
     { apiName: "TFT16_Zoe", hex: 25, items: ["TFT_Item_Leviathan", "TFT_Item_JeweledGauntlet"] },
   ],
   augments: [
+    "TFT_Augment_HeroicGrabBagPlus",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_ComebackStory",
     "TFT6_Augment_CalculatedLoss",
     "TFT9_Augment_JeweledLotus",
@@ -48,7 +50,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Nashor's Tooth, Jeweled Gauntlet, Giant's Belt and Tear of the Goddess.",
-    "At level 9, add Orianna , Azir and Lucian & Senna to the board.",
+    "At level 9, add Orianna and Lucian & Senna to the board.",
     "Aurelion Sol can also hold Jeweled Gauntlet, Nashor's Tooth and Invoker Emblem.",
     "Aurelion Sol can also hold Jeweled Gauntlet, Nashor's Tooth and Spear of Shojin.",
     "Favor economy, combat and item augments, in that order.",

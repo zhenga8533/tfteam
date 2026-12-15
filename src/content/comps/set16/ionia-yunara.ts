@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Yunara. Yunara (Guinsoo's Rageblade, Striker's Flail and Infinity Edge) carries alongside Ryze  (Morellonomicon, Rabadon's Deathcap and Spear of Shojin). The board runs 1 Targon, 3 Freljord and 3 Ionia.",
+    "A level 8 comp that rolls for Yunara. Yunara (Guinsoo's Rageblade, Striker's Flail and Infinity Edge) carries alongside Ryze (Morellonomicon, Rabadon's Deathcap and Spear of Shojin). The board runs 1 Targon, 3 Freljord and 3 Ionia.",
   board: [
     { apiName: "TFT16_Taric", hex: 1 },
     {
@@ -44,6 +44,7 @@ export default {
     "TFT_Augment_SpeedyDoubleKill",
     "TFT11_Augment_Reinfourcement",
     "TFT_Augment_FiresalePlus",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT_Augment_BronzeForLifeI",
     "TFT_Augment_BronzeForLife2",

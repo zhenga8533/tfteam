@@ -54,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Gargoyle Stoneplate, Recurve Bow, Giant's Belt and Needlessly Large Rod.",
-    "At level 8, add Morgana to the board.",
     "At level 9, add Nunu & Willump to the board.",
     "Twisted Fate can also hold Spear of Shojin, Luden's Tempest and Rabadon's Deathcap.",
     "Jax can also hold Soraka's Miracle and The Indomitable.",

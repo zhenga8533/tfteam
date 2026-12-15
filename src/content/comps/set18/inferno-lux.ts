@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Hard",
   summary:
-    "A level 8 comp that rolls for Lux. Lux (Spear of Shojin, Rabadon's Deathcap and Jeweled Gauntlet) carries alongside Ashe (Spear of Shojin, Red Buff and Inferno Emblem). The board runs 5 Inferno, 2 Defender and 2 Hunter.",
+    "A level 8 comp that rolls for Lux. Lux (Spear of Shojin and Rabadon's Deathcap) carries alongside Ashe (Spear of Shojin, Red Buff and Inferno Emblem). The board runs 5 Inferno, 2 Defender and 2 Hunter.",
   board: [
     { apiName: "DA_18_Shen", hex: 1 },
     { apiName: "DA_Vi18", hex: 2 },
@@ -21,12 +21,7 @@ export default {
     { apiName: "DA_Amumu18", hex: 4, items: ["TFT_Item_WarmogsArmor", "TFT_Item_BrambleVest", "TFT_Item_DragonsClaw"] },
     { apiName: "DA_18_Lillia", hex: 6, items: ["TFT_Item_FrozenHeart"] },
     { apiName: "DA_18_Akali_AD", hex: 7 },
-    {
-      apiName: "DA_Lux18_Base",
-      hex: 21,
-      carry: true,
-      items: ["TFT_Item_SpearOfShojin", "TFT_Item_RabadonsDeathcap", "TFT_Item_JeweledGauntlet"],
-    },
+    { apiName: "DA_Lux18_Base", hex: 21, carry: true, items: ["TFT_Item_SpearOfShojin", "TFT_Item_RabadonsDeathcap"] },
     { apiName: "DA_18_Sivir", hex: 25, items: ["TFT_Item_LastWhisper", "TFT_Item_InfinityEdge"] },
     {
       apiName: "DA_18_Ashe",
@@ -47,7 +42,7 @@ export default {
     "At level 9, add Maokai and Taric to the board.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-inferno-fast-9",

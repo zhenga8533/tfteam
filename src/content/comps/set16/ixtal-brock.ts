@@ -8,7 +8,7 @@ export default {
   playstyle: "Flex",
   difficulty: "Hard",
   summary:
-    "Lose streaks through the early game, then stabilizes around Brock. Brock (Infinity Edge, Sterak's Gage and Hand Of Justice) carries alongside Ryze  (Spear of Shojin, Jeweled Gauntlet and Striker's Flail). The board runs 3 Ixtal, 2 Arcanist and 2 Defender.",
+    "Lose streaks through the early game, then stabilizes around Brock. Brock (Infinity Edge, Sterak's Gage and Hand Of Justice) carries alongside Ryze (Spear of Shojin, Jeweled Gauntlet and Striker's Flail). The board runs 3 Ixtal, 2 Arcanist and 2 Defender.",
   board: [
     {
       apiName: "TFT16_Skarner",
@@ -51,7 +51,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, B.F. Sword, Sparring Gloves and Negatron Cloak.",
-    "At level 9, add Milio, Nidalee  and Zilean to the board.",
+    "At level 9, add Milio, Nidalee and Zilean to the board.",
     "Brock can also hold Mittens and Silvermere Dawn.",
     "Favor economy, item and combat augments, in that order.",
   ],

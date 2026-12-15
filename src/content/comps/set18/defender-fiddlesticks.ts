@@ -38,11 +38,9 @@ export default {
   augments: ["DA_TraitLadder", "DA_Coronation", "DA_MagicRoll", "DA_UrfsGrabBag", "DA_URF"],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Recurve Bow, Sparring Gloves and Giant's Belt.",
-    "At level 8, add Amumu to the board.",
-    "At level 9, add Draven, Kennen and Lux to the board.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-12-01",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-trait-ladder",

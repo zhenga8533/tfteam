@@ -38,6 +38,7 @@ export default {
   augments: [
     "TFT9_Augment_JeweledLotus",
     "TFT9_Augment_LearningFromExperience2",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_SliceOfLife",
     "TFT_Augment_MagicRoll",
     "TFT_Augment_HomeCooking",
@@ -46,7 +47,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Giant Slayer, Needlessly Large Rod and Giant's Belt.",
-    "At level 9, add Bard, Sona and Vex to the board.",
     "LeBlanc can also hold Statikk Shiv and Flickerblades.",
     "LeBlanc can also hold Wit's End, Zhonya's Paradox and Varus's Obsession.",
     "Favor economy, item and combat augments, in that order.",

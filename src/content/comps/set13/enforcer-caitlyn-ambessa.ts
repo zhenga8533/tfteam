@@ -43,6 +43,7 @@ export default {
     { apiName: "TFT13_Zeri", hex: 25 },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT13_Augment_Enforcer",
     "TFT13_Augment_EnforcerCrown",
     "TFT13_Augment_EnforcerCrest",

@@ -46,6 +46,8 @@ export default {
     "TFT_Augment_LateGameScaling",
     "TFT11_Augment_Calltochaos",
     "TFT7_Augment_LategameSpecialist",
+    "TFT6_Augment_BandOfThieves2Plus",
+    "TFT_Augment_ExplosiveGrowthPlus",
     "TFT_Augment_ShimmerscaleEssence",
   ],
   tips: [

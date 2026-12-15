@@ -45,7 +45,12 @@ export default {
     { apiName: "TFT14_Sylas", hex: 4 },
     { apiName: "TFT14_Vayne", hex: 24 },
   ],
-  augments: ["TFT14_Augment_DivinicorpCrest", "TFT14_Augment_DivinicorpCrown", "TFT_Augment_SwordOverflow"],
+  augments: [
+    "TFT14_Augment_DivinicorpCrest",
+    "TFT14_Augment_DivinicorpCrown",
+    "TFT11_Augment_Slammin",
+    "TFT_Augment_SwordOverflow",
+  ],
   tips: [
     "On carousels and early slams, look for Infinity Edge, B.F. Sword, Sparring Gloves and Giant's Belt.",
     "Renekton can also hold Slayer Emblem.",

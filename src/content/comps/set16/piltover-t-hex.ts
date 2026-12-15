@@ -47,7 +47,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for B.F. Sword, Sparring Gloves, Giant's Belt and Tear of the Goddess.",
-    "At level 9, add Skarner , Fiddlesticks, Ornn and T-Hex to the board.",
+    "At level 9, add Skarner, Fiddlesticks and Ornn to the board.",
     "T-Hex can also hold Silvermere Dawn, Gold Collector and Mittens.",
     "Favor economy and item augments, in that order.",
   ],

@@ -38,10 +38,10 @@ export default {
   augments: ["DA_BlackthornTraitAugment", "DA_CyberneticUplink_Gold", "DA_CommerceCore", "DA_BoxingLessons"],
   tips: [
     "On carousels and early slams, look for Infinity Edge, Warmog's Armor, Recurve Bow and B.F. Sword.",
-    "At level 9, add Lux and Kennen to the board.",
+    "At level 9, add Lux and Elder Dragon to the board.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-ashe-juggernauts",

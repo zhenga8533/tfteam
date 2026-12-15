@@ -29,6 +29,7 @@ export default {
     "TFT14_Augment_JaxCarry",
     "TFT7_Augment_BigFriend",
     "TFT_Augment_Overheal",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT14_Augment_BlackMarketGargantuanResolve",
     "TFT14_Augment_BlackMarket_ScopedWeapons",
   ],

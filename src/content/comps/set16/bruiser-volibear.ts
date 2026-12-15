@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Volibear . Volibear  (Sterak's Gage, Bloodthirster and Titan's Resolve) carries alongside Ryze  (Jeweled Gauntlet and 2× Nashor's Tooth). The board runs 1 Targon, 4 Bruiser and 3 Freljord.",
+    "A level 8 comp that rolls for Volibear. Volibear (Sterak's Gage, Bloodthirster and Titan's Resolve) carries alongside Ryze (Jeweled Gauntlet and 2× Nashor's Tooth). The board runs 1 Targon, 4 Bruiser and 3 Freljord.",
   board: [
     { apiName: "TFT16_Wukong", hex: 2, items: ["TFT_Item_Redemption", "TFT_Item_DragonsClaw", "TFT_Item_BrambleVest"] },
     { apiName: "TFT16_Taric", hex: 3 },
@@ -38,17 +38,19 @@ export default {
   ],
   augments: [
     "TFT16_Augment_Weightlifting",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT9_Augment_BuildingACollectionPlusPlus",
+    "TFT_Augment_SpreadingRoots",
     "TFT9_Augment_JeweledLotus",
     "TFT_Augment_MuseumHeist",
     "TFT7_Augment_LategameSpecialist",
   ],
   tips: [
     "On carousels and early slams, look for Nashor's Tooth, Jeweled Gauntlet, Tear of the Goddess and Giant's Belt.",
-    "At level 9, add Skarner , Fiddlesticks and Sett to the board.",
+    "At level 9, add Skarner, Fiddlesticks and Sett to the board.",
     "Lissandra can also hold Blue Buff, Rabadon's Deathcap and Spear of Shojin.",
-    "Volibear  can also hold Mittens, Hellfire Hatchet and Dawncore.",
+    "Volibear can also hold Mittens, Hellfire Hatchet and Dawncore.",
     "Favor item, economy and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

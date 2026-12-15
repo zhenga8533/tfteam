@@ -52,7 +52,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Gargoyle Stoneplate, Needlessly Large Rod and B.F. Sword.",
-    "At level 8, add LeBlanc and Nami to the board.",
     "Leona can also hold Lightshield Crest.",
     "Teemo can also hold Flickerblades and Wit's End.",
     "Favor item and economy augments, in that order.",

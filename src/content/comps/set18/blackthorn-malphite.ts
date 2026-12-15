@@ -50,12 +50,12 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Gargoyle Stoneplate, Tear of the Goddess, Needlessly Large Rod and Recurve Bow.",
-    "At level 9, add Lillia, Ahri, Ezreal and Maokai to the board.",
-    "Zyra can also hold Executioner Emblem, Spear of Shojin and Void Staff.",
+    "At level 9, add Lillia and Ezreal to the board.",
     "Soraka can also hold Dawncore, Lich Bane and Eternal Pact.",
+    "Zyra can also hold Executioner Emblem, Spear of Shojin and Void Staff.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-soraka-flex",

@@ -47,7 +47,13 @@ export default {
     { apiName: "TFT15_Gangplank", hex: 4 },
     { apiName: "TFT15_Kayle", hex: 24, carry: true, items: ["TFT_Item_MadredsBloodrazor", "TFT_Item_JeweledGauntlet"] },
   ],
-  augments: ["TFT_Augment_WorthTheWaitGold", "TFT9_Augment_MissedConnections", "TFT_Augment_CookingPot"],
+  augments: [
+    "TFT_Augment_WorthTheWaitGold",
+    "TFT9_Augment_MissedConnections",
+    "TFT_Augment_ExplosiveGrowthPlus",
+    "TFT_Augment_InvestedPlusPlus",
+    "TFT_Augment_CookingPot",
+  ],
   tips: [
     "On carousels and early slams, look for Giant Slayer, Needlessly Large Rod, Sparring Gloves and Recurve Bow.",
     "At level 9, add Lee Sin to the board.",

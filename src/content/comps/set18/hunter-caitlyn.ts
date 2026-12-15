@@ -4,7 +4,7 @@ export default {
   slug: "set18-hunter-caitlyn",
   name: "Hunter Caitlyn",
   set: 18,
-  tier: "C",
+  tier: "B",
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
@@ -40,15 +40,14 @@ export default {
     { apiName: "DA_18_Tristana", hex: 23 },
     { apiName: "DA_18_Caitlyn", hex: 24, carry: true },
   ],
-  augments: ["DA_PrismaticTicket", "DA_ShimmerscaleEssence"],
+  augments: ["DA_PrismaticTicket", "DA_ShimmerscaleEssence", "DA_GoldenGamblePlusPlus"],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Kraken's Fury, Recurve Bow and Giant's Belt.",
-    "At level 9, add Amumu and Maokai to the board.",
     "Caitlyn can also hold Radiant Guinsoo's Rageblade, Hextech Gunblade and Kraken's Fury.",
     "Caitlyn can also hold Flickerblades, Gambler's Blade and Gold Collector.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-caitlyn-hunters",

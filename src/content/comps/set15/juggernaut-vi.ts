@@ -44,6 +44,7 @@ export default {
   ],
   augments: [
     "TFT15_Augment_ViCarry",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT15_Augment_Juggernaut_Indomitable",
     "TFT_Augment_LastSecondSave",
     "TFT9_Augment_BigGrabBag",

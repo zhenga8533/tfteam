@@ -43,6 +43,7 @@ export default {
     { apiName: "TFT17_Veigar", hex: 24 },
   ],
   augments: [
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT9_Augment_ArmyBuilding",
     "TFT_Augment_HomeCooking",
     "TFT_Augment_ExclusiveCustomization",
@@ -52,7 +53,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Jeweled Gauntlet, Hand Of Justice, Edge of Night and Needlessly Large Rod.",
-    "At level 8, add Rhaast and Nami to the board.",
     "Favor item and economy augments, in that order.",
   ],
   updatedAt: "2026-08-21",

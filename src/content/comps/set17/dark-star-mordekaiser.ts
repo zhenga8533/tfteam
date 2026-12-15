@@ -48,6 +48,7 @@ export default {
   ],
   augments: [
     "TFT17_Augment_MordekaiserCarry",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT_Augment_BoxingLessons",
     "TFT9_Augment_Commander_Ascension",
     "TFT9_Augment_JeweledLotus",

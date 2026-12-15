@@ -41,6 +41,7 @@ export default {
     "TFT14_Augment_GoldenOxCrown",
     "TFT9_Augment_PumpingUp2",
     "TFT14_Augment_Immortal_Vertical",
+    "TFT9_Augment_AllThatShimmers",
     "TFT_Augment_FiresalePlus",
     "TFT9_Augment_HealingOrbsII",
   ],

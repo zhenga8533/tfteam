@@ -36,6 +36,7 @@ export default {
     { apiName: "TFT14_Morgana", hex: 24, items: ["TFT_Item_BlueBuff", "TFT_Item_HextechGunblade"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT14_Augment_BlackMarketBlueBattery",
     "TFT6_Augment_PandorasItems",
     "TFT14_Augment_Divinicorp_Splash",

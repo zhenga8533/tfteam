@@ -35,6 +35,7 @@ export default {
     "TFT6_Augment_BinaryAirdrop",
     "TFT10_Augment_LittleBuddies",
     "TFT_Augment_SpiritLink1",
+    "TFT_Augment_EyeForAnEye",
     "TFT_Augment_ItemCollector1",
   ],
   tips: [

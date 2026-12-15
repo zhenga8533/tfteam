@@ -38,6 +38,7 @@ export default {
     { apiName: "TFT13_Zyra", hex: 24, items: ["TFT_Item_SpearOfShojin", "TFT_Item_Leviathan"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT11_Augment_RainingGold",
     "TFT_Augment_GlassCannonII",
     "TFT13_TeamupAugment_BloodBrothers",

@@ -43,14 +43,15 @@ export default {
   augments: [
     "TFT16_Augment_Zaun_SilcosRevenge",
     "TFT_Augment_InfinityProtection",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_BigGrabBag",
+    "TFT_Augment_SpreadingRoots",
     "TFT_Augment_TraitTree",
     "TFT_Augment_ComebackStory",
     "TFT_Augment_BodyguardTraining",
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Recurve Bow, Negatron Cloak and Sparring Gloves.",
-    "At level 9, add Shyvana and Ziggs  to the board.",
     "Warwick can also hold Gunslinger Emblem, Titan's Resolve and Edge of Night.",
     "Favor economy, item and combat augments, in that order.",
   ],

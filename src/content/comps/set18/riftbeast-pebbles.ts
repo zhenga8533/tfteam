@@ -42,14 +42,14 @@ export default {
     { apiName: "DA_18_Sentry", hex: 23, carry: true },
     { apiName: "DA_Cinderling18", hex: 24, carry: true },
   ],
-  augments: ["DA_18_RiftbeastTraitAugment", "DA_JeweledLotus_I", "DA_GlassCannon_Silver"],
+  augments: ["DA_18_RiftbeastTraitAugment", "DA_JeweledLotus_I", "DA_GlassCannon_Silver", "DA_LuckyGlovesPlus"],
   tips: [
     "On carousels and early slams, look for Last Whisper, B.F. Sword, Tear of the Goddess and Giant's Belt.",
     "At level 9, add Gromp and Elder Dragon to the board.",
     "Pebbles can also hold Eternal Pact.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-riftbeast-reroll",

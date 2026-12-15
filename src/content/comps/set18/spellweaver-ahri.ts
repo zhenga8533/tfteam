@@ -4,7 +4,7 @@ export default {
   slug: "set18-spellweaver-ahri",
   name: "Spellweaver Ahri",
   set: 18,
-  tier: "A",
+  tier: "B",
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
@@ -45,11 +45,10 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Jeweled Gauntlet, Giant's Belt and Tear of the Goddess.",
-    "At level 9, add LeBlanc, Lux, Taric and Krug to the board.",
-    "Ahri can also hold Invoker Emblem.",
+    "At level 9, add LeBlanc and Krug to the board.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-ahri-morgana-copy",

@@ -53,7 +53,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Jeweled Gauntlet, Needlessly Large Rod, Tear of the Goddess and Giant's Belt.",
-    "At level 8, add Morgana to the board.",
     "At level 9, add Pyke to the board.",
     "Viktor can also hold Voyager Emblem.",
     "Favor economy, item and combat augments, in that order.",

@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 9",
   difficulty: "Easy",
   summary:
-    "A level 9 comp that caps its board around Baron Nashor. Baron Nashor (Bloodthirster, Infinity Edge and Sterak's Gage) carries alongside Kai'Sa  (Guinsoo's Rageblade, Hextech Gunblade and Void Staff). The board runs 8 Void, 2 Bruiser and 2 Longshot.",
+    "A level 9 comp that caps its board around Baron Nashor. Baron Nashor (Bloodthirster, Infinity Edge and Sterak's Gage) carries alongside Kai'Sa (Guinsoo's Rageblade, Hextech Gunblade and Void Staff). The board runs 8 Void, 2 Bruiser and 2 Longshot.",
   board: [
     { apiName: "TFT16_ChoGath", hex: 0 },
     { apiName: "TFT16_RekSai", hex: 2 },
@@ -47,9 +47,9 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, Recurve Bow, B.F. Sword and Tear of the Goddess.",
-    "At level 9, add Wukong, Fiddlesticks, Shyvana and Sylas  to the board.",
-    "Kai'Sa  can also hold Spear of Shojin, Infinity Edge and Last Whisper.",
-    "Kai'Sa  can also hold Statikk Shiv, Flickerblades and Wit's End.",
+    "At level 9, add Wukong, Fiddlesticks, Shyvana and Sylas to the board.",
+    "Kai'Sa can also hold Spear of Shojin, Infinity Edge and Last Whisper.",
+    "Kai'Sa can also hold Statikk Shiv, Flickerblades and Wit's End.",
     "Favor economy, item and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

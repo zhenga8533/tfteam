@@ -37,6 +37,7 @@ export default {
   ],
   augments: [
     "TFT16_Augment_Shurima_SecretsOfTheSands",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT_Augment_FiresalePlus",
     "TFT7_Augment_LategameSpecialist",
@@ -46,7 +47,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, Recurve Bow, Tear of the Goddess and Sparring Gloves.",
-    "At level 9, add Loris, Nasus , Renekton  and Ornn to the board.",
+    "At level 9, add Loris and Ornn to the board.",
     "Seraphine can also hold Lich Bane and Dawncore.",
     "Azir can also hold Guinsoo's Rageblade, Archangel's Staff and Hextech Gunblade.",
     "Favor economy, item and combat augments, in that order.",

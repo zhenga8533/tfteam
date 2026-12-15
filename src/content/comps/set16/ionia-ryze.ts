@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 9",
   difficulty: "Hard",
   summary:
-    "A level 9 comp that caps its board around Ryze . Ryze  (Spear of Shojin, Morellonomicon and Void Staff) carries alongside Azir (Guinsoo's Rageblade, Archangel's Staff and Hextech Gunblade). The board runs 3 Ionia, 2 Bruiser and 2 Defender.",
+    "A level 9 comp that caps its board around Ryze. Ryze (Spear of Shojin, Morellonomicon and Void Staff) carries alongside Azir (Guinsoo's Rageblade, Archangel's Staff and Hextech Gunblade). The board runs 3 Ionia, 2 Bruiser and 2 Defender.",
   board: [
     { apiName: "TFT16_Kennen", hex: 2 },
     { apiName: "TFT16_Kobuko", hex: 3 },
@@ -51,11 +51,13 @@ export default {
     "TFT9_Augment_LearningFromExperience2",
     "TFT9_Augment_BigGrabBag",
     "TFT_Augment_BronzeForLife2",
+    "TFT11_Augment_Slammin",
+    "TFT_Augment_SpreadingRoots",
   ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, Needlessly Large Rod, Tear of the Goddess and Giant's Belt.",
-    "At level 9, add Poppy , Xin Zhao, Garen and Renekton  to the board.",
-    "Xerath  can also hold Jeweled Gauntlet, Nashor's Tooth and Spear of Shojin.",
+    "At level 9, add Poppy, Xin Zhao, Garen and Renekton to the board.",
+    "Xerath can also hold Jeweled Gauntlet, Nashor's Tooth and Spear of Shojin.",
     "Favor economy, item and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

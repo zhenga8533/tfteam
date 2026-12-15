@@ -36,6 +36,7 @@ export default {
   ],
   augments: [
     "TFT15_Augment_Juggernaut_Indomitable",
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_ClutteredMind",
     "TFT_Augment_AnotherOne",
     "TFT9_Augment_HighEndSector",

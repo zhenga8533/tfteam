@@ -55,8 +55,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, Recurve Bow, Giant's Belt and Tear of the Goddess.",
-    "At level 8, add Meepsie and Illaoi to the board.",
-    "At level 9, add Ezreal and Blitzcrank to the board.",
     "Lissandra can also hold Dawncore and Eternal Pact.",
     "Lissandra can also hold Radiant Nashor's Tooth, Jeweled Gauntlet and Striker's Flail.",
     "Favor item, economy and combat augments, in that order.",

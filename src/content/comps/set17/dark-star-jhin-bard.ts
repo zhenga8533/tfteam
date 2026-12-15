@@ -40,6 +40,7 @@ export default {
     "TFT_Augment_ShimmerscaleEssence",
     "TFT_Augment_UpwardMobility",
     "TFT9_Augment_LearningFromExperience2",
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_LategameSpecialist",
     "TFT_Augment_LateGameScaling",
   ],

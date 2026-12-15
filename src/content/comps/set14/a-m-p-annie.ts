@@ -39,6 +39,7 @@ export default {
   ],
   augments: [
     "TFT6_Augment_MaxLevel10",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_OneBuffTwoBuff",
     "TFT14_Augment_BlackMarketBlueBattery",
     "TFT6_Augment_PandorasItems",

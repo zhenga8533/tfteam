@@ -42,6 +42,7 @@ export default {
   ],
   augments: [
     "TFT_Augment_FiresalePlus",
+    "TFT11_Augment_Slammin",
     "TFT14_Augment_BlackMarketBlueBattery",
     "TFT6_Augment_PandorasItems",
     "TFT_Augment_SpiritLink1",

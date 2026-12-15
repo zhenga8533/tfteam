@@ -52,7 +52,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Deathblade, B.F. Sword and Chain Vest.",
-    "At level 9, add Rhaast, Shen and Tahm Kench to the board.",
+    "At level 9, add Shen and Tahm Kench to the board.",
     "Gnar can also hold Guinsoo's Rageblade and Deathblade.",
     "Favor item, economy and combat augments, in that order.",
   ],

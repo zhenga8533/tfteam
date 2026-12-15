@@ -38,6 +38,7 @@ export default {
   augments: [
     "TFT_Augment_UpwardMobility",
     "TFT9_Augment_FinalReserves",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_FiresalePlus",
     "TFT_Augment_ForwardThinking",
     "TFT6_Augment_HighEndShopping",

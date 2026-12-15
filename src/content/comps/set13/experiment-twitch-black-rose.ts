@@ -39,6 +39,7 @@ export default {
   augments: [
     "TFT13_Augment_CabalCrown",
     "TFT13_Augment_CabalCrest",
+    "TFT9_Augment_AllThatShimmers",
     "TFT9_Augment_PumpingUp2",
     "TFT7_Augment_LivingForge",
     "TFT_Augment_TableScraps",

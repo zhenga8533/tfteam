@@ -54,8 +54,10 @@ export default {
     "TFT6_Augment_MaxLevel10",
     "TFT_Augment_UpwardMobility",
     "TFT9_Augment_HedgeFund",
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_LategameSpecialist",
     "TFT_Augment_ForwardThinking",
+    "TFT_Augment_InvestedPlusPlus",
   ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, Needlessly Large Rod, Tear of the Goddess and B.F. Sword.",

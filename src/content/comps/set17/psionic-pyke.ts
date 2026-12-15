@@ -38,6 +38,7 @@ export default {
   augments: [
     "TFT17_Augment_PykeCarry",
     "TFT9_Augment_JeweledLotus",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT_Augment_HomeCooking",
     "TFT9_Augment_HealingOrbsII",
     "TFT_Augment_ExclusiveCustomization",

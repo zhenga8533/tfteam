@@ -41,11 +41,14 @@ export default {
     { apiName: "TFT16_Ahri", hex: 24, carry: true, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_JeweledGauntlet"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT9_Augment_BigGrabBag",
     "TFT_Augment_ForgeSword",
     "TFT11_Augment_Calltochaos",
+    "TFT_Augment_ExplosiveGrowthPlus",
     "TFT11_Augment_Epoch",
+    "TFT6_Augment_BandOfThieves2Plus",
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, Recurve Bow, Sparring Gloves and Giant's Belt.",

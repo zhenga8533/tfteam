@@ -53,8 +53,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, Giant's Belt, Sparring Gloves and Needlessly Large Rod.",
-    "At level 7, add Kobuko & Yuumi to the board.",
-    "At level 9, add Sylas  to the board.",
+    "At level 9, add Sylas to the board.",
     "Ahri can also hold Dawncore and Sniper's Focus.",
     "Yone can also hold Mittens, Death's Defiance and Infinity Force.",
     "Favor economy, item and combat augments, in that order.",

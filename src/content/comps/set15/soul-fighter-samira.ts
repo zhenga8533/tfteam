@@ -47,6 +47,7 @@ export default {
   augments: [
     "TFT15_Augment_SoulFighterCrest",
     "TFT_Augment_ClimbTheLadder2",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_BigGrabBag",
     "TFT15_Augment_SoulFighter_TournamentFavorites",
     "TFT9_Augment_BuildingACollectionPlusPlus",

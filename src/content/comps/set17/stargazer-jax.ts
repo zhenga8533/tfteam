@@ -44,6 +44,7 @@ export default {
   ],
   augments: [
     "TFT17_Augment_JaxCarry",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT_Augment_Waverider",
     "TFT6_Augment_GachaAddict",
     "TFT9_Augment_MissedConnections",
@@ -53,8 +54,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Bloodthirster, Titan's Resolve, Edge of Night and Recurve Bow.",
-    "At level 8, add Rhaast to the board.",
-    "At level 9, add Morgana, Talon and Riven to the board.",
+    "At level 9, add Talon and Riven to the board.",
     "Jax can also hold Bloodthirster, Guinsoo's Rageblade and Titan's Resolve.",
     "Jax can also hold Seeker's Armguard, Titan's Resolve and Edge of Night.",
     "Favor item and economy augments, in that order.",

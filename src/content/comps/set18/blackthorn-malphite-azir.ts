@@ -4,7 +4,7 @@ export default {
   slug: "set18-blackthorn-malphite-azir",
   name: "Blackthorn Malphite & Azir",
   set: 18,
-  tier: "B",
+  tier: "C",
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
@@ -30,10 +30,10 @@ export default {
       apiName: "DA_18_Zyra",
       hex: 23,
       carry: true,
-      items: ["TFT_Item_StatikkShiv", "DA_18_EmblemBlackthorn", "TFT_Item_SpearOfShojin"],
+      items: ["TFT_Item_StatikkShiv", "DA_18_EmblemBlackthorn", "TFT_Item_RabadonsDeathcap"],
     },
     { apiName: "DA_18_Veigar", hex: 25 },
-    { apiName: "DA_Lux18_Base", hex: 27 },
+    { apiName: "DA_Lux18_Base", hex: 27, items: ["TFT_Item_SpearOfShojin"] },
   ],
   early: [
     { apiName: "DA_18_Yorick", hex: 2 },
@@ -55,13 +55,12 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Gargoyle Stoneplate, Tear of the Goddess, Needlessly Large Rod and Recurve Bow.",
-    "At level 8, add Fiddlesticks to the board.",
     "At level 9, add Alune to the board.",
     "Malphite can also hold Mogul's Mail, Lightshield Crest and The Indomitable.",
     "Zyra can also hold Executioner Emblem, Spear of Shojin and Void Staff.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-blackthorn-malphite",

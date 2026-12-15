@@ -33,7 +33,12 @@ export default {
     { apiName: "TFT13_Draven", hex: 23 },
     { apiName: "TFT13_Tristana", hex: 24, carry: true, items: ["TFT_Item_InfinityEdge"] },
   ],
-  augments: ["TFT9_Augment_BardPlaybook1", "TFT13_Augment_Artillerist", "TFT_Augment_GuardbreakerSpirit"],
+  augments: [
+    "TFT9_Augment_BardPlaybook1",
+    "TFT9_Augment_AllThatShimmers",
+    "TFT13_Augment_Artillerist",
+    "TFT_Augment_GuardbreakerSpirit",
+  ],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Infinity Edge, Giant's Belt and B.F. Sword.",
     "Tristana can also hold Gold Collector, Fishbones and Sniper's Focus.",

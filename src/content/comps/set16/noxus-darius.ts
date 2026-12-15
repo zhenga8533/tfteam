@@ -44,6 +44,7 @@ export default {
   ],
   augments: [
     "TFT16_Augment_Noxus_BringerOfRuin",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT6_Augment_GachaAddict",
     "TFT9_Augment_ArmyBuilding",
     "TFT16_Augment_TheDarkinForge",
@@ -53,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Sterak's Gage, Titan's Resolve, Tear of the Goddess and Recurve Bow.",
-    "At level 9, add Renekton , Azir and Fiddlesticks to the board.",
     "Darius can also hold Silvermere Dawn, Juggernaut Emblem and Bruiser Emblem.",
     "Favor item, economy and combat augments, in that order.",
   ],

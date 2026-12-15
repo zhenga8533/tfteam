@@ -30,6 +30,7 @@ export default {
     "TFT_Augment_ExclusiveCustomization",
     "TFT_Augment_PatienceIsAVirtue",
     "TFT_Augment_LegionOfThrees",
+    "TFT_Augment_SpreadingRoots",
     "TFT_Augment_TwoTanky",
   ],
   tips: [

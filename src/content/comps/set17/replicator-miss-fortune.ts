@@ -54,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for B.F. Sword, Tear of the Goddess, Recurve Bow and Giant's Belt.",
-    "At level 8, add Morgana to the board.",
     "At level 9, add Jax to the board.",
     "Lulu can also hold Dawncore.",
     "Miss Fortune can also hold Sniper's Focus and Yasuo's Bladework.",

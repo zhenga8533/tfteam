@@ -4,18 +4,14 @@ export default {
   slug: "set18-blossom-ahri",
   name: "Blossom Ahri",
   set: 18,
-  tier: "A",
+  tier: "B",
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
     "A level 8 comp that rolls for Ahri. Ahri (Jeweled Gauntlet, Striker's Flail and Spear of Shojin) carries. The board runs 3 Invoker, 3 Blossom and 3 Riftbeast.",
   board: [
-    {
-      apiName: "DA_Sentinel18",
-      hex: 3,
-      items: ["TFT_Item_DragonsClaw", "TFT_Item_BrambleVest", "TFT_Item_WarmogsArmor"],
-    },
-    { apiName: "DA_18_Sett", hex: 9 },
+    { apiName: "DA_18_Sett", hex: 3, items: ["TFT_Item_WarmogsArmor", "TFT_Item_BrambleVest", "TFT_Item_DragonsClaw"] },
+    { apiName: "DA_Sentinel18", hex: 9 },
     { apiName: "DA_Taric18", hex: 10 },
     { apiName: "DA_Krug18", hex: 16 },
     { apiName: "DA_18_Morgana", hex: 17, items: ["TFT_Item_StatikkShiv", "TFT_Item_Morellonomicon"] },
@@ -46,12 +42,12 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Jeweled Gauntlet, Giant's Belt and Tear of the Goddess.",
-    "At level 9, add Hecarim, Alune and Ashe to the board.",
-    "Ahri can also hold Invoker Emblem.",
-    "Morgana can also hold Blighting Jewel, Void Staff and Morellonomicon.",
+    "At level 9, add Hecarim and Alune to the board.",
+    "Ahri can also hold Invoker Emblem, Jeweled Gauntlet and Striker's Flail.",
+    "Morgana can also hold Blighting Jewel and Spellweaver Emblem.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-ahri-morgana",

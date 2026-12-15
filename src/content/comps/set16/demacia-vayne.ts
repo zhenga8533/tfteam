@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Vayne. Vayne (2× Kraken's Fury and Hextech Gunblade) carries alongside Kai'Sa  (Spear of Shojin, Infinity Edge and Last Whisper). The board runs 1 Targon, 5 Demacia and 3 Longshot.",
+    "A level 8 comp that rolls for Vayne. Vayne (2× Kraken's Fury and Hextech Gunblade) carries alongside Kai'Sa (Spear of Shojin, Infinity Edge and Last Whisper). The board runs 1 Targon, 5 Demacia and 3 Longshot.",
   board: [
     { apiName: "TFT16_Taric", hex: 0 },
     { apiName: "TFT16_Swain", hex: 2 },
@@ -53,9 +53,9 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, Sparring Gloves, B.F. Sword and Negatron Cloak.",
-    "At level 9, add Ryze , Shyvana and Ziggs  to the board.",
+    "At level 9, add Shyvana to the board.",
     "Vayne can also hold Gold Collector and Flickerblades.",
-    "Kai'Sa  can also hold Guinsoo's Rageblade, Hextech Gunblade and Jeweled Gauntlet.",
+    "Kai'Sa can also hold Guinsoo's Rageblade, Hextech Gunblade and Jeweled Gauntlet.",
     "Favor item, economy and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",
