@@ -45,6 +45,7 @@ export default {
   augments: [
     "TFT9_Augment_BardPlaybook1",
     "TFT_Augment_TwoMuchValue",
+    "TFT9_Augment_AllThatShimmers",
     "TFT13_Augment_Artillerist",
     "TFT_Augment_CloningFacility",
     "TFT_Augment_CookingPot",

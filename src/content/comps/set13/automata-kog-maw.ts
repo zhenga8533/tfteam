@@ -41,6 +41,7 @@ export default {
     "TFT9_Augment_LongTimeCrafting",
     "TFT6_Augment_PortableForge",
     "TFT_Augment_ShimmerscaleEssence",
+    "TFT9_Augment_AllThatShimmers",
     "TFT11_Augment_OverEncumbered",
     "TFT13_Augment_WatcherCrest",
     "TFT_Augment_Trifecta2",

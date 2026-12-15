@@ -48,7 +48,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Gargoyle Stoneplate, Spear of Shojin, Infinity Edge and Giant's Belt.",
-    "At level 9, add Kai'Sa, Morgana and Xayah to the board.",
+    "At level 9, add Kai'Sa to the board.",
     "Ezreal can also hold Dawncore.",
     "Cho'Gath can also hold Soraka's Miracle and Talisman Of Ascension.",
     "Favor economy, item and combat augments, in that order.",

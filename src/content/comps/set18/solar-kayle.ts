@@ -4,7 +4,7 @@ export default {
   slug: "set18-solar-kayle",
   name: "Solar Kayle",
   set: 18,
-  tier: "B",
+  tier: "C",
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
@@ -45,12 +45,11 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Gargoyle Stoneplate, Needlessly Large Rod and Sparring Gloves.",
-    "At level 9, add Alune and Lux to the board.",
-    "Kayle can also hold Wit's End, Statikk Shiv and Mittens.",
-    "Kayle can also hold Rapid Firecannon, Talisman Of Ascension and Flickerblades.",
+    "Kayle can also hold Wit's End, Flickerblades and Seeker's Armguard.",
+    "Sejuani can also hold Forbidden Idol.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-eclipse-kayle",

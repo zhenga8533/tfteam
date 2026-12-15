@@ -39,6 +39,7 @@ export default {
   ],
   augments: [
     "TFT15_Augment_NeekoCarry",
+    "TFT_Augment_HeroicGrabBagPlusPlus",
     "TFT_Augment_LastSecondSave",
     "TFT_Augment_CrownguardSpirit",
     "TFT11_Augment_RadiantRefactor",

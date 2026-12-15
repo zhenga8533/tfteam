@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Nidalee . Nidalee  (Rabadon's Deathcap, Jeweled Gauntlet and Hextech Gunblade) carries. The board runs 3 Ixtal, 2 Arcanist and 2 Defender.",
+    "A level 8 comp that rolls for Nidalee. Nidalee (Rabadon's Deathcap, Jeweled Gauntlet and Hextech Gunblade) carries. The board runs 3 Ixtal, 2 Arcanist and 2 Defender.",
   board: [
     {
       apiName: "TFT16_Nidalee",
@@ -35,6 +35,8 @@ export default {
     { apiName: "TFT16_Anivia", hex: 24 },
   ],
   augments: [
+    "TFT_Augment_HeroicGrabBagPlus",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_ComebackStory",
     "TFT9_Augment_JeweledLotus",
     "TFT9_Augment_LearningFromExperience2",
@@ -44,8 +46,8 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Jeweled Gauntlet, Needlessly Large Rod, Tear of the Goddess and Giant's Belt.",
-    "At level 9, add Darius, Mel , Sylas  and Brock to the board.",
-    "Nidalee  can also hold Seeker's Armguard.",
+    "At level 9, add Darius and Mel to the board.",
+    "Nidalee can also hold Seeker's Armguard.",
     "Favor economy, combat and item augments, in that order.",
   ],
   updatedAt: "2026-08-13",

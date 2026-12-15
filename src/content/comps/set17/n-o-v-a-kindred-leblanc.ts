@@ -51,7 +51,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Recurve Bow, Negatron Cloak and Needlessly Large Rod.",
-    "At level 9, add Fiora and Graves to the board.",
     "Favor economy, item and combat augments, in that order.",
   ],
   updatedAt: "2026-08-21",

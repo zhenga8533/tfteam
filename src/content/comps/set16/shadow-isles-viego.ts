@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
-    "A 1-cost reroll comp built around three-star Viego. Viego (Bloodthirster, Titan's Resolve and Edge of Night) carries alongside Thresh  (Void Staff, Morellonomicon and Bloodthirster). The board runs 5 Shadow Isles, 3 Warden and 2 Disruptor.",
+    "A 1-cost reroll comp built around three-star Viego. Viego (Bloodthirster, Titan's Resolve and Edge of Night) carries alongside Thresh (Void Staff, Morellonomicon and Bloodthirster). The board runs 5 Shadow Isles, 3 Warden and 2 Disruptor.",
   board: [
     { apiName: "TFT16_Yorick", hex: 3 },
     {
@@ -47,6 +47,7 @@ export default {
   ],
   augments: [
     "TFT16_Augment_ShadowIsles_RuinedKing",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT9_Augment_BigGrabBag",
     "TFT9_Augment_MissedConnections",
     "TFT_Augment_HomeCooking",
@@ -56,7 +57,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Titan's Resolve, Bloodthirster, B.F. Sword and Chain Vest.",
-    "At level 9, add Renekton , Azir and Ornn to the board.",
+    "At level 9, add Azir and Ornn to the board.",
     "Viego can also hold Zhonya's Paradox, Death's Defiance and Mittens.",
     "Favor item and economy augments, in that order.",
   ],

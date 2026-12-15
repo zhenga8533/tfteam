@@ -43,6 +43,7 @@ export default {
   augments: [
     "TFT6_Augment_MaxLevel10",
     "TFT_Augment_UpwardMobility",
+    "TFT_Augment_InvestedPlusPlus",
     "TFT13_Augment_RebelCrest",
     "TFT13_Augment_RebelCrown",
     "TFT_Augment_ClimbTheLadder2",

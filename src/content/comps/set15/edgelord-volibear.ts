@@ -43,8 +43,10 @@ export default {
   augments: [
     "TFT6_Augment_MaxLevel10",
     "TFT_Augment_UpwardMobility",
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_LategameSpecialist",
     "TFT_Augment_ForwardThinking",
+    "TFT_Augment_InvestedPlusPlus",
     "TFT_Augment_SwordOverflow",
   ],
   tips: [

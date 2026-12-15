@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 9",
   difficulty: "Easy",
   summary:
-    "A level 9 comp that caps its board around Veigar. Veigar (Spear of Shojin, Rabadon's Deathcap and Hextech Gunblade) carries alongside Ziggs  (Guinsoo's Rageblade, Void Staff and Jeweled Gauntlet). The board runs 8 Yordle, 2 Arcanist and 2 Bruiser.",
+    "A level 9 comp that caps its board around Veigar. Veigar (Spear of Shojin, Rabadon's Deathcap and Hextech Gunblade) carries alongside Ziggs (Guinsoo's Rageblade, Void Staff and Jeweled Gauntlet). The board runs 8 Yordle, 2 Arcanist and 2 Bruiser.",
   board: [
     { apiName: "TFT16_Wukong", hex: 1 },
     { apiName: "TFT16_Kobuko", hex: 2, star: 3 },

@@ -38,8 +38,10 @@ export default {
   augments: [
     "TFT15_Augment_StarGuardianCrest",
     "TFT_Augment_ClimbTheLadder2",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_BuildingACollectionPlusPlus",
     "TFT_Augment_QualityOverQuantity",
+    "TFT_Augment_EyeForAnEye",
     "TFT6_Augment_Keepers2",
     "TFT11_Augment_Reinfourcement",
   ],

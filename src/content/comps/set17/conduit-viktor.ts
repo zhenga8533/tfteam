@@ -53,7 +53,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Rabadon's Deathcap, Needlessly Large Rod, Sparring Gloves and Giant's Belt.",
-    "At level 9, add Lulu and Bard to the board.",
+    "At level 9, add Lulu to the board.",
     "Viktor can also hold Ahri's Aura.",
     "Favor economy, item and combat augments, in that order.",
   ],

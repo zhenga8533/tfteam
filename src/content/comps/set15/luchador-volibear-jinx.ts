@@ -41,8 +41,10 @@ export default {
     { apiName: "TFT15_Gnar", hex: 24, items: ["TFT_Item_InfinityEdge", "TFT_Item_GuinsoosRageblade"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT11_Augment_RainingGold",
     "TFT9_Augment_BuildingACollectionPlusPlus",
+    "TFT_Augment_EyeForAnEye",
     "TFT11_Augment_Reinfourcement",
     "TFT_Augment_Replication",
     "TFT15_Augment_StarGuardian_TinyTeam",

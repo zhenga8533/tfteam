@@ -40,6 +40,7 @@ export default {
     { apiName: "TFT15_Lucian", hex: 24, items: ["TFT_Item_JeweledGauntlet", "TFT_Item_BlueBuff"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_ClutteredMind",
     "TFT15_Augment_SpellslingerCrown",
     "TFT9_Augment_HighEndSector",

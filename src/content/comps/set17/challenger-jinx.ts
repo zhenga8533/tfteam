@@ -54,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Deathblade, Recurve Bow, Negatron Cloak and B.F. Sword.",
-    "At level 8, add Miss Fortune to the board.",
     "At level 9, add Aatrox, Gragas and Jax to the board.",
     "Akali can also hold Challenger Emblem.",
     "Jinx can also hold Gold Collector, Radiant Deathblade and Fishbones.",

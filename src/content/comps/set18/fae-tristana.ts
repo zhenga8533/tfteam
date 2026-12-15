@@ -4,7 +4,7 @@ export default {
   slug: "set18-fae-tristana",
   name: "Fae Tristana",
   set: 18,
-  tier: "X",
+  tier: "C",
   playstyle: "Reroll",
   difficulty: "Medium",
   summary:
@@ -43,11 +43,10 @@ export default {
   augments: ["DA_URF", "DA_UrfsGrabBag", "DA_Swordsmith"],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Hextech Gunblade, B.F. Sword and Recurve Bow.",
-    "At level 9, add Ashe to the board.",
     "Tristana can also hold Flickerblades.",
     "Favor item and economy augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-sprykin-trist",

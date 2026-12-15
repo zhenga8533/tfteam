@@ -46,6 +46,7 @@ export default {
     { apiName: "TFT17_Kaisa", hex: 24, carry: true, items: ["TFT_Item_InfinityEdge", "TFT_Item_SpearOfShojin"] },
   ],
   augments: [
+    "TFT_Augment_SpreadingRoots",
     "TFT_Augment_TraitTree",
     "TFT_Augment_MayTheFoursBeWithYou",
     "TFT_Augment_HoldTheLine",
@@ -56,7 +57,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for B.F. Sword, Sparring Gloves, Tear of the Goddess and Recurve Bow.",
-    "At level 8, add Meepsie, Aurelion Sol and Riven to the board.",
     "At level 9, add Illaoi to the board.",
     "Favor item and combat augments, in that order.",
   ],

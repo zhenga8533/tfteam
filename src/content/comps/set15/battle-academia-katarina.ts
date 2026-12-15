@@ -48,6 +48,7 @@ export default {
   ],
   augments: [
     "TFT9_Augment_BardPlaybook1",
+    "TFT_Augment_HeroicGrabBagPlusPlus",
     "TFT9_Augment_BardPlaybook3",
     "TFT6_Augment_PortableForge",
     "TFT_Augment_TreasureHunt",

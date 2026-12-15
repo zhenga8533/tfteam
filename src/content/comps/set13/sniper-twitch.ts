@@ -37,6 +37,7 @@ export default {
     { apiName: "TFT13_Shooter", hex: 24, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_InfinityEdge"] },
   ],
   augments: [
+    "TFT9_Augment_AllThatShimmers",
     "TFT13_Augment_SniperCrown",
     "TFT13_Augment_SniperCrest",
     "TFT13_Augment_Sniper",

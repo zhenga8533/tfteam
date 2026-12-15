@@ -40,8 +40,11 @@ export default {
   ],
   augments: [
     "TFT11_Augment_RainingGold",
+    "TFT11_Augment_Slammin",
     "TFT6_Augment_PortableForge",
+    "TFT7_Augment_LuckyGlovesPlus",
     "TFT7_Augment_LivingForge",
+    "TFT9_Augment_AllThatShimmers",
     "TFT_Augment_ShojinSpirit",
   ],
   tips: [

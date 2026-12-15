@@ -54,7 +54,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Gargoyle Stoneplate, Spear of Shojin, Infinity Edge and Giant's Belt.",
-    "At level 9, add Morgana and Jhin to the board.",
+    "At level 9, add Jhin to the board.",
     "Ezreal can also hold Dawncore.",
     "Pantheon can also hold Lightshield Crest and Soraka's Miracle.",
     "Favor economy, item and combat augments, in that order.",

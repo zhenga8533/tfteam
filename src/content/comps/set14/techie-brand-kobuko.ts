@@ -37,6 +37,7 @@ export default {
     { apiName: "TFT14_Veigar", hex: 24 },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT_Augment_UpwardMobility",
     "TFT6_Augment_MaxLevel10",
     "TFT11_Augment_RainingGold",

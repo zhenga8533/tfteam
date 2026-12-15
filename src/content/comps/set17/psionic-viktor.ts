@@ -53,7 +53,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, B.F. Sword, Giant's Belt and Chain Vest.",
-    "At level 8, add Bard and Morgana to the board.",
     "Miss Fortune can also hold Gold Collector and Sniper's Focus.",
     "Viktor can also hold Ahri's Aura and Luden's Tempest.",
     "Favor economy, item and combat augments, in that order.",

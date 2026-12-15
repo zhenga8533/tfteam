@@ -35,6 +35,7 @@ export default {
     "TFT13_Augment_EnforcerCrown",
     "TFT13_Augment_EnforcerCrest",
     "TFT13_Augment_FishCarry",
+    "TFT9_Augment_AllThatShimmers",
     "TFT_Augment_ClimbTheLadder2",
   ],
   tips: [

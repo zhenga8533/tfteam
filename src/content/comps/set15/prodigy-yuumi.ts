@@ -40,6 +40,7 @@ export default {
     { apiName: "TFT15_Ezreal", hex: 24 },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT_Augment_Replication",
     "TFT9_Augment_BardPlaybook2",
     "TFT9_Augment_BardPlaybook3",

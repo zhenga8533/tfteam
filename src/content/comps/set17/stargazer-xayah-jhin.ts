@@ -51,7 +51,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Red Buff, Kraken's Fury, Recurve Bow and B.F. Sword.",
-    "At level 9, add Mordekaiser, Morgana, Blitzcrank and Shen to the board.",
+    "At level 9, add Mordekaiser, Morgana and Shen to the board.",
     "Xayah can also hold Guinsoo's Rageblade and Infinity Edge.",
     "Xayah can also hold Titanic Hydra, Guinsoo's Rageblade and Kraken's Fury.",
     "Favor economy, item and combat augments, in that order.",

@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Hard",
   summary:
-    "A 2-cost reroll comp built around three-star Bard . Bard  (Jeweled Gauntlet, Blue Buff and Archangel's Staff) carries alongside Nidalee  (Jeweled Gauntlet, Rabadon's Deathcap and Hextech Gunblade). The board runs 5 Ixtal, 2 Defender and 2 Invoker.",
+    "A 2-cost reroll comp built around three-star Bard. Bard (Jeweled Gauntlet, Blue Buff and Archangel's Staff) carries alongside Nidalee (Jeweled Gauntlet, Rabadon's Deathcap and Hextech Gunblade). The board runs 5 Ixtal, 2 Defender and 2 Invoker.",
   board: [
     { apiName: "TFT16_Skarner", hex: 1 },
     { apiName: "TFT16_Vi", hex: 3, star: 3 },
@@ -54,8 +54,8 @@ export default {
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, Needlessly Large Rod, Sparring Gloves and Giant's Belt.",
     "At level 9, add Brock to the board.",
-    "Bard  can also hold Arcanist Emblem, Sniper's Focus and Eternal Pact.",
-    "Nidalee  can also hold Rabadon's Deathcap, Jeweled Gauntlet and Hextech Gunblade.",
+    "Bard can also hold Arcanist Emblem, Sniper's Focus and Eternal Pact.",
+    "Nidalee can also hold Rabadon's Deathcap, Jeweled Gauntlet and Hextech Gunblade.",
     "Favor economy, item and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

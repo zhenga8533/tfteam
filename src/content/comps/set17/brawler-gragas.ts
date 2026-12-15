@@ -41,6 +41,7 @@ export default {
     "TFT_Augment_BoxingLessons",
     "TFT_Augment_GuardbreakerSpirit",
     "TFT_Augment_GroupHug2",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT9_Augment_JeweledLotus",
     "TFT_Augment_MagicRoll",
     "TFT_Augment_ChargeTransfer1",

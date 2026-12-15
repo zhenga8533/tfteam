@@ -46,6 +46,7 @@ export default {
     { apiName: "TFT17_Gwen", hex: 10, items: ["TFT_Item_Leviathan", "TFT_Item_JeweledGauntlet"] },
   ],
   augments: [
+    "TFT_Augment_SpreadingRoots",
     "TFT_Augment_TraitTree",
     "TFT_Augment_ClimbTheLadder1",
     "TFT9_Augment_Commander_Ascension",

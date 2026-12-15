@@ -43,6 +43,7 @@ export default {
   augments: [
     "TFT_Augment_ChallengerDash",
     "TFT16_Augment_TheDarkinForge",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT6_Augment_PortableForge",
     "TFT_Augment_BoxingLessons",

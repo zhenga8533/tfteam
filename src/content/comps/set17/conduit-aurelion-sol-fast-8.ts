@@ -40,6 +40,7 @@ export default {
   augments: [
     "TFT9_Augment_JeweledLotus",
     "TFT9_Augment_LearningFromExperience2",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_MagicRoll",
     "TFT_Augment_HomeCooking",
     "TFT6_Augment_SecondWind1",
@@ -48,8 +49,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, Sparring Gloves, Tear of the Goddess and Giant's Belt.",
-    "At level 8, add Viktor to the board.",
-    "At level 9, add Leona, Zoe and Bard to the board.",
+    "At level 9, add Leona and Zoe to the board.",
     "Aurelion Sol can also hold Voyager Emblem.",
     "Favor economy, item and combat augments, in that order.",
   ],

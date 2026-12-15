@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
-    "A 2-cost reroll comp built around three-star Tryndamere . Tryndamere  (Rapid Firecannon, Infinity Edge and Quicksilver) carries alongside Ashe (Guinsoo's Rageblade, Deathblade and Kraken's Fury). The board runs 3 Freljord, 3 Noxus and 2 Defender.",
+    "A 2-cost reroll comp built around three-star Tryndamere. Tryndamere (Rapid Firecannon, Infinity Edge and Quicksilver) carries alongside Ashe (Guinsoo's Rageblade, Deathblade and Kraken's Fury). The board runs 3 Freljord, 3 Noxus and 2 Defender.",
   board: [
     {
       apiName: "TFT16_Darius",
@@ -58,10 +58,9 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Quicksilver, Recurve Bow, Negatron Cloak and B.F. Sword.",
-    "At level 8, add Skarner  to the board.",
     "At level 9, add Shyvana to the board.",
-    "Tryndamere  can also hold Quickstriker Emblem and Mittens.",
-    "Tryndamere  can also hold Quicksilver, Bloodthirster and Guinsoo's Rageblade.",
+    "Tryndamere can also hold Quickstriker Emblem and Mittens.",
+    "Tryndamere can also hold Quicksilver, Bloodthirster and Guinsoo's Rageblade.",
     "Favor item, economy and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

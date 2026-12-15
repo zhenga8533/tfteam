@@ -54,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Gargoyle Stoneplate, Rabadon's Deathcap, Void Staff and Needlessly Large Rod.",
-    "At level 8, add Pyke and Karma to the board.",
     "At level 9, add Miss Fortune to the board.",
     "Zoe can also hold Blighting Jewel.",
     "Favor item, combat and economy augments, in that order.",

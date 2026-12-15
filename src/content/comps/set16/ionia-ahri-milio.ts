@@ -48,6 +48,7 @@ export default {
     "TFT9_Augment_JeweledLotus",
     "TFT_Augment_BronzeForLifeI",
     "TFT_Augment_BronzeForLife2",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT_Augment_PatienceIsAVirtue",
     "TFT_Augment_HomeCooking",
   ],

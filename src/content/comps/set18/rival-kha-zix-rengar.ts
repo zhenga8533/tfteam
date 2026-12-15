@@ -41,13 +41,13 @@ export default {
     { apiName: "DA_18_Kobuko", hex: 3 },
     { apiName: "DA_18_KhaZix", hex: 4, carry: true },
   ],
-  augments: ["DA_18_RivalsAugment", "DA_Swordsmith", "DA_SmallGrabBag"],
+  augments: ["DA_18_RivalsAugment", "DA_Swordsmith", "DA_GoldenGamblePlus", "DA_SmallGrabBag", "DA_SalvageBinPlus"],
   tips: [
     "On carousels and early slams, look for Edge of Night, B.F. Sword, Chain Vest and Needlessly Large Rod.",
     "At level 9, add Ahri, Soraka and Kennen to the board.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-unrivaled-reroll",

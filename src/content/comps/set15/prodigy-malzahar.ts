@@ -43,6 +43,7 @@ export default {
     "TFT_Augment_BeltOverflow",
     "TFT_Augment_WandOverflow",
     "TFT_Augment_PatienceIsAVirtue",
+    "TFT_Augment_InvestedPlusPlus",
   ],
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, Needlessly Large Rod, Sparring Gloves and Giant's Belt.",

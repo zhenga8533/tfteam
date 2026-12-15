@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 9",
   difficulty: "Hard",
   summary:
-    "A level 9 comp that caps its board around Tahm Kench. Tahm Kench (Adaptive Helm and Protector's Vow) carries alongside Ryze  (Spear of Shojin and Jeweled Gauntlet). The board runs 1 Targon, 4 Bruiser and 3 Bilgewater.",
+    "A level 9 comp that caps its board around Tahm Kench. Tahm Kench (Adaptive Helm and Protector's Vow) carries alongside Ryze (Spear of Shojin and Jeweled Gauntlet). The board runs 1 Targon, 4 Bruiser and 3 Bilgewater.",
   board: [
     { apiName: "TFT16_Taric", hex: 0 },
     { apiName: "TFT16_Kobuko", hex: 1 },
@@ -38,11 +38,13 @@ export default {
   ],
   augments: [
     "TFT_Augment_ItemSpiritVisage",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT9_Augment_BigGrabBag",
     "TFT_Augment_Pyromaniac",
     "TFT_Augment_Replication",
     "TFT_Augment_HomeCooking",
+    "TFT_Augment_SpreadingRoots",
   ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, Needlessly Large Rod, Giant's Belt and Sparring Gloves.",

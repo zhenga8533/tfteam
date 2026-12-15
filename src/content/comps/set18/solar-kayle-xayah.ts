@@ -54,7 +54,7 @@ export default {
     "Kayle can also hold Rapid Firecannon, Talisman Of Ascension and Zhonya's Paradox.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-solar-kayle",

@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Hard",
   summary:
-    "A 2-cost reroll comp built around three-star Tahm Kench. Tahm Kench (Protector's Vow and Adaptive Helm) carries alongside Graves  (Quicksilver and Giant Slayer). The board runs 5 Bilgewater, 2 Bruiser and 2 Gunslinger.",
+    "A 2-cost reroll comp built around three-star Tahm Kench. Tahm Kench (Protector's Vow and Adaptive Helm) carries alongside Graves (Quicksilver and Giant Slayer). The board runs 5 Bilgewater, 2 Bruiser and 2 Gunslinger.",
   board: [
     { apiName: "TFT16_Wukong", hex: 1 },
     { apiName: "TFT16_Shyvana", hex: 2 },
@@ -49,9 +49,9 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Quicksilver, B.F. Sword, Sparring Gloves and Giant's Belt.",
-    "At level 9, add Lucian & Senna and Volibear  to the board.",
+    "At level 9, add Lucian & Senna to the board.",
     "Twisted Fate can also hold Lich Bane and Statikk Shiv.",
-    "Graves  can also hold Rapid Firecannon and Infinity Edge.",
+    "Graves can also hold Rapid Firecannon and Infinity Edge.",
     "Favor item, economy and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

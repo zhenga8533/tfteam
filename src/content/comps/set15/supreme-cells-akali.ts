@@ -43,6 +43,7 @@ export default {
     "TFT6_Augment_PortableForge",
     "TFT7_Augment_LivingForge",
     "TFT15_Augment_SupremeCellsCirclet",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_BuildingACollectionPlusPlus",
     "TFT_Augment_AnotherOne",
     "TFT_Augment_BronzeForLife2",

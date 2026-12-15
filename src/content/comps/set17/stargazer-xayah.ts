@@ -48,7 +48,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Kraken's Fury, Recurve Bow, Negatron Cloak and B.F. Sword.",
-    "At level 9, add Rhaast, Morgana and Vex to the board.",
+    "At level 9, add Rhaast to the board.",
     "Favor economy, item and combat augments, in that order.",
   ],
   updatedAt: "2026-08-21",

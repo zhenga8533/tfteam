@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Kalista . Kalista  (Blue Buff, Last Whisper and Striker's Flail) carries alongside Thresh  (Ionic Spark, Morellonomicon and Edge of Night). The board runs 5 Warden, 4 Shadow Isles and 2 Disruptor.",
+    "A level 8 comp that rolls for Kalista. Kalista (Blue Buff, Last Whisper and Striker's Flail) carries alongside Thresh (Ionic Spark, Morellonomicon and Edge of Night). The board runs 5 Warden, 4 Shadow Isles and 2 Disruptor.",
   board: [
     {
       apiName: "TFT16_Ornn",
@@ -51,6 +51,7 @@ export default {
   augments: [
     "TFT_Augment_AwakenedSoul",
     "TFT9_Augment_JeweledLotus",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT9_Augment_StarsAreBorn",
     "TFT9_Augment_BigGrabBag",
@@ -59,9 +60,9 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, Recurve Bow, B.F. Sword and Sparring Gloves.",
-    "At level 9, add Ambessa, Azir, Mel  and Shyvana to the board.",
-    "Kalista  can also hold Gold Collector, Fishbones and Sniper's Focus.",
-    "Thresh  can also hold Seeker's Armguard, Wit's End and Vanquisher Emblem.",
+    "At level 9, add Ambessa, Azir, Mel and Shyvana to the board.",
+    "Kalista can also hold Gold Collector, Fishbones and Sniper's Focus.",
+    "Thresh can also hold Seeker's Armguard, Wit's End and Vanquisher Emblem.",
     "Favor item, economy and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

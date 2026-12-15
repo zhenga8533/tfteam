@@ -54,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Rabadon's Deathcap, Chain Vest and Recurve Bow.",
-    "At level 9, add Blitzcrank, Jhin and Vex to the board.",
     "Milio can also hold Lich Bane.",
     "Lulu can also hold Dawncore, Sniper's Focus and Eternal Pact.",
     "Favor item, economy and combat augments, in that order.",

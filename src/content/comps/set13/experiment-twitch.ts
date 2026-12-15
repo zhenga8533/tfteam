@@ -48,6 +48,7 @@ export default {
   augments: [
     "TFT13_Augment_ExperimentCrown",
     "TFT13_Augment_ExperimentCrest",
+    "TFT9_Augment_AllThatShimmers",
     "TFT_Augment_Pyromaniac",
     "TFT13_Augment_Experiment",
     "TFT_Augment_Dummify",

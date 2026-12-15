@@ -39,6 +39,7 @@ export default {
     { apiName: "TFT16_Jhin", hex: 24, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_InfinityEdge"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_LearningFromExperience2",
     "TFT11_Augment_Reinfourcement",
     "TFT_Augment_AwakenedSoul",
@@ -49,7 +50,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Needlessly Large Rod, Recurve Bow, B.F. Sword and Sparring Gloves.",
-    "At level 9, add Jhin, Skarner  and Lucian & Senna to the board.",
+    "At level 9, add Jhin and Skarner to the board.",
     "Yunara can also hold Flickerblades and Gold Collector.",
     "Yunara can also hold Guinsoo's Rageblade, Infinity Edge and Kraken's Fury.",
     "Favor economy, item and combat augments, in that order.",

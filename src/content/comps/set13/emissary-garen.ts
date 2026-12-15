@@ -36,7 +36,10 @@ export default {
     { apiName: "TFT13_Draven", hex: 24, items: ["TFT_Item_InfinityEdge", "TFT_Item_LastWhisper"] },
   ],
   augments: [
+    "TFT9_Augment_AllThatShimmers",
     "TFT11_Augment_RainingGold",
+    "TFT11_Augment_Slammin",
+    "TFT7_Augment_LuckyGlovesPlus",
     "TFT_Augment_BronzeForLife2",
     "TFT_Augment_QualityOverQuantity",
     "TFT11_Augment_Reinfourcement",

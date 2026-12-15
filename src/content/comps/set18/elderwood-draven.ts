@@ -8,9 +8,9 @@ export default {
   playstyle: "Fast 9",
   difficulty: "Hard",
   summary:
-    "A level 9 comp that caps its board around Draven. Draven (Kraken's Fury, Guinsoo's Rageblade and Deathblade) carries alongside Ezreal (Spear of Shojin, Last Whisper and Deathblade). The board runs 3 Elderwood, 2 Brawler and 2 Executioner.",
+    "A level 9 comp that caps its board around Draven. Draven (Kraken's Fury, Guinsoo's Rageblade and Deathblade) carries alongside Ezreal (Spear of Shojin, Last Whisper and Deathblade). The board runs 4 Elderwood, 2 Executioner and 2 Inferno.",
   board: [
-    { apiName: "DA_18_Alistar", hex: 1 },
+    { apiName: "DA_18_Hecarim", hex: 1 },
     { apiName: "DA_Amumu18", hex: 2 },
     { apiName: "DA_18_Kennen", hex: 3, items: ["TFT_Item_ThiefsGloves"] },
     { apiName: "DA_Taric18", hex: 4 },
@@ -19,8 +19,8 @@ export default {
       hex: 5,
       items: ["TFT_Item_WarmogsArmor", "TFT_Item_GargoyleStoneplate", "TFT_Item_BrambleVest"],
     },
-    { apiName: "DA_18_GnarSmall", hex: 10, items: ["TFT_Item_ThiefsGloves"] },
-    { apiName: "DA_18_Ivern", hex: 21 },
+    { apiName: "DA_18_GnarSmall", hex: 9 },
+    { apiName: "DA_18_Ivern", hex: 21, items: ["DA_18_EmblemElderwood"] },
     {
       apiName: "DA_18_Ezreal",
       hex: 26,
@@ -53,12 +53,12 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Last Whisper, Kraken's Fury and Giant's Belt.",
-    "At level 9, add Hecarim, Sentinel and Lux to the board.",
+    "At level 9, add Sentinel, Lux and Alistar to the board.",
     "Draven can also hold Gold Collector, Flickerblades and Fishbones.",
     "Maokai can also hold Mogul's Mail, Void Gauntlet and Lightshield Crest.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-elderwood-executioners-copy",

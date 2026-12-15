@@ -49,11 +49,10 @@ export default {
   augments: ["DA_Swordsmith", "DA_GlassCannon_Silver", "DA_SwordOverflow", "DA_SoloPlate", "DA_URF", "DA_UrfsGrabBag"],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Gargoyle Stoneplate, Recurve Bow and Sparring Gloves.",
-    "At level 8, add Kennen to the board.",
     "Yunara can also hold Dawncore, Spear of Shojin and Last Whisper.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-moo-nara",

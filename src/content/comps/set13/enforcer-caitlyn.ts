@@ -47,6 +47,7 @@ export default {
     { apiName: "TFT13_Shooter", hex: 24 },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT13_Augment_Enforcer",
     "TFT13_Augment_EnforcerCrown",
     "TFT13_Augment_EnforcerCrest",

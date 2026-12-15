@@ -34,7 +34,13 @@ export default {
     { apiName: "TFT14_Kindred", hex: 23 },
     { apiName: "TFT14_KogMaw", hex: 24, items: ["TFT_Item_Artifact_NavoriFlickerblades", "TFT_Item_RunaansHurricane"] },
   ],
-  augments: ["TFT9_Augment_PumpingUp2", "TFT11_Augment_RainingGold", "TFT_Augment_FiresalePlus"],
+  augments: [
+    "TFT9_Augment_PumpingUp2",
+    "TFT9_Augment_AllThatShimmers",
+    "TFT11_Augment_RainingGold",
+    "TFT11_Augment_Slammin",
+    "TFT_Augment_FiresalePlus",
+  ],
   tips: [
     "On carousels and early slams, look for Flickerblades, Recurve Bow, Negatron Cloak and Giant's Belt.",
     "Zeri can also hold Guinsoo's Rageblade and Hextech Gunblade.",

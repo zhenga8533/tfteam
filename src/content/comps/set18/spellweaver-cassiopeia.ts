@@ -4,7 +4,7 @@ export default {
   slug: "set18-spellweaver-cassiopeia",
   name: "Spellweaver Cassiopeia",
   set: 18,
-  tier: "A",
+  tier: "B",
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
@@ -44,12 +44,11 @@ export default {
   augments: ["DA_Ascension", "DA_18_FloraFatalisAugment", "DA_SpiritOfRedemption", "DA_ItsMeBaby", "DA_WovenMagic"],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Hextech Gunblade, Chain Vest and Needlessly Large Rod.",
-    "At level 8, add Soraka and Alune to the board.",
     "At level 9, add Rengar to the board.",
     "Cassiopeia can also hold Dawncore, Blighting Jewel and Talisman Of Ascension.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-defender-cassio",

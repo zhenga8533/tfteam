@@ -37,6 +37,7 @@ export default {
     { apiName: "TFT15_Lucian", hex: 24 },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT_Augment_WaterLotus1",
     "TFT10_Augment_HeroicGrabBag",
     "TFT_Augment_PatienceIsAVirtue",

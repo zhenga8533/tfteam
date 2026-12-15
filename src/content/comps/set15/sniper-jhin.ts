@@ -38,6 +38,7 @@ export default {
   ],
   augments: [
     "TFT_Augment_TwoMuchValue",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT6_Augment_PortableForge",
     "TFT_Augment_SwordOverflow",
     "TFT_Augment_FindYourCenter",

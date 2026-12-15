@@ -51,7 +51,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Edge of Night, Recurve Bow, Giant's Belt and Negatron Cloak.",
-    "At level 9, add Rhaast and Shen to the board.",
     "Master Yi can also hold Brawler Emblem, Edge of Night and Giant Slayer.",
     "Master Yi can also hold Titanic Hydra, Edge of Night and Quicksilver.",
     "Favor economy, item and combat augments, in that order.",

@@ -38,6 +38,7 @@ export default {
     "TFT_Augment_Retribution",
     "TFT6_Augment_GachaAddict",
     "TFT9_Augment_MissedConnections",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT6_Augment_MakeshiftArmor2",
   ],
   tips: [

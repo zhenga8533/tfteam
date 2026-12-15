@@ -45,6 +45,7 @@ export default {
   augments: [
     "TFT_Augment_BronzeForLifeI",
     "TFT_Augment_BronzeForLife2",
+    "TFT11_Augment_Slammin",
     "TFT_Augment_ComponentQuestBow",
     "TFT10_Augment_HeroicGrabBag",
     "TFT_Augment_FoodfightTactics",
@@ -53,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Recurve Bow, Negatron Cloak and Sparring Gloves.",
-    "At level 9, add Kindred and Ryze  to the board.",
     "Jinx can also hold Flickerblades.",
     "Warwick can also hold Gunslinger Emblem.",
     "Favor economy, item and combat augments, in that order.",

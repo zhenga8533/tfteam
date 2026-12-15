@@ -39,7 +39,14 @@ export default {
     { apiName: "DA_18_Kayle", hex: 23, items: ["TFT_Item_JeweledGauntlet", "TFT_Item_GuinsoosRageblade"] },
     { apiName: "DA_18_Xayah", hex: 24 },
   ],
-  augments: ["DA_WandOverflow", "DA_SpeedyDoubleKill", "DA_Staffsmith", "DA_BuriedTreasuresIII", "DA_TimeSkip"],
+  augments: [
+    "DA_WandOverflow",
+    "DA_SpeedyDoubleKill",
+    "DA_Staffsmith",
+    "DA_18_PrimalAugmentPlus_Nidalee",
+    "DA_BuriedTreasuresIII",
+    "DA_TimeSkip",
+  ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Jeweled Gauntlet, Morellonomicon and Giant's Belt.",
     "At level 9, add Rakan and Hecarim to the board.",
@@ -47,7 +54,7 @@ export default {
     "Nidalee can also hold Flickerblades and Statikk Shiv.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-adaptor-nidalee",

@@ -54,6 +54,7 @@ export default {
     { apiName: "TFT13_Draven", hex: 24 },
   ],
   augments: [
+    "TFT9_Augment_AllThatShimmers",
     "TFT13_Augment_ConquerorCrown",
     "TFT13_Augment_ConquerorCrest",
     "TFT13_Augment_Conqueror",

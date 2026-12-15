@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
-    "A level 8 comp that rolls for Lissandra. Lissandra (2× Nashor's Tooth and Jeweled Gauntlet) carries alongside Volibear  (Sterak's Gage, Bloodthirster and Titan's Resolve). The board runs 7 Freljord, 4 Invoker and 1 Targon.",
+    "A level 8 comp that rolls for Lissandra. Lissandra (2× Nashor's Tooth and Jeweled Gauntlet) carries alongside Volibear (Sterak's Gage, Bloodthirster and Titan's Resolve). The board runs 7 Freljord, 4 Invoker and 1 Targon.",
   board: [
     { apiName: "TFT16_Ornn", hex: 1, items: ["TFT16_Item_FreljordEmblemItem"] },
     { apiName: "TFT16_Taric", hex: 2, items: ["TFT16_Item_FreljordEmblemItem"] },
@@ -42,6 +42,7 @@ export default {
     { apiName: "TFT16_Leblanc", hex: 24, items: ["TFT_Item_Leviathan", "TFT_Item_JeweledGauntlet"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT16_Augment_Weightlifting",
     "TFT9_Augment_JeweledLotus",
     "TFT9_Augment_BuildingACollectionPlusPlus",
@@ -52,9 +53,9 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Nashor's Tooth, Jeweled Gauntlet, Giant's Belt and Tear of the Goddess.",
-    "At level 9, add Lucian & Senna and Sylas  to the board.",
+    "At level 9, add Lucian & Senna to the board.",
     "Lissandra can also hold Dawncore and Luden's Tempest.",
-    "Volibear  can also hold Mittens, Hellfire Hatchet and Death's Defiance.",
+    "Volibear can also hold Mittens, Hellfire Hatchet and Death's Defiance.",
     "Favor item, economy and combat augments, in that order.",
   ],
   updatedAt: "2026-08-13",

@@ -45,6 +45,7 @@ export default {
   augments: [
     "TFT16_Augment_NoxianInvasion",
     "TFT9_Augment_BigGrabBag",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT6_Augment_GachaAddict",
     "TFT_Augment_FindYourCenter",
     "TFT_Augment_Waverider",
@@ -53,7 +54,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Sterak's Gage, Titan's Resolve, Recurve Bow and Tear of the Goddess.",
-    "At level 8, add Taric and Shyvana to the board.",
     "Ahri can also hold Dawncore.",
     "Darius can also hold Silvermere Dawn.",
     "Favor item, economy and combat augments, in that order.",

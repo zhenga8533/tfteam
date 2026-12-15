@@ -51,7 +51,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Deathblade, Last Whisper, Chain Vest and B.F. Sword.",
-    "At level 9, add Bard and Shen to the board.",
     "Corki can also hold Rogue Emblem, Fishbones and Gold Collector.",
     "Corki can also hold Silvermere Dawn, Blue Buff and Striker's Flail.",
     "Favor item, combat and economy augments, in that order.",

@@ -47,7 +47,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Bloodthirster, Titan's Resolve, Sterak's Gage and Recurve Bow.",
-    "At level 9, add Blitzcrank and Vex to the board.",
     "Leona can also hold Death's Defiance, Mittens and Titanic Hydra.",
     "Favor item and economy augments, in that order.",
   ],

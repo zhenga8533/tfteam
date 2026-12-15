@@ -42,7 +42,6 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Edge of Night, Adaptive Helm, Sparring Gloves and Giant's Belt.",
-    "At level 9, add Morgana, Blitzcrank, Graves and Vex to the board.",
     "Zed can also hold Edge of Night, Spear of Shojin and Brawler Emblem.",
     "Zed can also hold Mittens, Death's Defiance and Zhonya's Paradox.",
     "Favor economy and item augments, in that order.",

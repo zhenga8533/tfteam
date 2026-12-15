@@ -37,6 +37,7 @@ export default {
   ],
   augments: [
     "TFT15_Augment_DrMundoCarry",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT15_Augment_Juggernaut_Indomitable",
     "TFT9_Augment_BigGrabBag",
     "TFT6_Augment_Keepers2",

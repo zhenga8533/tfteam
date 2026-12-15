@@ -37,6 +37,7 @@ export default {
     { apiName: "TFT14_Seraphine", hex: 24, items: ["TFT_Item_SpearOfShojin", "TFT_Item_JeweledGauntlet"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT_Augment_FiresalePlus",
     "TFT_Augment_BlazingSoul2",
     "TFT14_Augment_StreetDemon_Freestyling",

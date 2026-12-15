@@ -51,7 +51,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Void Staff, Needlessly Large Rod and Giant's Belt.",
-    "At level 9, add Leona, Pyke and Nunu & Willump to the board.",
+    "At level 9, add Leona and Nunu & Willump to the board.",
     "Karma can also hold Shepherd Emblem.",
     "Favor item and combat augments, in that order.",
   ],

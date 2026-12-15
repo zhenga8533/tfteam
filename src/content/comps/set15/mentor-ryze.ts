@@ -40,6 +40,7 @@ export default {
     },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_HighEndSector",
     "TFT9_Augment_BuildingACollectionPlusPlus",
     "TFT_Augment_LastSecondSave",

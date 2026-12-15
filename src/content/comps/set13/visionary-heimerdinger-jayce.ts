@@ -43,6 +43,7 @@ export default {
     { apiName: "TFT13_Vex", hex: 24, items: ["TFT_Item_BlueBuff", "TFT_Item_JeweledGauntlet"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT10_Augment_GoingLong",
     "TFT13_Augment_Visionary",
     "TFT13_Augment_VisionaryCrest",

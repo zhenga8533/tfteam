@@ -44,6 +44,7 @@ export default {
     "TFT_Augment_UpwardMobility",
     "TFT9_Augment_FinalReserves",
     "TFT6_Augment_MaxLevel10",
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_ClutteredMind",
     "TFT_Augment_FiresalePlus",
     "TFT14_Augment_VanguardCirclet",

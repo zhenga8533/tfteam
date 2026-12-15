@@ -38,6 +38,7 @@ export default {
   ],
   augments: [
     "TFT9_Augment_JeweledLotus",
+    "TFT11_Augment_Slammin",
     "TFT11_Augment_Reinfourcement",
     "TFT9_Augment_BuildingACollectionPlusPlus",
     "TFT_Augment_HoldTheLine",
@@ -47,7 +48,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Nashor's Tooth, Jeweled Gauntlet, Giant's Belt and Tear of the Goddess.",
-    "At level 9, add Nasus , Taric, Fiddlesticks and Ryze  to the board.",
+    "At level 9, add Nasus, Taric, Fiddlesticks and Ryze to the board.",
     "Lissandra can also hold Disruptor Emblem.",
     "Seraphine can also hold Lich Bane and Dawncore.",
     "Favor item, economy and combat augments, in that order.",

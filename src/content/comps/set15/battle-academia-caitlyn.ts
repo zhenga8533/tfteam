@@ -42,6 +42,7 @@ export default {
     { apiName: "TFT15_Kalista", hex: 24 },
   ],
   augments: [
+    "TFT_Augment_HeroicGrabBagPlusPlus",
     "TFT_Augment_LastSecondSave",
     "TFT15_Augment_BattleAcademia_TransferStudents",
     "TFT6_Augment_GachaAddict",

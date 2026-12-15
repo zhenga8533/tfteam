@@ -35,6 +35,7 @@ export default {
     "TFT6_Augment_PortableForge",
     "TFT9_Augment_HealingOrbsII",
     "TFT_Augment_Overheal",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT_Augment_GuardbreakerSpirit",
     "TFT9_Augment_ArmyBuilding",
   ],

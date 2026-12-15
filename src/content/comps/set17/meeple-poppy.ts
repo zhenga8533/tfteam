@@ -44,6 +44,7 @@ export default {
   augments: [
     "TFT17_Augment_PoppyCarry",
     "TFT9_Augment_MissedConnections",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT9_Augment_JeweledLotus",
     "TFT_Augment_HeavyIsTheCrown",
     "TFT6_Augment_SecondWind1",

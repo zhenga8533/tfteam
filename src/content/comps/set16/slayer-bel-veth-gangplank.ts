@@ -43,6 +43,7 @@ export default {
   augments: [
     "TFT16_Augment_TheDarkinForge",
     "TFT_Augment_ChallengerDash",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_BigGrabBag",
     "TFT_Augment_InfinityProtection",
     "TFT6_Augment_CelestialBlessing2",
@@ -51,7 +52,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Quicksilver, Sparring Gloves, Tear of the Goddess and Negatron Cloak.",
-    "At level 9, add Briar, Rift Herald , Fiddlesticks and Shyvana to the board.",
+    "At level 9, add Briar, Rift Herald and Fiddlesticks to the board.",
     "Gangplank can also hold Infinity Force, Prowler's Claw and Death's Defiance.",
     "Bel'Veth can also hold Rapid Firecannon and Quicksilver.",
     "Favor item, economy and combat augments, in that order.",

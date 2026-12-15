@@ -56,6 +56,7 @@ export default {
     "TFT6_Augment_MaxLevel10",
     "TFT_Augment_UpwardMobility",
     "TFT11_Augment_Epoch",
+    "TFT11_Augment_Slammin",
     "TFT9_Augment_PumpingUp",
     "TFT13_Augment_CabalCrown",
     "TFT13_Augment_CabalCrest",

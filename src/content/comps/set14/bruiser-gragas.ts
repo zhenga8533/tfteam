@@ -48,6 +48,7 @@ export default {
     "TFT_Augment_RiggedShopPlus",
     "TFT_Augment_Trifecta2",
     "TFT7_Augment_BigFriend2",
+    "TFT_Augment_HeroicGrabBagPlus",
     "TFT14_Augment_BlackMarketGargantuanResolve",
     "TFT9_Augment_Commander_Ascension",
   ],

@@ -4,7 +4,7 @@ export default {
   slug: "set18-blossom-master-yi",
   name: "Blossom Master Yi",
   set: 18,
-  tier: "B",
+  tier: "A",
   playstyle: "Reroll",
   difficulty: "Medium",
   summary:
@@ -54,7 +54,7 @@ export default {
     "Master Yi can also hold Wit's End, Flickerblades and Rapid Firecannon.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-adaptor-reroll-copy",

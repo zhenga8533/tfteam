@@ -8,7 +8,7 @@ export default {
   playstyle: "Reroll",
   difficulty: "Medium",
   summary:
-    "A 2-cost reroll comp built around three-star Elise. Elise (Titan's Resolve, Guinsoo's Rageblade and Gargoyle Stoneplate) carries alongside Morgana (Void Staff, Morellonomicon and Jeweled Gauntlet). The board runs 4 Vanguard, 3 Coven and 2 Invoker.",
+    "A 2-cost reroll comp built around three-star Elise. Elise (Titan's Resolve, Guinsoo's Rageblade and Gargoyle Stoneplate) carries alongside Cassiopeia (Spear of Shojin, Hextech Gunblade and Archangel's Staff). The board runs 4 Vanguard, 3 Coven and 2 Invoker.",
   board: [
     {
       apiName: "DA_18_Elise",
@@ -49,12 +49,11 @@ export default {
   augments: ["DA_18_CovenTraitAugment_LootToAP", "DA_18_CovenTraitAugment", "DA_SoloPlate", "DA_Staffsmith"],
   tips: [
     "On carousels and early slams, look for Guinsoo's Rageblade, Titan's Resolve, Negatron Cloak and Chain Vest.",
-    "At level 9, add Morgana to the board.",
     "Elise can also hold Ravager Emblem, Guinsoo's Rageblade and Titan's Resolve.",
-    "Elise can also hold Gargoyle Stoneplate, Guinsoo's Rageblade and Titan's Resolve.",
+    "Elise can also hold 2× Gargoyle Stoneplate and Titan's Resolve.",
     "Favor economy and item augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-coven-elise",

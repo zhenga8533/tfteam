@@ -59,7 +59,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for B.F. Sword, Negatron Cloak, Giant's Belt and Chain Vest.",
-    "At level 9, add Pantheon, Riven, Tahm Kench and Jhin to the board.",
+    "At level 9, add Pantheon, Riven and Tahm Kench to the board.",
     "Briar can also hold Titanic Hydra, Infinity Force and Hellfire Hatchet.",
     "Bel'Veth can also hold Fishbones, Evelynn's Instinct and Gold Collector.",
     "Favor item, economy and combat augments, in that order.",

@@ -49,6 +49,7 @@ export default {
     "TFT13_Augment_PitFighterCrown",
     "TFT13_Augment_PitFighterCrest",
     "TFT_Augment_ShojinSpirit",
+    "TFT7_Augment_LuckyGlovesPlus",
   ],
   tips: [
     "On carousels and early slams, look for B.F. Sword, Sparring Gloves, Recurve Bow and Negatron Cloak.",

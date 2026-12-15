@@ -49,8 +49,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, Needlessly Large Rod, Sparring Gloves and Giant's Belt.",
-    "At level 8, add Morgana to the board.",
-    "At level 9, add Zoe, Viktor and Bard to the board.",
+    "At level 9, add Zoe and Viktor to the board.",
     "Nami can also hold Spear of Shojin, Jeweled Gauntlet and Giant Slayer.",
     "Favor economy, item and combat augments, in that order.",
   ],

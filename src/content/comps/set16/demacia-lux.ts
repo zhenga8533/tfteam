@@ -37,6 +37,7 @@ export default {
     { apiName: "TFT16_Sona", hex: 24, items: ["TFT_Item_StatikkShiv", "TFT_Item_ArchangelsStaff"] },
   ],
   augments: [
+    "TFT11_Augment_Slammin",
     "TFT11_Augment_Reinfourcement",
     "TFT9_Augment_BigGrabBag",
     "TFT_Augment_GlassCannonII",
@@ -47,7 +48,7 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Tear of the Goddess, Needlessly Large Rod, Recurve Bow and Sparring Gloves.",
-    "At level 9, add Lissandra, Shyvana and Sylas  to the board.",
+    "At level 9, add Lissandra and Shyvana to the board.",
     "Garen can also hold Juggernaut Emblem and Lightshield Crest.",
     "Lux can also hold Blighting Jewel and Invoker Emblem.",
     "Favor item, economy and combat augments, in that order.",

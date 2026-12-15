@@ -54,11 +54,11 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Infinity Edge, B.F. Sword, Sparring Gloves and Giant's Belt.",
-    "At level 9, add Morgana, Alune, Ashe and Lux to the board.",
+    "At level 9, add Morgana and Ashe to the board.",
     "Elder Dragon can also hold Gold Collector.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-10-10",
+  updatedAt: "2026-11-30",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-18-dragon-princess",

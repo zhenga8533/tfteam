@@ -34,7 +34,13 @@ export default {
     { apiName: "TFT13_Zyra", hex: 23, items: ["TFT_Item_ArchangelsStaff", "TFT_Item_SpearOfShojin"] },
     { apiName: "TFT13_Zeri", hex: 24, items: ["TFT_Item_GuinsoosRageblade", "TFT_Item_RapidFireCannon"] },
   ],
-  augments: ["TFT_Augment_SwordOverflow", "TFT9_Augment_Commander_RollingForDays", "TFT_Augment_QualityOverQuantity"],
+  augments: [
+    "TFT_Augment_SwordOverflow",
+    "TFT11_Augment_RainingGoldPlus",
+    "TFT9_Augment_Commander_RollingForDays",
+    "TFT7_Augment_LuckyGlovesPlus",
+    "TFT_Augment_QualityOverQuantity",
+  ],
   tips: [
     "On carousels and early slams, look for Recurve Bow, B.F. Sword, Giant's Belt and Sparring Gloves.",
     "Mordekaiser can also hold Rapid Firecannon, Sniper's Focus and Zhonya's Paradox.",

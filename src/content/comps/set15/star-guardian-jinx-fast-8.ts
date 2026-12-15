@@ -36,6 +36,7 @@ export default {
   ],
   augments: [
     "TFT15_Augment_StarGuardian_TinyTeam",
+    "TFT11_Augment_Slammin",
     "TFT7_Augment_BestFriends1",
     "TFT9_Augment_BuildingACollectionPlusPlus",
     "TFT9_Augment_BigGrabBag",
