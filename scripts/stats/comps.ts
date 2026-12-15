@@ -180,8 +180,9 @@ export class CompDetector {
   /**
    * Decides which signatures are comps. Signatures with the same carries and a shared core trait are one comp, often
    * split many ways by whichever 2-unit trait ranks second, so they count toward the thresholds together: each joins
-   * the most played signature with its carries that it shares a core trait with. In a comp that qualifies, a
-   * signature that qualifies on its own stays a variant (see `merged`); the rest fold into the most played one.
+   * the most played signature with its carries that it shares a core trait with, which needs `minGames` of its own.
+   * In a comp that qualifies, a signature that qualifies on its own stays a variant (see `merged`); the rest fold into
+   * the most played one.
    */
   private assign(): Map<string, string> {
     const qualifies = (games: number, wins: number) =>
@@ -206,7 +207,9 @@ export class CompDetector {
       for (const { lead, members } of groups) {
         const games = members.reduce((total, [, counter]) => total + counter[0], 0);
         const wins = members.reduce((total, [, counter]) => total + counter[3], 0);
-        if (!qualifies(games, wins)) continue;
+        // The most played signature still needs `minGames` of its own, so scattered boards whose items happen to end
+        // on the same units (late-game summons on won boards, say) don't add up to a comp.
+        if (!qualifies(games, wins) || members[0]![1][0] < COMP_THRESHOLDS.minGames) continue;
         for (const [signature, [ownGames, , , ownWins]] of members) {
           assignment.set(signature, qualifies(ownGames, ownWins) ? signature : lead);
         }

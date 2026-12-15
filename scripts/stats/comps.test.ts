@@ -232,8 +232,7 @@ describe("CompDetector", () => {
   });
 
   it("counts a comp's signatures together toward the thresholds", () => {
-    // Neither split of the board has enough games on its own; together they do.
-    const half = Math.ceil(games * 0.6);
+    // The main split has enough games but never wins; a smaller split with wins makes the comp qualify.
     const brawler = (placement: number) =>
       board(
         placement,
@@ -247,11 +246,34 @@ describe("CompDetector", () => {
         ],
       );
     const comps = run([
-      ...Array.from({ length: half }, (_, i) => ahriBlossom(i === 0 ? 1 : 4)),
-      ...Array.from({ length: half - 1 }, () => brawler(5)),
+      ...Array.from({ length: games }, () => ahriBlossom(4)),
+      ...Array.from({ length: 10 }, (_, i) => brawler(i < 3 ? 1 : 5)),
     ]);
     expect(comps).toHaveLength(1);
-    expect(comps[0]).toMatchObject({ signature: "Ahri|Blossom+Spellweaver", games: half * 2 - 1, variants: [] });
+    expect(comps[0]).toMatchObject({ signature: "Ahri|Blossom+Spellweaver", games: games + 10, variants: [] });
+  });
+
+  it("needs the most played signature of a comp to have enough games on its own", () => {
+    // Many small splits add up to enough games, but none has the minimum on its own.
+    const split = (trait: string) => (placement: number) =>
+      board(
+        placement,
+        [
+          ["Ahri", ["JG", "BB", "Rab"]],
+          ["Sett", []],
+        ],
+        [
+          ["Blossom", 5, 5],
+          [trait, 2, 2],
+        ],
+      );
+    const part = Math.floor(games / 2);
+    const comps = run([
+      ...Array.from({ length: part }, (_, i) => split("Spellweaver")(i === 0 ? 1 : 4)),
+      ...Array.from({ length: part }, () => split("Brawler")(4)),
+      ...Array.from({ length: part }, () => split("Unique")(4)),
+    ]);
+    expect(comps).toEqual([]);
   });
 
   it("merges the same carries when they share a core trait, even one that doesn't lead", () => {
