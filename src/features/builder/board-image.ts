@@ -1,6 +1,6 @@
 import type { Champion, Item } from "@/lib/data/schema";
 import { BOARD_COLS, type Board, type BoardUnit, boardUnits } from "@/lib/game/board";
-import { isUniqueTrait, pickCarries } from "@/lib/game/comp-signature";
+import { carryCost, isUniqueTrait, pickCarries } from "@/lib/game/comp-signature";
 import { STYLE_RANK, type TraitState } from "@/lib/game/traits";
 import {
   canvasToPng,
@@ -49,7 +49,7 @@ export function boardTitle(
       .map((unit) => ({
         apiName: unit.apiName,
         items: unit.items.length,
-        cost: championsByApi.get(unit.apiName)?.cost ?? 0,
+        cost: carryCost(championsByApi.get(unit.apiName)),
       })),
   ).map((apiName) => championsByApi.get(apiName)?.name ?? apiName);
   const rank = (state: TraitState) => STYLE_RANK[state.style] * 100 + state.count;

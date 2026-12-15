@@ -137,7 +137,9 @@ function buildChampion(
     apiName: raw.apiName,
     // Some sets' names carry stray spaces (Set 16 has "Bard ").
     name: (raw.name ?? raw.apiName).trim(),
-    cost: raw.cost,
+    // A 7-cost is bought from the 5-cost shop.
+    cost: Math.min(raw.cost, 5),
+    ...(raw.cost > 5 && { listedCost: raw.cost }),
     traits: raw.traits.flatMap((name) => traitApiByName.get(name) ?? []),
     icon: planner
       ? pluginAssetUrl(patch, planner.squareIconPath)

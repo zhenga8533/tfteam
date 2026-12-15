@@ -21,7 +21,7 @@ import { CompCard } from "@/features/comps/components/comp-card";
 import { TierBadge } from "@/features/comps/components/tier-badge";
 import { useGameData } from "@/lib/data/hooks";
 import { boardUnits } from "@/lib/game/board";
-import { pickCarries } from "@/lib/game/comp-signature";
+import { carryCost, pickCarries } from "@/lib/game/comp-signature";
 import { copyText, downloadBlob } from "@/lib/share";
 import { useFormattedSource } from "@/lib/use-formatted-source";
 import { useBuilder } from "../use-builder";
@@ -70,7 +70,7 @@ export function GuideEditorDialog({ open, onOpenChange }: GuideEditorDialogProps
           .map((unit) => ({
             apiName: unit.apiName,
             items: unit.items.length,
-            cost: championsByApi.get(unit.apiName)?.cost ?? 0,
+            cost: carryCost(championsByApi.get(unit.apiName)),
           })),
       ),
   };

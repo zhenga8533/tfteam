@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import type { Champion, Trait } from "../../src/lib/data/schema.ts";
+import { championSchema, type Champion, type Trait } from "../../src/lib/data/schema.ts";
 import type { RawChampion, RawItem, RawSet, RawTrait } from "./cdragon.ts";
 import {
   buildAugments,
@@ -161,10 +161,10 @@ describe("buildAugments", () => {
 });
 
 describe("buildSet champions and traits", () => {
-  const rawChampion = (apiName: string, name: string, traits: string[]): RawChampion => ({
+  const rawChampion = (apiName: string, name: string, traits: string[], cost = 5): RawChampion => ({
     apiName,
     name,
-    cost: 5,
+    cost,
     traits,
     squareIcon: null,
     tileIcon: `ASSETS/Characters/${apiName}.tex`,
@@ -219,6 +219,16 @@ describe("buildSet champions and traits", () => {
     expect(coven).toMatchObject({ name: "Lux (Coven)", formOf: "Lux", traits: ["T_Avatar", "T_Coven"] });
     expect(coven.plannerCode).toBeUndefined();
     expect(data.championAliases).toEqual({ MF_Clone: "MF" });
+  });
+
+  it("puts a 7-cost in the 5-cost shop tier and keeps its listed cost", () => {
+    const withSevenCost = { ...set, champions: [...set.champions, rawChampion("Smeech", "Smeech", ["Gunner"], 7)] };
+    const plannerEntry = { character_id: "Smeech", team_planner_code: 3, squareIconPath: "", squareSplashIconPath: "" };
+    const data = buildSet(withSevenCost, new Map(), { TFTSet18: [...planner.TFTSet18, plannerEntry] }, "latest");
+    const smeech = data.champions.find((champion) => champion.apiName === "Smeech")!;
+    expect(smeech).toMatchObject({ cost: 5, listedCost: 7 });
+    expect(() => championSchema.parse(smeech)).not.toThrow();
+    expect(data.champions.find((champion) => champion.apiName === "Lux")!.listedCost).toBeUndefined();
   });
 
   it("detects forms without team planner data too", () => {

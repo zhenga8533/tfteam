@@ -9,7 +9,10 @@ const numberRecord = z.record(z.string(), z.number());
 export const championSchema = z.object({
   apiName: z.string(),
   name: z.string(),
+  /** The shop tier it's bought from, 1–5. */
   cost: z.number().int().min(1).max(5),
+  /** What Riot lists it as costing, when that's more than its shop tier (Set 19's 7-costs sit in the 5-cost shop). */
+  listedCost: z.number().int().min(6).optional(),
   traits: z.array(z.string()),
   icon: z.string(),
   /** Wide splash art; empty when the set has none. */
