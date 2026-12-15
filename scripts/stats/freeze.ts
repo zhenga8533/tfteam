@@ -48,7 +48,7 @@ async function filesUnder(dir: string): Promise<string[]> {
 
 /** Files carrying `SetStats`, which say the stats are final once frozen. */
 const isSetStats = (path: string) =>
-  /^set\d+(\.json|\/(ranks|regions)\/[^/]+\.json)$/.test(path) && !path.endsWith(".comps.json");
+  /^set\d+(\.json|\/(ranks|regions|patches)\/[^/]+\.json)$/.test(path) && !path.endsWith(".comps.json");
 
 /**
  * Archives a set's freshly built files under `outDir`: Explorer files to `bucket` (served publicly from

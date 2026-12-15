@@ -95,6 +95,17 @@ describe("CompDetector", () => {
   };
   const games = COMP_THRESHOLDS.minGames;
 
+  it("keeps the carries in a core board that has more units than it lists", () => {
+    const fillers = Array.from({ length: COMP_THRESHOLDS.maxUnits + 1 }, (_, i): [string, string[]] => [`U${i}`, []]);
+    // Every unit is on every board, and the carry comes last.
+    const boards = Array.from({ length: games }, (_, i) =>
+      board(i === 0 ? 1 : 4, [...fillers, ["Ahri", ["JG", "BB", "Rab"]]], [["Blossom", 5, 5]], 10),
+    );
+    const [comp] = run(boards);
+    expect(comp!.units).toHaveLength(COMP_THRESHOLDS.maxUnits);
+    expect(comp!.units.map((unit) => unit.apiName)).toContain("Ahri");
+  });
+
   it("keeps comps with enough games and at least one win, and builds their core board", () => {
     const boards = [
       ...Array.from({ length: games }, (_, i) => ahriBlossom(i === 0 ? 1 : 3, i % 3 === 0 ? [["Zyra", []]] : [])),

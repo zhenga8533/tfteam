@@ -1,8 +1,17 @@
-import type { AutoComp, PatchHistory, PatchTrend, SetData, SetStats, StatLine } from "../../src/lib/data/schema.ts";
+import type {
+  AutoComp,
+  PatchHistory,
+  PatchTrend,
+  RankFloor,
+  SetData,
+  SetStats,
+  StatLine,
+} from "../../src/lib/data/schema.ts";
 import { comparePatches } from "../store/state.ts";
 import { isRealChange, round } from "../../src/lib/game/stat-line.ts";
 import { traitKey } from "../../src/lib/game/traits.ts";
 import type { PatchCounters } from "../store/types.ts";
+import type { DetectedComp } from "./comps.ts";
 import { buildNewestPatchStats, MIN_EARLY_MATCHES, MIN_GAMES } from "./stats.ts";
 
 type Lines = Record<string, StatLine>;
@@ -98,27 +107,35 @@ export function patchHistory(summaries: SetStats[]): PatchHistory {
   };
 }
 
+/** Every signature a comp covers: its own, its variants' and those folded into it. */
+const covers = (comp: DetectedComp) => [comp.signature, ...comp.variants, ...(comp.folded ?? [])];
+
+/** Whether `comp` covers `previous`: its own signature or one of its variants' is among `comp`'s. */
+const continues = (covered: Set<string>, previous: AutoComp) =>
+  [previous.signature, ...previous.variants].some((signature) => covered.has(signature));
+
 /**
  * Each comp's change in average placement since the previous patch, against every comp there that it now covers:
- * comps merge and split between patches, so a previous comp counts when its signature is one of this comp's. Changes
- * within chance for the games involved are left out, as for tier list entries.
+ * comps merge and split between patches, so a previous comp counts when its signature or a variant's is one of this
+ * comp's (its own, its variants' or one folded into it). Changes within chance for the games involved are left out, as
+ * for tier list entries; a comp that covers none is new.
  */
-export function compTrends(current: AutoComp[], previous: AutoComp[]): AutoComp[] {
+export function compTrends(current: DetectedComp[], previous: DetectedComp[]): DetectedComp[] {
   return current.map((comp) => {
-    const signatures = new Set([comp.signature, ...comp.variants]);
-    const old = previous.filter((entry) => signatures.has(entry.signature));
+    const covered = new Set(covers(comp));
+    const old = previous.filter((entry) => continues(covered, entry));
     const games = old.reduce((sum, entry) => sum + entry.games, 0);
-    if (!games) return comp;
+    if (!games) return { ...comp, isNew: true };
     const delta = comp.avg - old.reduce((sum, entry) => sum + entry.avg * entry.games, 0) / games;
     return isRealChange(delta, comp.games, games) ? { ...comp, trend: round(delta, 2) } : comp;
   });
 }
 
-/** Comps on the previous patch that no current comp covers (by signature, as in `compTrends`). */
-export function droppedComps(current: AutoComp[], previous: AutoComp[]) {
-  const covered = new Set(current.flatMap((comp) => [comp.signature, ...comp.variants]));
+/** Comps on the previous patch that no current comp covers (as in `compTrends`). */
+export function droppedComps(current: DetectedComp[], previous: DetectedComp[]) {
+  const covered = new Set(current.flatMap(covers));
   return previous
-    .filter((comp) => !covered.has(comp.signature))
+    .filter((comp) => !continues(covered, comp))
     .map(({ id, name, carries, avg, play, games }) => ({ id, name, carries, avg, play, games }));
 }
 
@@ -126,13 +143,20 @@ export function droppedComps(current: AutoComp[], previous: AutoComp[]) {
  * Tier list stats for the set's other patches, newest first: the newest patch's early stats while `stats` falls back
  * to the previous one (once it has `MIN_EARLY_MATCHES`), then earlier patches' saved summaries. Sets `newestPatch`.
  */
-export function otherPatchStats(data: SetData, patches: PatchCounters[], stats: SetStats, summaries: SetStats[]) {
+export function otherPatchStats(
+  data: SetData,
+  patches: PatchCounters[],
+  stats: SetStats,
+  summaries: SetStats[],
+  atFloor: (floor: RankFloor) => SetStats[],
+) {
   const others: SetStats[] = [];
   // Never saved as a summary: the patch's own stats replace it once it has enough games.
   const newest = buildNewestPatchStats(data, patches, stats);
   if (newest) {
     stats.newestPatch = { patch: newest.patch, matches: newest.matches };
-    const trend = patchTrend(newest, summaries);
+    // Compares with `stats`, the patch it's offered after, which isn't saved as a summary until this build ends.
+    const trend = patchTrend(newest, [...atFloor(newest.rankFloor), stats]);
     if (trend) newest.trend = trend;
     if (newest.matches >= MIN_EARLY_MATCHES) others.push(newest);
   }
@@ -144,7 +168,7 @@ export function otherPatchStats(data: SetData, patches: PatchCounters[], stats: 
   for (const summary of earlier) {
     others.push({
       ...summary,
-      trend: patchTrend(summary, summaries) ?? undefined,
+      trend: patchTrend(summary, atFloor(summary.rankFloor)) ?? undefined,
       previousPatch: false,
       patches: undefined,
       newestPatch: undefined,

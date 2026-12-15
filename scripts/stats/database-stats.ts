@@ -1,13 +1,10 @@
 import type { AutoComp, ChampionStats, ItemStats, StatLine, TraitStats } from "../../src/lib/data/schema.ts";
-import { bump as bumpCounter, counterFor, round, statLine } from "../../src/lib/game/stat-line.ts";
+import { bumpAt as bump, round, statLine } from "../../src/lib/game/stat-line.ts";
 import type { Counter } from "../store/types.ts";
 import type { ResolvedBoard } from "./boards.ts";
 
 /** Minimum games before an item pairing or a unit in a trait is listed. */
 export const MIN_DATABASE_GAMES = { pair: 50, traitUnit: 50 } as const;
-
-const bump = (map: Map<string, Counter>, key: string, placement: number) =>
-  bumpCounter(counterFor(map, key), placement);
 
 const withDelta = (line: StatLine, baseline: StatLine) => ({ ...line, delta: round(line.avg - baseline.avg, 2) });
 const byScore = (a: StatLine, b: StatLine) => a.score - b.score;

@@ -162,35 +162,63 @@ export class StatsStore {
     return (await this.readJson<{ comps: AutoComp[] }>(`${compsPrefix(set, floor)}${patch}.json`))?.comps ?? null;
   }
 
-  /** The comps of the newest saved patch before `patch`, with that patch; null when there's none. */
+  /**
+   * The comps of the newest patch before `patch` with comps at `floor`: its default comps when its stats were at
+   * `floor`, else the ones saved for that floor. With that patch; null when there's none.
+   */
   async previousComps(
     set: number,
     patch: string,
-    floor?: RankFloor,
+    floor: RankFloor,
+    defaults?: SetStats[],
   ): Promise<{ patch: string; comps: AutoComp[] } | null> {
-    const prefix = compsPrefix(set, floor);
-    const previous = (await this.blobs.list(prefix))
-      .map((key) => key.slice(prefix.length))
-      .filter((name) => !name.includes("/"))
-      .map((name) => name.replace(/\.json$/, ""))
-      .filter((name) => comparePatches(name, patch) < 0 && !this.ignoredPatches.has(name))
-      .sort(comparePatches)
-      .at(-1);
+    const defaultFloor = new Map((defaults ?? (await this.summaries(set))).map((s) => [s.patch, s.rankFloor]));
+    const candidates = [
+      ...(await this.savedPatches(compsPrefix(set))).flatMap((name) =>
+        defaultFloor.get(name) === floor ? [{ name, key: `${compsPrefix(set)}${name}.json` }] : [],
+      ),
+      ...(await this.savedPatches(compsPrefix(set, floor))).map((name) => ({
+        name,
+        key: `${compsPrefix(set, floor)}${name}.json`,
+      })),
+    ].filter(({ name }) => comparePatches(name, patch) < 0);
+    // Newest first; for a patch with both, its default comps (listed first) win.
+    const previous = candidates.sort((a, b) => comparePatches(b.name, a.name))[0];
     if (!previous) return null;
-    const saved = await this.readJson<{ comps: AutoComp[] }>(`${prefix}${previous}.json`);
-    return saved ? { patch: previous, comps: saved.comps } : null;
+    const saved = await this.readJson<{ comps: AutoComp[] }>(previous.key);
+    return saved ? { patch: previous.name, comps: saved.comps } : null;
+  }
+
+  /**
+   * Every saved summary at `floor`, oldest patch first: a patch's default summary when it was at `floor`, else the one
+   * saved for that floor. Early patches of a set are often shown at a lower floor than later ones, and comparing across
+   * floors would read the change of floor as a change in balance.
+   */
+  async summariesAt(set: number, floor: RankFloor, defaults?: SetStats[]): Promise<SetStats[]> {
+    const byPatch = new Map((await this.summaries(set, floor)).map((summary) => [summary.patch, summary]));
+    for (const summary of defaults ?? (await this.summaries(set))) {
+      if (summary.rankFloor === floor) byPatch.set(summary.patch, summary);
+    }
+    return [...byPatch.values()].sort((a, b) => comparePatches(a.patch, b.patch));
+  }
+
+  /** Patches with a file directly under `prefix`, ignored ones left out, oldest first. */
+  private async savedPatches(prefix: string) {
+    return (
+      (await this.blobs.list(prefix))
+        .map((key) => key.slice(prefix.length))
+        // Rank floors' files live in a folder below the default ones.
+        .filter((name) => !name.includes("/"))
+        .map((name) => name.replace(/\.json$/, ""))
+        .filter((name) => !this.ignoredPatches.has(name))
+        .sort(comparePatches)
+    );
   }
 
   /** Every saved patch summary of a set (at `floor`, or the default stats), oldest patch first. */
   async summaries(set: number, floor?: RankFloor): Promise<SetStats[]> {
     const prefix = summaryPrefix(set, floor);
-    const patches = (await this.blobs.list(prefix))
-      .map((key) => key.slice(prefix.length))
-      // Rank floors' summaries live in a folder below the default ones.
-      .filter((name) => !name.includes("/"))
-      .map((name) => name.replace(/\.json$/, ""))
-      .filter((name) => !this.ignoredPatches.has(name))
-      .sort(comparePatches);
+    const patches = await this.savedPatches(prefix);
     const summaries = await Promise.all(patches.map((patch) => this.readJson<SetStats>(`${prefix}${patch}.json`)));
     return summaries.filter((summary): summary is SetStats => summary !== null);
   }

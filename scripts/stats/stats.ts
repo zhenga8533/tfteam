@@ -224,11 +224,10 @@ export function buildSetStats(
   data: SetData,
   patches: PatchCounters[],
   now = new Date(),
-  chosen: Sample | null = chooseSample(patches),
+  sample: Sample | null = chooseSample(patches),
 ): BuildResult {
   const { units, items, traits } = resolversFor(data);
   const unknown = { units: units.unknown, items: items.unknown, traits: traits.unknown };
-  const sample = chosen;
 
   if (!sample) {
     const newest = [...patches].sort((a, b) => comparePatches(b.patch, a.patch))[0];
@@ -305,7 +304,8 @@ export function buildSetStats(
     stats: {
       set: data.number,
       patch: sample.patch.patch,
-      updatedAt: sample.patch.updatedAt || now.toISOString(),
+      // The newest crawl of any patch: right after a patch the stats stay on the previous one, which gets no new boards.
+      updatedAt: patches.map((patch) => patch.updatedAt).reduce((a, b) => (b > a ? b : a), "") || now.toISOString(),
       status: "ready",
       rankFloor: sample.floor,
       matches: counters.matches,

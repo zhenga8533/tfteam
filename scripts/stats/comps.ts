@@ -52,6 +52,12 @@ const mergeCounts = <K>(target: Map<K, number>, source: Map<K, number>) => {
   for (const [key, count] of source) target.set(key, (target.get(key) ?? 0) + count);
 };
 
+/**
+ * A detected comp as the build keeps it. `folded` lists the signatures too small to be variants that count toward it,
+ * so the next patch can tell a comp that shrank to one of them from a new one; it's saved with the comps, not published.
+ */
+export type DetectedComp = AutoComp & { folded?: string[] };
+
 interface CompDetail {
   counter: Counter;
   units: Map<string, number>;
@@ -254,9 +260,9 @@ export class CompDetector {
 
   /**
    * Signatures are one comp when they share carries and a core trait (Riftbeast Ashe with Hunter or with Inferno, or
-   * with a splash that ties Riftbeast's breakpoint), or most of the core board, whatever their traits and carries (the same board with an emblem, or its items on an
-   * earlier carry when it went out early). Each joins the most played comp it matches, so loose matches can't chain
-   * unrelated comps together.
+   * with a splash that ties Riftbeast's breakpoint), or most of the core board, whatever their traits and carries (the
+   * same board with an emblem, or its items on an earlier carry when it went out early). Each joins the most played
+   * comp it matches, so loose matches can't chain unrelated comps together.
    */
   private merged(): MergedComp[] {
     const groups: Candidate[][] = [];
@@ -289,11 +295,16 @@ export class CompDetector {
     });
   }
 
-  results(): AutoComp[] {
+  results(): DetectedComp[] {
     const championName = new Map(this.data.champions.map((champion) => [champion.apiName, champion.name]));
     const traitsByApi = new Map(this.data.traits.map((trait) => [trait.apiName, trait]));
-    const comps: AutoComp[] = [];
+    const comps: DetectedComp[] = [];
     const secondary = new Map<string, string>();
+    // Signatures folded into a qualifying one (see `assign`), by the one they joined.
+    const foldedInto = new Map<string, string[]>();
+    for (const [signature, target] of this.assignment ?? []) {
+      if (signature !== target) foldedInto.set(target, [...(foldedInto.get(target) ?? []), signature]);
+    }
 
     for (const { signature, variants, detail, stages } of this.merged()) {
       const games = detail.counter[0];
@@ -309,9 +320,15 @@ export class CompDetector {
         );
 
       const byFrequency = [...detail.units].sort((a, b) => b[1] - a[1]);
-      const coreUnits = byFrequency
-        .filter(([apiName, count]) => carries.includes(apiName) || count >= games * COMP_THRESHOLDS.coreFrequency)
-        .slice(0, COMP_THRESHOLDS.maxUnits);
+      // The carries always make the cut; the most frequent other core units fill the rest, in frequency order.
+      const isCarry = ([apiName]: [string, number]) => carries.includes(apiName);
+      const kept = new Set([
+        ...byFrequency.filter(isCarry),
+        ...byFrequency
+          .filter((entry) => !isCarry(entry) && entry[1] >= games * COMP_THRESHOLDS.coreFrequency)
+          .slice(0, COMP_THRESHOLDS.maxUnits - carries.length),
+      ]);
+      const coreUnits = byFrequency.filter((entry) => kept.has(entry));
       const units = coreUnits.map(([apiName, count]) => {
         const sets = keysFor(detail.itemSets, apiName);
         const withItems = [...sets.values()].reduce((total, value) => total + value, 0);
@@ -359,6 +376,7 @@ export class CompDetector {
         id,
         signature,
         variants,
+        folded: [signature, ...variants].flatMap((own) => foldedInto.get(own) ?? []),
         name: name || "Flex",
         carries,
         traits,

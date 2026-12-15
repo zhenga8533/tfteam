@@ -48,6 +48,9 @@ export const isRealChange = (delta: number, games: number, previousGames: number
 
 export const round = (value: number, digits: number) => Math.round(value * 10 ** digits) / 10 ** digits;
 
+/** Adds a placement to `key`'s counter in `map`, starting it when there's none. */
+export const bumpAt = <K>(map: Map<K, Counter>, key: K, placement: number) => bump(counterFor(map, key), placement);
+
 export function bump(counter: Counter, placement: number) {
   counter[0] += 1;
   counter[1] += placement;

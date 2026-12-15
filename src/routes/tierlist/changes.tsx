@@ -359,7 +359,7 @@ function CompChanges({
         left={{
           title: `New in ${after}`,
           rows: comps
-            .filter((comp) => comp.trend === undefined)
+            .filter((comp) => comp.isNew)
             .map((comp) => ({ ...row(comp), values: `${share(comp.play)} of games`, change: undefined })),
         }}
         right={{

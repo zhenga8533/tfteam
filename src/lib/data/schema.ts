@@ -297,8 +297,13 @@ export const autoCompSchema = statLineSchema.extend({
   flex: z.array(z.object({ apiName: z.string(), frequency: z.number() })),
   /** Median player level. */
   level: z.number().int(),
-  /** Change in average placement since `trendPatch` (negative = placing better); absent for new comps. */
+  /**
+   * Change in average placement since `trendPatch` (negative = placing better); absent for new comps and for changes
+   * within chance.
+   */
   trend: z.number().optional(),
+  /** True when no comp on `trendPatch` covers this one: it's new since then. */
+  isNew: z.boolean().optional(),
   /** Median round the comp is knocked out on when it doesn't win (absent until enough boards record it). */
   knockoutRound: z.number().int().optional(),
   /** Placement by the player's final level, for levels with enough games; `play` is the share of the comp's games. */
