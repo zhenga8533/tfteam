@@ -37,9 +37,10 @@ export const COMP_THRESHOLDS = {
   maxFlex: 6,
   /**
    * Comps whose core boards share this much (of both boards' units) are one comp: carries are whoever holds the items
-   * at the end, so they shift as the game goes on, and an emblem or one extra unit can change which traits lead.
+   * at the end, so they shift as the game goes on, and an emblem or one extra unit can change which traits lead. Set
+   * 19's Juggernaut Vayne board, with Graves or Draven as the second carry, shares about 64%.
    */
-  progressionOverlap: 0.75,
+  progressionOverlap: 0.6,
 } as const;
 
 const increment = <K>(map: Map<K, number>, key: K) => map.set(key, (map.get(key) ?? 0) + 1);
@@ -111,8 +112,8 @@ interface Candidate {
   signature: string;
   detail: CompDetail;
   carries: string;
-  /** Carries plus the main trait: the same comp whose second trait varies. */
-  key: string;
+  /** The signature's core traits. */
+  coreTraits: Set<string>;
   coreUnits: Set<string>;
 }
 
@@ -229,32 +230,20 @@ export class CompDetector {
     }
   }
 
-  /** The core trait the comp runs at its highest breakpoint, e.g. Riftbeast in Riftbeast + Hunter. */
-  private mainTrait(signature: string, detail: CompDetail): string | undefined {
-    const core = (signature.split("|")[1] ?? "").split("+").filter(Boolean);
-    const breakpoint = (trait: string) =>
-      Number(
-        mostCommon(new Map([...detail.traitBreakpoints].filter(([key]) => key.startsWith(`${trait}|`))))?.split(
-          "|",
-        )[1] ?? 0,
-      );
-    return core.sort((a, b) => breakpoint(b) - breakpoint(a))[0];
-  }
-
   private candidate(signature: string, detail: CompDetail): Candidate {
-    const [carries = ""] = signature.split("|");
+    const [carries = "", traits = ""] = signature.split("|");
     return {
       signature,
       detail,
       carries,
-      key: `${carries}|${this.mainTrait(signature, detail) ?? signature}`,
+      coreTraits: new Set(traits.split("+").filter(Boolean)),
       coreUnits: coreUnits(detail),
     };
   }
 
   /**
-   * Signatures are one comp when they share carries and main trait (Riftbeast Ashe with Hunter or with Inferno),
-   * or most of the core board, whatever their traits and carries (the same board with an emblem, or its items on an
+   * Signatures are one comp when they share carries and a core trait (Riftbeast Ashe with Hunter or with Inferno, or
+   * with a splash that ties Riftbeast's breakpoint), or most of the core board, whatever their traits and carries (the same board with an emblem, or its items on an
    * earlier carry when it went out early). Each joins the most played comp it matches, so loose matches can't chain
    * unrelated comps together.
    */
@@ -264,7 +253,7 @@ export class CompDetector {
     for (const candidate of byGames.map(([signature, detail]) => this.candidate(signature, detail))) {
       const group = groups.find(
         ([lead]) =>
-          lead!.key === candidate.key ||
+          (lead!.carries === candidate.carries && [...candidate.coreTraits].some((t) => lead!.coreTraits.has(t))) ||
           overlap(lead!.coreUnits, candidate.coreUnits) >= COMP_THRESHOLDS.progressionOverlap,
       );
       if (group) group.push(candidate);
