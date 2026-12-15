@@ -14,18 +14,16 @@ console.log(
 const stats = await get("stats/set18.json");
 console.log(
   `stats ${stats.patch} ${stats.rankFloor} ${stats.matches} matches, frozen ${stats.frozen}, updated ${stats.updatedAt}, ` +
-    `champions ${stats.champions.length}, items ${stats.items.length}, traits ${stats.traits.length}, augments ${stats.augments?.length}`,
+    `units ${Object.keys(stats.units).length}, items ${Object.keys(stats.items).length}, trait lines ${stats.traits.length}, patches ${stats.patches?.join("/")}`,
 );
-const top = (lines: any[], key: string) =>
-  [...lines]
-    .sort((a, b) => b.games - a.games)
-    .slice(0, 5)
-    .map((l) => `${l[key]}${l.minUnits ? `@${l.minUnits}` : ""} ${l.games}g ${l.avg.toFixed(2)}`)
+const top = (entries: [string, any][]) =>
+  entries
+    .sort((a, b) => b[1].games - a[1].games)
+    .slice(0, 6)
+    .map(([key, l]) => `${key} ${l.games}g ${l.avg.toFixed(3)}`)
     .join(", ");
-console.log(`top champions: ${top(stats.champions, "apiName")}`);
-console.log(`top traits: ${top(stats.traits, "trait")}`);
-console.log(`top augments: ${top(stats.augments ?? [], "apiName")}`);
+console.log(`top units: ${top(Object.entries(stats.units))}`);
+console.log(`top items: ${top(Object.entries(stats.items))}`);
+console.log(`top traits: ${top(stats.traits.map((l: any) => [`${l.trait}@${l.minUnits}`, l]))}`);
 const comps = await get("stats/set18/comps.json");
 console.log(`comps ${comps?.comps?.length}, trendPatch ${comps?.trendPatch}`);
-const history = await get("stats/set18/history.json");
-console.log(`history: ${history ? Object.keys(history.patches ?? history).length : "none"} entries`);
