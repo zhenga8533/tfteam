@@ -59,6 +59,7 @@ didn't start a deploy, or after changing secrets.
   patch. If Riot's notes change format, the parser may miss updates; tests built from real articles guard against
   regressions in the code.
 - **Augments aren't in match data**, so their tier list is hand-written.
-- **Comp positions aren't in match data**, so detected comp boards are laid out by attack range.
+- **Comp positions aren't in match data**, so detected comp boards are laid out by attack range. A partial set's
+  data has no ranges, so there each champion goes in the row the set's guides usually put it in.
 - **Older sets' art is small** (256 px) once they leave the live game; the champion dialog shows it over a blurred fill
   rather than stretched.
