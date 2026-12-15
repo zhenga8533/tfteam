@@ -106,15 +106,13 @@ jobs:
 
             const cause = keyRejected
               ? [
-                  `Riot rejected \`RIOT_API_KEY\` in [this crawl](${run}). Development keys expire 24 hours after they're generated.`,
+                  `Riot rejected \`RIOT_API_KEY\` in [this crawl](${run}): the key was regenerated or revoked, or it's a development key past its 24 hours.`,
                   "",
-                  "Generate a new key on the Riot Developer Portal and set it with:",
+                  "Get a key on the Riot Developer Portal and set it with:",
                   "",
                   "```",
                   "gh secret set RIOT_API_KEY --env production",
                   "```",
-                  "",
-                  "A production key doesn't expire.",
                 ]
               : [`The last two crawls failed; see [the latest run](${run}) for the error.`];
             await github.rest.issues.create({

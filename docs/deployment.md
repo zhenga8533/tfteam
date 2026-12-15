@@ -38,7 +38,8 @@ workflow run from any other branch can't reach production storage. Set them with
 ## Setting up crawling
 
 1. Register the project on the [Riot Developer Portal](https://developer.riotgames.com/) and create an API key. A
-   development key works for testing but expires after 24 hours; use a personal or production key for the live site.
+   development key works for testing but expires after 24 hours; use a personal key (as the live site does) or a
+   production key, neither of which expires.
 2. In Cloudflare, create an R2 bucket for stats, and an R2 API token with **Object Read & Write** on it.
 3. Create the `production` environment, limited to the `main` branch, and add the `RIOT_API_KEY` and `R2_*` secrets
    above to it. Then add the `CRAWL_ENABLED` repository variable set to `true`.

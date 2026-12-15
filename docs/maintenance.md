@@ -8,10 +8,12 @@ what recurs and what's known.
 - **Fixing failed crawls.** When crawls fail, the Crawl workflow opens a "Crawls are failing" issue assigned to the
   repository owner: at once if Riot rejected the key, otherwise after two failures in a row. It closes the issue after
   the next successful crawl.
-- **Renewing a development key.** Development keys expire 24 hours after they're generated. Crawls then fail with
-  "Riot rejected the API key" and the site's stats stop updating until it's replaced: `gh secret set RIOT_API_KEY --env production`. A
-  production key removes this; until then, setting the `CRAWL_ENABLED` variable to `false` pauses crawling.
-- **Switching to another key's app** (e.g. a development key to a production one). Riot encrypts player ids per app, so
+- **Replacing a rejected API key.** Crawls use a personal API key, which doesn't expire, but Riot can still reject it
+  (if it's regenerated or the product's approval lapses). Crawls then fail with "Riot rejected the API key" and the
+  site's stats stop updating until it's replaced: `gh secret set RIOT_API_KEY --env production`. Setting the
+  `CRAWL_ENABLED` variable to `false` pauses crawling meanwhile. A personal key has the same rate limits as a
+  development key; a production key would only raise them, for more games per crawl.
+- **Switching to another key's app** (e.g. a development key to a personal or production one). Riot encrypts player ids per app, so
   the stored pools stop working. The first crawl on the new key notices, skips those pools and says so in its summary;
   the next one reseeds them.
 - **Keeping scheduled workflows alive.** GitHub disables scheduled workflows in public repositories after 60 days
