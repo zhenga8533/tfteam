@@ -39,7 +39,7 @@ describe("aggregation", () => {
     // The winner built Blue Buff twice; the board counts once.
     expect(counters.items["TFT_Item_BlueBuff"]).toEqual([1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0]);
     expect(counters.unitItems["TFT18_Ahri|TFT_Item_BlueBuff"]!.slice(0, 4)).toEqual([1, 1, 1, 1]);
-    expect(counters.traits).toEqual({ "TFT18_Blossom|2": [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0] });
+    expect(counters.traits).toEqual({ "TFT18_Blossom|2|5": [1, 1, 1, 1, 1, 0, 0, 0, 0, 0, 0, 0] });
   });
 
   it("merges counters by summing", () => {

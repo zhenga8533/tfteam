@@ -53,6 +53,8 @@ export function unhashVariables(record: Record<string, number | null>, desc: str
 }
 
 export const normalizeName = (name: string) => name.toLowerCase().replace(/[^a-z0-9]/g, "");
+/** An augment's name for matching, keeping "+": "Invested" and "Invested+" are two augments. */
+export const augmentKey = (name: string) => name.toLowerCase().replace(/[^a-z0-9+]/g, "");
 
 const isDisplayable = (name: string | null): name is string => !!name && !/[_@{}]/.test(name);
 
@@ -319,7 +321,7 @@ export function buildAugments(set: RawSet, itemsByApi: Map<string, RawItem>, pat
       },
     ];
   })) {
-    const key = `${augment.tier}:${normalizeName(augment.name)}`;
+    const key = `${augment.tier}:${augmentKey(augment.name)}`;
     const existing = chosen.get(key);
     if (!existing || Object.keys(augment.effects).length > Object.keys(existing.effects).length) {
       chosen.set(key, augment);

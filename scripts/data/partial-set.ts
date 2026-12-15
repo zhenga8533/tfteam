@@ -1,7 +1,7 @@
 import type { Augment, AugmentTier, Champion, Item, SetData, Trait } from "../../src/lib/data/schema.ts";
 import { type ClientItem, type DataDragon, dataDragonImage } from "./ddragon.ts";
 import type { InferredTrait } from "./infer-traits.ts";
-import { normalizeName, parseAugmentTier, UNBOUNDED_UNITS } from "./transform.ts";
+import { augmentKey, normalizeName, parseAugmentTier, UNBOUNDED_UNITS } from "./transform.ts";
 
 /**
  * A set CommunityDragon doesn't export yet, pieced together from what is available: Data Dragon's names, costs,
@@ -219,13 +219,12 @@ export function buildPartialSet(input: PartialSetInput): { data: SetData; report
 
   // Augments: Data Dragon's text and icon; the tier from the client's icon, else the previous set's, else a numeral.
   const clientIcon = new Map(clientItems.map((item) => [item.nameId, item.squareIconPath]));
-  const previousAugments = new Map(previous.augments.map((augment) => [normalizeName(augment.name), augment]));
+  const previousAugments = new Map(previous.augments.map((augment) => [augmentKey(augment.name), augment]));
   const augments: Augment[] = dd.augments.map((augment) => {
     let tier = parseAugmentTier(clientIcon.get(augment.id) ?? null) ?? undefined;
     if (!tier) {
       tier =
-        previousAugments.get(normalizeName(augment.name))?.tier ??
-        ROMAN_TIER[augment.name.match(/ (I{1,3})$/)?.[1] ?? ""];
+        previousAugments.get(augmentKey(augment.name))?.tier ?? ROMAN_TIER[augment.name.match(/ (I{1,3})$/)?.[1] ?? ""];
       report[tier ? "augmentTiersGuessed" : "augmentsWithoutTier"].push(augment.id);
     }
     return {

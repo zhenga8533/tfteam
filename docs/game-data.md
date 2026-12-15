@@ -54,8 +54,10 @@ when the crawler's boards include a set newer than the game data's newest, and m
 - **From the boards** (`scripts/data/infer-traits.ts`): each trait's champions and breakpoints. Boards record active
   traits with their unit counts, so the members are the champions whose presence explains those counts, searched
   over whole numbers (a champion can count twice) with emblem holders discounted, and checked against boards where
-  the trait isn't active. Breakpoints are the smallest count seen at each tier, keeping only tiers whose counts rise
-  (some traits report an upgraded tier at a lower count). Two cases need care:
+  the trait isn't active. Some traits report an upgraded tier at any count, so a breakpoint is the smallest count,
+  above the last breakpoint, at which its tier is the one most boards report; a tier that never is gets none. As
+  those breakpoints leave tiers out, the stats find a partial set's breakpoint by unit count, not Riot's tier. Two
+  cases need care:
   - A trait whose count isn't its champions (Set 19's K/DA grows with a mechanic of its own) fits few boards
     exactly. It keeps its breakpoints but gets no champions, rather than wrong ones.
   - A champion whose trait changes as it evolves (Set 19's Seraphine) keeps one id, so it looks like no trait's

@@ -114,6 +114,24 @@ describe("inferTraits on traits that don't count simply", () => {
     expect([...inferred.get("Duel")!.members.keys()].sort()).toEqual(duel);
   });
 
+  it("keeps a real breakpoint whose tier is also reported, upgraded, at a lower count", () => {
+    // "Band" (2/4/6) reports its top tier at 3 units on some boards.
+    const band = ["Ana", "Bo", "Cy", "Di", "Ed", "Fy", "Gus"];
+    const rolls = random(5);
+    const bandBoards: InferenceBoard[] = Array.from({ length: 3000 }, () => {
+      const units = band.filter(() => rolls() < 0.55);
+      const count = units.length;
+      const tier = count === 3 && rolls() < 0.1 ? 3 : [2, 4, 6].filter((min) => count >= min).length;
+      return { units, heldItems: [], traits: tier ? [["Band", tier, count]] : [] };
+    });
+    const [inferredBand] = inferTraits(bandBoards, () => undefined);
+    expect(inferredBand!.breakpoints.map((breakpoint) => [breakpoint.tier, breakpoint.minUnits])).toEqual([
+      [1, 2],
+      [2, 4],
+      [3, 6],
+    ]);
+  });
+
   it("credits an evolving unit with each trait it holds, though it's also seen holding the others", () => {
     for (const trait of ["Indie", "Star"]) {
       expect([...inferred.get(trait)!.members]).toEqual([["Sera", 1]]);

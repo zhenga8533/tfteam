@@ -57,7 +57,7 @@ export function addBoard(counters: Counters, row: BoardRow) {
   for (const key of new Set(units.flatMap(([unit, , items]) => items.map((item) => `${unit}|${item}`)))) {
     bump(counters.unitItems, key, placement);
   }
-  for (const [trait, tier] of traits) bump(counters.traits, `${trait}|${tier}`, placement);
+  for (const [trait, tier, count] of traits) bump(counters.traits, `${trait}|${tier}|${count}`, placement);
 }
 
 /** Adds a board to its patch's counters under the board's rank bucket. */

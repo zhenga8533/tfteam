@@ -23,7 +23,7 @@ export interface InferenceBoard {
 export interface InferredBreakpoint {
   /** Riot's `tier_current` for this breakpoint (1 for the first). */
   tier: number;
-  /** The fewest units seen at this tier: the breakpoint, once any board sits exactly on it. */
+  /** The fewest units at which this tier is the one boards report: the breakpoint, once any board sits on it. */
   minUnits: number;
   boards: number;
 }
@@ -112,7 +112,8 @@ export function solve(matrix: Float64Array[], vector: Float64Array): Float64Arra
 interface TraitBoards {
   boards: IntList;
   counts: IntList;
-  tiers: Map<number, { min: number; boards: number }>;
+  /** Count → Riot's tier → boards. */
+  tiers: Map<number, Map<number, number>>;
 }
 
 /**
@@ -154,8 +155,9 @@ export function inferTraits(
       const data = (byTrait[trait] ??= { boards: new IntList(), counts: new IntList(), tiers: new Map() });
       data.boards.push(board);
       data.counts.push(count);
-      const seen = data.tiers.get(tier);
-      data.tiers.set(tier, { min: Math.min(seen?.min ?? Infinity, count), boards: (seen?.boards ?? 0) + 1 });
+      const atCount = data.tiers.get(count) ?? new Map<number, number>();
+      atCount.set(tier, (atCount.get(tier) ?? 0) + 1);
+      data.tiers.set(count, atCount);
     }
     board += 1;
   }
@@ -189,7 +191,7 @@ export function inferTraits(
     // The count on boards where the trait is active, -1 elsewhere: there it's below the first breakpoint.
     const countOf = new Int32Array(boardCount).fill(-1);
     for (let p = 0; p < active; p++) countOf[data.boards.values[p]!] = data.counts.values[p]!;
-    const firstBreakpoint = Math.min(...[...data.tiers.values()].map(({ min }) => min));
+    const firstBreakpoint = Math.min(...data.tiers.keys());
     const holders = new Map<number, Set<number>>();
     for (const [b, list] of holdersOf) {
       const units = list.filter(([, t]) => t === trait).map(([unit]) => unit);
@@ -333,11 +335,22 @@ export function inferTraits(
       }
     }
 
-    // Some tiers are upgraded variants reported at a lower count (Set 19's True Damage can show tier 4 at 3 units), and
-    // a trait granted outright can show 0. Breakpoints are the tiers whose counts rise.
+    // Some tiers are upgraded variants reported at any count (Set 19's True Damage can show tier 4 at 3 units), so a
+    // tier's fewest units can sit far below its breakpoint. At each count most boards report the tier that count
+    // reaches, so a tier's breakpoint is the fewest units, above the last breakpoint, at which it's the tier most
+    // reported; a tier that never is (an upgrade) has none.
+    const boardsAtTier = new Map<number, number>();
+    const mostReported = new Map<number, number>();
+    for (const [count, atCount] of data.tiers) {
+      for (const [tier, boards] of atCount) boardsAtTier.set(tier, (boardsAtTier.get(tier) ?? 0) + boards);
+      mostReported.set(count, [...atCount].reduce((most, entry) => (entry[1] > most[1] ? entry : most))[0]);
+    }
+    const counts = [...mostReported.keys()].sort((a, b) => a - b);
     const breakpoints: InferredBreakpoint[] = [];
-    for (const [tier, { min, boards }] of [...data.tiers].sort((a, b) => a[0] - b[0])) {
-      if (min >= 1 && min > (breakpoints.at(-1)?.minUnits ?? 0)) breakpoints.push({ tier, minUnits: min, boards });
+    for (const tier of [...boardsAtTier.keys()].sort((a, b) => a - b)) {
+      const after = breakpoints.at(-1)?.minUnits ?? 0;
+      const count = counts.find((count) => count > after && mostReported.get(count) === tier);
+      if (count !== undefined) breakpoints.push({ tier, minUnits: count, boards: boardsAtTier.get(tier)! });
     }
     return { trait: traits.names[trait]!, boards: active, members, explained: exact / active, doubtful, breakpoints };
   }
