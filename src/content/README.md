@@ -60,8 +60,8 @@ leaves that set's imported guides in place.
 
 The **Import guides** workflow runs the import every Thursday (or by hand from the Actions tab) against the deployed
 site's game data, runs the checks, and opens a single "Update TFT Academy guides" pull request when anything changed,
-or updates the open one. Its branch (`content/tftacademy-guides`) is rewritten by each run, so make edits on
-another branch rather than on it.
+or updates the open one. The pull request merges itself once CI passes. Its branch (`content/tftacademy-guides`) is
+rewritten by each run, so make edits on another branch rather than on it.
 
 ## Validation
 
