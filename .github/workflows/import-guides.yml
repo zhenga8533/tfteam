@@ -1,5 +1,9 @@
 # Imports TFT Academy's comp guides and augment tier lists weekly and opens (or updates) one pull request with the
-# changes. Nothing is merged without review.
+# changes, set to merge itself once CI passes.
+#
+# The pull request is opened with GUIDES_TOKEN, a fine-grained token of the repository owner's (Contents and Pull
+# requests: read and write, this repository only). GitHub holds CI on pull requests opened with the workflow's own
+# token until someone approves the run, and the pull request can't merge until it has run.
 name: Import guides
 
 on:
@@ -8,11 +12,9 @@ on:
     - cron: "23 5 * * 4"
   workflow_dispatch:
 
+# Everything that writes uses GUIDES_TOKEN.
 permissions:
-  contents: write
-  pull-requests: write
-  # Starts CI on the pull request's branch: pushes made with this workflow's token don't start workflows themselves.
-  actions: write
+  contents: read
 
 concurrency:
   group: import-guides
@@ -27,7 +29,18 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 20
     steps:
+      - name: Check for GUIDES_TOKEN
+        env:
+          GUIDES_TOKEN: ${{ secrets.GUIDES_TOKEN }}
+        run: |
+          if [ -z "$GUIDES_TOKEN" ]; then
+            echo "::error::The GUIDES_TOKEN secret isn't set. See 'The weekly guide import' in docs/maintenance.md."
+            exit 1
+          fi
       - uses: actions/checkout@v7
+        with:
+          # The last step pushes with GUIDES_TOKEN; nothing before it (npm packages included) gets a token.
+          persist-credentials: false
       - uses: actions/setup-node@v7
         with:
           node-version: 22
@@ -49,7 +62,7 @@ jobs:
       - run: npm test
       - name: Open or update the pull request
         env:
-          GH_TOKEN: ${{ github.token }}
+          GH_TOKEN: ${{ secrets.GUIDES_TOKEN }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: |
           git add src/content
@@ -86,8 +99,9 @@ jobs:
           git config user.email "41898283+github-actions[bot]@users.noreply.github.com"
           git switch -C "$BRANCH"
           git commit -q -m "Update TFT Academy guides"
-          # The branch only ever holds this workflow's latest import.
-          git push --force origin "$BRANCH"
+          # The branch only ever holds this workflow's latest import. Pushed with the owner's token, so its CI starts
+          # on its own.
+          git push --force "https://x-access-token:$GH_TOKEN@github.com/$GITHUB_REPOSITORY.git" "$BRANCH"
 
           pr=$(gh pr list --head "$BRANCH" --state open --json number --jq '.[0].number')
           if [ -n "$pr" ]; then
@@ -95,4 +109,5 @@ jobs:
           else
             gh pr create --base main --head "$BRANCH" --title "Update TFT Academy guides" --body-file "$RUNNER_TEMP/body.md"
           fi
-          gh workflow run ci.yml --ref "$BRANCH"
+          # Merges once CI passes; a failing check leaves the pull request open for a look.
+          gh pr merge "$BRANCH" --auto --squash

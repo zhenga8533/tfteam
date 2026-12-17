@@ -4,7 +4,7 @@ on:
   pull_request:
   push:
     branches: [dev]
-  # The guide import starts CI on its pull request's branch this way (see import-guides.yml).
+  # To run CI on a branch by hand.
   workflow_dispatch:
 
 permissions:

@@ -21,10 +21,15 @@ what recurs and what's known.
 - **Merging dependency updates.** Dependabot opens weekly PRs: one for all minor and patch npm updates, one per major
   npm update, and one for GitHub Actions. CI runs on each; a major update may need code changes before it passes.
   TypeScript major updates are skipped until typescript-eslint supports them (see `.github/dependabot.yml`).
-- **Merging the weekly guide import.** Every Thursday the Import guides workflow opens or updates an "Update TFT
-  Academy guides" pull request when TFT Academy's guides or augment tier lists changed; its body lists what changed
-  per set. It needs **Allow GitHub Actions to create and approve pull requests** turned on (Settings → Actions →
-  General).
+- **The weekly guide import.** Every Thursday the Import guides workflow opens or updates an "Update TFT Academy
+  guides" pull request when TFT Academy's guides or augment tier lists changed; its body lists what changed per set.
+  The import runs the checks before opening it, and it merges itself once CI passes, so look only at one that stays
+  open. It needs:
+  - The **GUIDES_TOKEN** repository secret (Settings → Secrets and variables → Actions): a fine-grained personal
+    access token for this repository only, with **Contents** and **Pull requests** read and write. GitHub holds CI on
+    pull requests opened with a workflow's own token until someone approves the run, so the import uses yours. When
+    the token expires the import fails with a GitHub error; create a new one and replace the secret.
+  - **Allow auto-merge** turned on (Settings → General).
 - **Updating tier list overrides and hand-written comp guides** when a patch changes the meta (see
   [Writing comps and tier lists](../src/content/README.md)). Tests fail if a patch removes or renames something a
   guide uses.
