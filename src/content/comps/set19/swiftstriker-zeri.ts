@@ -4,7 +4,7 @@ export default {
   slug: "set19-swiftstriker-zeri",
   name: "Swiftstriker Zeri",
   set: 19,
-  tier: "A",
+  tier: "B",
   playstyle: "Fast 9",
   difficulty: "Hard",
   summary:
@@ -56,7 +56,7 @@ export default {
     "Zeri can also hold 2× Spear of Shojin and Infinity Edge.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-goth-baddie",

@@ -55,7 +55,7 @@ export default {
     "At level 9, add Nunu & Willump to the board.",
     "Favor item and economy augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-bite-marks-elise",

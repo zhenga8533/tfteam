@@ -4,7 +4,7 @@ export default {
   slug: "set19-trickshot-draven",
   name: "Trickshot Draven",
   set: 19,
-  tier: "B",
+  tier: "A",
   playstyle: "Reroll",
   difficulty: "Medium",
   summary:
@@ -58,7 +58,7 @@ export default {
     "Kai'Sa can also hold Titanic Hydra and Gambler's Blade.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-draven-kaisa",

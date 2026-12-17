@@ -4,7 +4,7 @@ export default {
   slug: "set19-bodyguard-jax",
   name: "Bodyguard Jax",
   set: 19,
-  tier: "A",
+  tier: "S",
   playstyle: "Reroll",
   difficulty: "Easy",
   summary:
@@ -59,11 +59,11 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Titan's Resolve, Bloodthirster and Giant's Belt.",
-    "At level 9, add Kennen and Zeri to the board.",
+    "At level 9, add Zeri and Tibbers to the board.",
     "Jax can also hold Dawncore and Lich Bane.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-jaxdd",

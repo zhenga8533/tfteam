@@ -43,14 +43,14 @@ export default {
     { apiName: "DA_Ekko19", hex: 25 },
   ],
   augments: [
-    "DA_CarveAPath",
+    "DA_Renegade19_HighRolling",
     "DA_MarksmanApprentice",
-    "DA_Swordsmith",
-    "DA_SwordSmith1",
-    "DA_SwordOverflow",
     "DA_TradeSector",
     "DA_SoloPlate",
-    "DA_Renegade19_HighRolling",
+    "DA_19_RenegadeCirclet",
+    "DA_19_RenegadeCrown",
+    "DA_AllThatShimmers",
+    "DA_RadiantRelic",
   ],
   tips: [
     "On carousels and early slams, look for Hand Of Justice, Sparring Gloves, B.F. Sword and Chain Vest.",
@@ -58,7 +58,7 @@ export default {
     "Qiyana can also hold Infinity Force, Mittens and Gold Collector.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-samira-qiyana",
