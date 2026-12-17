@@ -58,7 +58,7 @@ export default {
     "Karthus can also hold Luden's Tempest, Manazane and Eternal Pact.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-16",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-jugg-karthus",

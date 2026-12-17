@@ -8,7 +8,7 @@ export default {
   playstyle: "Fast 9",
   difficulty: "Hard",
   summary:
-    "A level 9 comp that caps its board around Xayah. Xayah (Last Whisper, Spear of Shojin and Infinity Edge) carries alongside Lee Sin (Sterak's Gage, Edge of Night and Scroll of The Beast). The board runs 4 Gu Feng, 3 Manager and 2 Bodyguard.",
+    "A level 9 comp that caps its board around Xayah. Xayah (Last Whisper, Infinity Edge and Blue Buff) carries alongside Lee Sin (Sterak's Gage, Edge of Night and Scroll of The Beast). The board runs 4 Gu Feng, 3 Manager and 2 Bodyguard.",
   board: [
     { apiName: "DA_KSante19", hex: 0 },
     { apiName: "DA_Leona19", hex: 1 },
@@ -31,11 +31,11 @@ export default {
       apiName: "DA_Xayah19",
       hex: 27,
       carry: true,
-      items: ["TFT_Item_LastWhisper", "TFT_Item_SpearOfShojin", "TFT_Item_InfinityEdge"],
+      items: ["TFT_Item_LastWhisper", "TFT_Item_InfinityEdge", "TFT_Item_BlueBuff"],
     },
   ],
   early: [
-    { apiName: "DA_Ezreal19", hex: 22, items: ["TFT_Item_SpearOfShojin", "TFT_Item_InfinityEdge"] },
+    { apiName: "DA_Ezreal19", hex: 22, items: ["TFT_Item_InfinityEdge", "TFT_Item_BlueBuff"] },
     { apiName: "DA_Sett19", hex: 23 },
     { apiName: "DA_Elise19", hex: 24 },
     { apiName: "DA_Lucian19", hex: 25 },
@@ -52,10 +52,10 @@ export default {
   ],
   tips: [
     "On carousels and early slams, look for Spear of Shojin, Infinity Edge, Giant's Belt and Chain Vest.",
-    "At level 9, add Rell, Malzahar and Alistar to the board.",
+    "At level 9, add Malzahar, Alistar and Rell to the board.",
     "Favor item, economy and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-gu-feng",

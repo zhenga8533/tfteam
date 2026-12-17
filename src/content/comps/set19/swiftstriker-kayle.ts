@@ -50,7 +50,7 @@ export default {
     "Kayle can also hold Statikk Shiv.",
     "Favor item and economy augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-jazz-pentakill",

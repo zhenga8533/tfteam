@@ -54,7 +54,7 @@ export default {
     "On carousels and early slams, look for Jeweled Gauntlet, Gargoyle Stoneplate, Tear of the Goddess and Recurve Bow.",
     "Favor economy and item augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-16",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-firestarter",

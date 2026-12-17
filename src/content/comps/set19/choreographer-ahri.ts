@@ -4,11 +4,11 @@ export default {
   slug: "set19-choreographer-ahri",
   name: "Choreographer Ahri",
   set: 19,
-  tier: "B",
+  tier: "A",
   playstyle: "Fast 8",
   difficulty: "Easy",
   summary:
-    "A level 8 comp that rolls for Ahri. Ahri (Spear of Shojin, Rabadon's Deathcap and Jeweled Gauntlet) carries alongside Alune (Morellonomicon, Spear of Shojin and Jeweled Gauntlet). The board runs 3 Choreographer, 3 Heartsteel and 2 Bodyguard.",
+    "A level 8 comp that rolls for Ahri. Ahri (Spear of Shojin, Rabadon's Deathcap and Jeweled Gauntlet) carries alongside Garen (Gargoyle Stoneplate and 2× Sterak's Gage). The board runs 3 Jazz, 2 Bodyguard and 2 Choreographer.",
   board: [
     {
       apiName: "DA_Garen19",
@@ -16,17 +16,13 @@ export default {
       carry: true,
       items: ["TFT_Item_GargoyleStoneplate", "TFT_Item_SteraksGage", "TFT_Item_SteraksGage"],
     },
-    { apiName: "DA_Leona19", hex: 19 },
-    { apiName: "DA_KSante19", hex: 22 },
-    { apiName: "DA_Viego19", hex: 23 },
-    { apiName: "DA_Yone19", hex: 24, items: ["TFT_Item_ThiefsGloves"] },
-    {
-      apiName: "DA_Alune19",
-      hex: 25,
-      carry: true,
-      items: ["TFT_Item_Morellonomicon", "TFT_Item_SpearOfShojin", "TFT_Item_JeweledGauntlet"],
-    },
-    { apiName: "DA_Malzahar19", hex: 26 },
+    { apiName: "DA_Leona19", hex: 20 },
+    { apiName: "DA_Illaoi19", hex: 21 },
+    { apiName: "DA_Lucian19", hex: 22 },
+    { apiName: "DA_Galio19", hex: 23 },
+    { apiName: "DA_KSante19", hex: 24 },
+    { apiName: "DA_Smeech19", hex: 25 },
+    { apiName: "DA_Yuumi19", hex: 26, items: ["TFT_Item_StatikkShiv", "TFT_Item_Morellonomicon"] },
     {
       apiName: "DA_19_Ahri",
       hex: 27,
@@ -35,10 +31,10 @@ export default {
     },
   ],
   early: [
-    { apiName: "DA_Ekko19", hex: 22 },
-    { apiName: "DA_Elise19", hex: 23 },
-    { apiName: "DA_Lux19", hex: 24, items: ["TFT_Item_SpearOfShojin", "TFT_Item_JeweledGauntlet"] },
-    { apiName: "DA_Annie19", hex: 25 },
+    { apiName: "DA_Annie19", hex: 22 },
+    { apiName: "DA_Zoe19", hex: 23, items: ["TFT_Item_SpearOfShojin", "TFT_Item_JeweledGauntlet"] },
+    { apiName: "DA_Taric19", hex: 24 },
+    { apiName: "DA_Renekton19", hex: 25 },
   ],
   augments: [
     "DA_GlassCannon_Gold",
@@ -51,13 +47,13 @@ export default {
     "DA_HoldTheLine",
   ],
   tips: [
-    "On carousels and early slams, look for Jeweled Gauntlet, Gargoyle Stoneplate, Tear of the Goddess and Needlessly Large Rod.",
-    "At level 9, add Aphelios, Dr. Mundo and Nidalee to the board.",
+    "On carousels and early slams, look for Jeweled Gauntlet, Gargoyle Stoneplate, Tear of the Goddess and Recurve Bow.",
+    "At level 9, add Dr. Mundo to the board.",
     "Favor economy and item augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
-    url: "https://tftacademy.com/tierlist/comps/set-19-ahri-alune",
+    url: "https://tftacademy.com/tierlist/comps/set-19-ahri-yuumi",
   },
 } satisfies Comp;

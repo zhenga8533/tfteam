@@ -56,7 +56,7 @@ export default {
     "Zeri can also hold 2× Spear of Shojin and Infinity Edge.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-vlad-romance",

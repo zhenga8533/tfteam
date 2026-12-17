@@ -52,7 +52,7 @@ export default {
     "Annie can also hold Spear of Shojin, Jeweled Gauntlet and Hextech Gunblade.",
     "Favor item and economy augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-tibbers-i-cant-see-the-stage-annie",

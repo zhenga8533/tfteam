@@ -4,7 +4,7 @@ export default {
   slug: "set19-classical-jhin",
   name: "Classical Jhin",
   set: 19,
-  tier: "A",
+  tier: "B",
   playstyle: "Fast 8",
   difficulty: "Medium",
   summary:
@@ -49,7 +49,7 @@ export default {
     "Jhin can also hold Gold Collector, Fishbones and Hitmaker Emblem.",
     "Favor economy, item and combat augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-jhin-flex",

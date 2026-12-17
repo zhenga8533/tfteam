@@ -61,7 +61,7 @@ export default {
     "Kennen can also hold Dawncore, Luden's Tempest and Seeker's Armguard.",
     "Favor item and economy augments, in that order.",
   ],
-  updatedAt: "2026-12-15",
+  updatedAt: "2026-12-17",
   source: {
     name: "TFT Academy",
     url: "https://tftacademy.com/tierlist/comps/set-19-hes-electric-kennen",
