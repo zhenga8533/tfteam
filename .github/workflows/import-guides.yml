@@ -22,7 +22,7 @@ concurrency:
 
 env:
   BRANCH: content/tftacademy-guides
-  SITE_DATA: https://zhenga8533.github.io/tfteam/data
+  SITE_DATA: https://riotlitee.github.io/tfteam/data
 
 jobs:
   import:

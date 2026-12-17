@@ -1,13 +1,13 @@
 # TFTeam
 
-[![Deploy](https://github.com/zhenga8533/tfteam/actions/workflows/deploy.yml/badge.svg)](https://github.com/zhenga8533/tfteam/actions/workflows/deploy.yml)
-[![CI](https://github.com/zhenga8533/tfteam/actions/workflows/ci.yml/badge.svg)](https://github.com/zhenga8533/tfteam/actions/workflows/ci.yml)
-[![License: MIT](https://img.shields.io/github/license/zhenga8533/tfteam)](LICENSE)
+[![Deploy](https://github.com/riotlitee/tfteam/actions/workflows/deploy.yml/badge.svg)](https://github.com/riotlitee/tfteam/actions/workflows/deploy.yml)
+[![CI](https://github.com/riotlitee/tfteam/actions/workflows/ci.yml/badge.svg)](https://github.com/riotlitee/tfteam/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/github/license/riotlitee/tfteam)](LICENSE)
 
 A Teamfight Tactics companion: plan boards in a drag-and-drop team builder, follow tier lists built from ranked games,
 and look up every champion, trait, item and augment.
 
-**[Open the site →](https://zhenga8533.github.io/tfteam/)**
+**[Open the site →](https://riotlitee.github.io/tfteam/)**
 
 ## Features
 
@@ -28,7 +28,7 @@ and look up every champion, trait, item and augment.
 Requires Node.js 22 or later.
 
 ```bash
-git clone https://github.com/zhenga8533/tfteam.git
+git clone https://github.com/riotlitee/tfteam.git
 cd tfteam
 npm install
 npm run data   # download game data from CommunityDragon into public/data
