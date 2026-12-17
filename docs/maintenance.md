@@ -1,6 +1,6 @@
 # Maintenance
 
-Open, one-off tasks are tracked as [GitHub issues](https://github.com/zhenga8533/tfteam/issues). This page covers
+Open, one-off tasks are tracked as [GitHub issues](https://github.com/riotlitee/tfteam/issues). This page covers
 what recurs and what's known.
 
 ## Recurring tasks
